@@ -311,7 +311,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
       <div class="carousel-track" id="track-left"></div>
     </div>
     <div class="panel-overlay">
-      <div class="panel-tag">⚽ vs Gimnasia LP</div>
+      <div class="panel-tag">⚽ vs Lanús</div>
       <div class="panel-title">ARMÁ TU FORMACIÓN</div>
       <div class="panel-sub">Elegí los 11 titulares que pondrías vos</div>
       <button class="panel-cta">ENTRAR →</button>
@@ -362,13 +362,14 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
   </div>
   <div id="header">
     <h1>⚽ Armá tu formación</h1>
-    <div class="rival-tag">AAAJ vs Gimnasia LP</div>
+    <div class="rival-tag">AAAJ vs Lanús</div>
     <p>Arrastrá jugadores del banco a la cancha · Soltá en el banco para quitar</p>
   </div>
   <div id="rival-toggle-bar">
     <button class="rival-toggle-btn" id="rival-btn" onclick="toggleRival()">
-      <span class="toggle-dot"></span>VER RIVAL (GIMNASIA LP)
+      <span class="toggle-dot"></span>VER RIVAL (LANÚS)
     </button>
+    <button class="rival-toggle-btn" onclick="showRivalPositions()" title="Ver posiciones del rival" style="padding:5px 12px;">📋 POS</button>
   </div>
   <div id="pitch-row">
     <div id="pitch">
@@ -423,7 +424,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
   <button class="back-btn" onclick="goHome()">← Volver</button>
   <div class="scores-header">
     <h1>⭐ Puntuá el partido</h1>
-    <div class="rival-tag">AAAJ vs Gimnasia LP</div>
+    <div class="rival-tag">AAAJ vs Lanús</div>
     <p>Poné tu nota del 1 al 10 a cada jugador</p>
   </div>
   <div id="scores-list"></div>
@@ -458,40 +459,48 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 // ============================================================
 // FECHA ACTUAL (actualizar cada fecha):
-const RIVAL = 'Gimnasia La Plata';
-const LS_KEY = 'aaaj_vs_gimnasialp';
-const LS_FORMATION_KEY = 'aaaj_vs_gimnasialp_formacion';
-const LS_SCORES_KEY = 'aaaj_vs_gimnasialp_puntajes';
-const SCORES_ENABLED = true;
+const RIVAL = 'Lanús';
+const LS_KEY = 'aaaj_vs_lanus_playoff1';
+const LS_FORMATION_KEY = 'aaaj_vs_lanus_playoff1_formacion';
+const LS_SCORES_KEY = 'aaaj_vs_lanus_playoff1_puntajes';
+const SCORES_ENABLED = false;
 
-const playedSquad = [
-  {num:25, name:'Cortés',     fid:424153,  tipo:'titular'},
-  {num:14, name:'Coronel',    fid:1575797, tipo:'titular'},
-  {num:16, name:'Álvarez',    fid:920404,  tipo:'titular'},
-  {num:4,  name:'Godoy',      fid:316878,  tipo:'titular'},
-  {num:20, name:'Prieto',     fid:841913,  tipo:'titular'},
-  {num:10, name:'Lescano',    fid:1342579, tipo:'titular'},
-  {num:24, name:'Fattori',    fid:616508,  tipo:'titular'},
-  {num:11, name:'Oroz',       fid:543304,  tipo:'titular'},
-  {num:30, name:'Morales',    fid:785840,  tipo:'titular'},
-  {num:27, name:'Molina',     fid:728323,  tipo:'titular'},
-  {num:48, name:'Jainikoski', fid:1843096, tipo:'titular'},
-  {num:8,  name:'Gómez',      fid:1609797, tipo:'suplente'},
-  {num:23, name:'López',      fid:1037535, tipo:'suplente'},
-  {num:21, name:'Florentín',  fid:1054269, tipo:'suplente'},
-  {num:7,  name:'Giaccone',   fid:1220657, tipo:'suplente'},
-  {num:47, name:'Porcel',     fid:1648046, tipo:'suplente'},
-  {num:0,  name:'N. Diez',    fid:49658,   tipo:'dt'},
-];
+const playedSquad = [];
 // ============================================================
 
 // ===== HISTORIAL DE FECHAS =====
 const FECHAS = [
   {
+    num: 'PO1',
+    label: 'Playoff 1',
+    rival: 'Lanús',
+    escudoFile: 'lanus',
+    isCurrent: true
+  },
+  {
     num: 17,
     rival: 'Gimnasia La Plata',
     escudoFile: 'gimnasialp',
-    isCurrent: true
+    isCurrent: false,
+    playedSquad: [
+      {num:25, name:'Cortés',     fid:424153,  tipo:'titular'},
+      {num:14, name:'Coronel',    fid:1575797, tipo:'titular'},
+      {num:16, name:'Álvarez',    fid:920404,  tipo:'titular'},
+      {num:4,  name:'Godoy',      fid:316878,  tipo:'titular'},
+      {num:20, name:'Prieto',     fid:841913,  tipo:'titular'},
+      {num:10, name:'Lescano',    fid:1342579, tipo:'titular'},
+      {num:24, name:'Fattori',    fid:616508,  tipo:'titular'},
+      {num:11, name:'Oroz',       fid:543304,  tipo:'titular'},
+      {num:30, name:'Morales',    fid:785840,  tipo:'titular'},
+      {num:27, name:'Molina',     fid:728323,  tipo:'titular'},
+      {num:48, name:'Jainikoski', fid:1843096, tipo:'titular'},
+      {num:8,  name:'Gómez',      fid:1609797, tipo:'suplente'},
+      {num:23, name:'López',      fid:1037535, tipo:'suplente'},
+      {num:21, name:'Florentín',  fid:1054269, tipo:'suplente'},
+      {num:7,  name:'Giaccone',   fid:1220657, tipo:'suplente'},
+      {num:47, name:'Porcel',     fid:1648046, tipo:'suplente'},
+      {num:0,  name:'N. Diez',    fid:49658,   tipo:'dt'},
+    ]
   },
   {
     num: 16,
@@ -592,7 +601,7 @@ const FECHAS = [
 ];
 
 const FOTO = id => `/fotos/${id}.png`;
-const FOTO_B = id => `/fotosGimnasia/${id}.png`;
+const FOTO_B = id => `/fotosLanus/${id}.png`;
 
 const squad = [
   {num:1,  name:'Mangiaut',    fid:1680187},
@@ -634,24 +643,24 @@ const squad = [
   {num:50, name:'Rodríguez',   fid:186986},
 ].sort((a,b)=>a.num-b.num);
 
-// Rival squad — Gimnasia LP F17
+// Rival squad — Lanús Playoff 1 (posiciones iniciales; ajustar con botón POS)
 const banfieldSquad = [
-  {num:19, name:'Insfrán',             fid:955209,  x:50,   y:8},
-  {num:21, name:'E. Martínez',         fid:951841,  x:62.8, y:24},
-  {num:13, name:'Conti',               fid:438183,  x:36.1, y:24},
-  {num:8,  name:'Steimbach',           fid:1393173, x:14.9, y:30.1},
-  {num:24, name:'Silva Torrejón',      fid:723677,  x:85.5, y:28.4},
-  {num:33, name:'I. Fernández',        fid:229816,  x:49.4, y:65.9},
-  {num:5,  name:'Miramón',             fid:1206830, x:23.5, y:51.4},
-  {num:16, name:'Max',                 fid:793799,  x:49.3, y:41.1},
-  {num:10, name:'N. Barros Schelotto', fid:1521000, x:74.4, y:53.6},
-  {num:29, name:'Auzmendi',            fid:856200,  x:30,   y:78.6},
-  {num:32, name:'M. Torres',           fid:847979,  x:66.4, y:79},
+  {num:26, name:'Losada',         fid:529372,  x:50, y:8},
+  {num:33, name:'Guidara',        fid:845260,  x:85, y:25},
+  {num:24, name:'Izquierdoz',     fid:210726,  x:63, y:25},
+  {num:13, name:'Canale',         fid:860890,  x:37, y:25},
+  {num:6,  name:'Marcich',        fid:1232257, x:15, y:25},
+  {num:5,  name:'Peña Biafore',   fid:1256244, x:30, y:50},
+  {num:30, name:'Cardozo',        fid:795163,  x:50, y:50},
+  {num:33, name:'M. Moreno',      fid:561737,  x:70, y:50},
+  {num:23, name:'Carrera',        fid:469007,  x:25, y:75},
+  {num:9,  name:'Salvio',         fid:150093,  x:50, y:78},
+  {num:25, name:'Aquino',         fid:1499651, x:75, y:75},
 ];
 
 const GOALKEEPERS = [12,32];
-// No convocados para F17 vs Gimnasia LP (se actualizará cada fecha):
-const INJURED = [1, 3, 9, 13, 19, 28, 29, 31, 34, 36, 38, 50];
+// No convocados (todos disponibles para Playoff 1 vs Lanús):
+const INJURED = [];
 const SUSPENDED = [];
 let onPitch=[], draggingNew=null, activePitchDrag=null;
 let dragOffX=0, dragOffY=0, sending=false, wasReady=false;
@@ -2511,7 +2520,7 @@ function renderFechasPanel(){
       rival.appendChild(esc);
     }
     const rivalText=document.createElement('span');
-    rivalText.textContent='vs '+f.rival.toUpperCase();
+    rivalText.textContent=(f.label?f.label.toUpperCase()+' · ':'')+'vs '+f.rival.toUpperCase();
     rival.appendChild(rivalText);
     const sub=document.createElement('div');
     sub.className='fecha-card-sub';
@@ -2535,7 +2544,7 @@ async function showPrevFechaResults(fecha){
   const screen=document.getElementById('prev-fecha-screen');
   screen.style.display='block';
   document.getElementById('prev-fecha-header').innerHTML=`
-    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:2px;">FECHA ${fecha.num}</h1>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:2px;">${fecha.label?fecha.label.toUpperCase():'FECHA '+fecha.num}</h1>
     <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--rojo);letter-spacing:1px;">AAAJ vs ${fecha.rival.toUpperCase()}</div>
     <div style="font-size:11px;color:#888;margin-top:4px;">Resultados de votaciones</div>
   `;
