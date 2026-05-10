@@ -203,13 +203,39 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
 .score-btn.selected { background: var(--rojo); border-color: var(--rojo); color: #fff; }
 .score-btn.skip { color: #555; font-size: 9px; letter-spacing: 0.5px; }
 .score-btn.skip.selected { background: #333; border-color: #666; color: #aaa; }
-#scores-confirm-btn { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; background: var(--rojo); color: #fff; border: none; border-radius: 8px; padding: 12px; cursor: pointer; width: 100%; margin-top: 16px; opacity: 0.3; transition: opacity 0.3s; }
-#scores-confirm-btn.ready { opacity: 1; animation: pulse-btn 1s ease-in-out 3; }
+.figure-star { background: transparent; border: none; color: rgba(255,255,255,0.25); font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1; transition: color 0.15s, transform 0.15s; }
+.figure-star:hover { color: #ffc107; }
+.figure-star.active { color: #ffc107; transform: scale(1.15); text-shadow: 0 0 6px rgba(255,193,7,0.5); }
+.mp-toggle { display: flex; gap: 0; margin: 0 auto 12px; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; overflow: hidden; width: fit-content; align-self: center; flex-shrink: 0; }
+.mp-toggle-btn, .global-toggle-btn { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 1px; background: transparent; color: rgba(255,255,255,0.4); border: none; padding: 7px 18px; cursor: pointer; transition: all 0.2s; }
+.mp-toggle-btn.active, .global-toggle-btn.active { background: var(--rojo); color: #fff; }
+.mp-pitch { width: 100%; aspect-ratio: 0.82; background: #2d7a3a; border-radius: 8px; border: 2px solid rgba(255,255,255,0.15); position: relative; overflow: hidden; margin-bottom: 10px; touch-action: none; }
+.mp-pitch .stripe { position: absolute; top: 0; bottom: 0; width: 12.5%; }
+.mp-pitch .stripe:nth-child(odd) { background: rgba(0,0,0,0.07); }
+.mp-pitch .pl { position: absolute; border: 1.5px solid rgba(255,255,255,0.5); }
+.mp-pitch .pc { position: absolute; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); }
+.mp-player { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 10; cursor: grab; touch-action: none; }
+.mp-player:active { cursor: grabbing; }
+.mp-player-top { position: relative; }
+.mp-player-bubble { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; overflow: hidden; background: var(--rojo); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.mp-player-bubble img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mp-player-bubble .fallback-num { font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: #fff; }
+.mp-player-name { font-size: 9px; color: #fff; background: rgba(0,0,0,0.65); padding: 1px 5px; border-radius: 4px; margin-top: 2px; white-space: nowrap; max-width: 78px; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.mp-player-score { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: #fff; padding: 2px 7px; border-radius: 5px; border: 1.5px solid #fff; line-height: 1.2; box-shadow: 0 1px 3px rgba(0,0,0,0.5); min-width: 22px; text-align: center; }
+.mp-player-figure { position: absolute; top: -5px; right: -7px; color: #ffc107; font-size: 13px; line-height: 1; text-shadow: 0 0 4px rgba(255,193,7,0.8); z-index: 2; }
+.mp-section-label { font-family: 'Bebas Neue', sans-serif; font-size: 12px; color: #555; letter-spacing: 2px; text-align: center; margin: 10px 0 6px; }
+.mp-bench-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.mp-bench-item { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 6px 8px; }
+.mp-bench-avatar { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--rojo); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mp-bench-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mp-bench-avatar .fallback-num { font-family: 'Bebas Neue', sans-serif; font-size: 11px; color: #fff; }
+.mp-bench-name { flex: 1; font-size: 12px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-bench-score { font-family: 'Bebas Neue', sans-serif; font-size: 13px; padding: 2px 7px; border-radius: 5px; color: #fff; min-width: 26px; text-align: center; line-height: 1.2; }
 #scores-success { display: none; position: absolute; inset: 0; background: rgba(15,15,30,0.97); flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; z-index: 50; }
 #scores-success h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--rojo); letter-spacing: 3px; }
 #scores-success p { font-size: 13px; color: #ccc; line-height: 1.6; }
-#scores-results-screen { display: none; position: absolute; inset: 0; background: var(--dark2); flex-direction: column; z-index: 200; padding: 16px; overflow-y: auto; }
-#scores-results-screen h2 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #fff; letter-spacing: 2px; text-align: center; margin-bottom: 4px; }
+#scores-results-screen, #mis-puntajes-screen { display: none; position: absolute; inset: 0; background: var(--dark2); flex-direction: column; z-index: 200; padding: 16px; overflow-y: auto; }
+#scores-results-screen h2, #mis-puntajes-screen h2 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #fff; letter-spacing: 2px; text-align: center; margin-bottom: 4px; }
 .score-result-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .score-result-num { font-size: 12px; color: var(--rojo); font-weight: 500; min-width: 20px; }
 .score-result-name { font-size: 13px; color: #fff; min-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -233,7 +259,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
 <!-- BOTÓN FLOTANTE TABLA -->
 <div id="tabla-fab" onclick="openTabla()">
   <span class="fab-icon">📊</span>
-  <span class="fab-label">TABLA Y<br>SIMULADOR</span>
+  <span class="fab-label">TABLA</span>
 </div>
 
 <!-- PANTALLA FECHAS -->
@@ -278,16 +304,6 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
     <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
       <button class="zona-btn" data-zona="A" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);border-radius:8px;padding:8px;cursor:pointer;">Zona A</button>
       <button class="zona-btn active" data-zona="B" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;background:rgba(229,57,53,0.15);border:1px solid var(--rojo);color:#fff;border-radius:8px;padding:8px;cursor:pointer;">Zona B</button>
-      <button id="sim-inline-btn" style="font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:1px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);border-radius:8px;padding:8px 10px;cursor:pointer;white-space:nowrap;">⚡ Simular</button>
-    </div>
-    <!-- Navegador de fechas del simulador (oculto por defecto) -->
-    <div id="sim-fecha-nav-inline" style="display:none;align-items:center;justify-content:space-between;margin-bottom:8px;background:rgba(255,255,255,0.04);border-radius:8px;padding:6px 10px;">
-      <button id="sim-prev-inline" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">‹</button>
-      <div style="text-align:center;">
-        <div id="sim-fecha-inline-label" style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;">FECHA 15</div>
-        <div id="sim-fecha-inline-sub" style="font-size:10px;color:#666;"></div>
-      </div>
-      <button id="sim-next-inline" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">›</button>
     </div>
     <div id="tabla-content"><div style="text-align:center;color:#555;padding:30px;font-size:13px;">Cargando...</div></div>
     <!-- PLAYOFF BRACKET -->
@@ -427,8 +443,17 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
     <p>Poné tu nota del 1 al 10 a cada jugador</p>
   </div>
   <div id="scores-list"></div>
-  <button id="scores-confirm-btn">Confirmar puntajes</button>
-  <button id="scores-ver-resultados-btn" style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px;cursor:pointer;width:100%;margin-top:8px;">Ver resultados →</button>
+  <div id="scores-action-bar" style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+    <div id="scores-counter" style="font-size:12px;color:#888;text-align:center;">Puntuados: <b id="scores-count" style="color:var(--rojo);font-size:15px;">0</b>/<span id="scores-total">0</span></div>
+    <div style="display:flex;gap:6px;">
+      <button id="scores-mis-puntajes-btn" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px;cursor:pointer;">Ver mis puntajes</button>
+      <button id="scores-download-btn" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:9px;cursor:not-allowed;opacity:0.3;transition:opacity 0.3s;" disabled>Descargar</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="scores-confirm-btn" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;background:var(--rojo);color:#fff;border:none;border-radius:8px;padding:9px;cursor:not-allowed;opacity:0.3;transition:opacity 0.3s;" disabled>Enviar a encuesta</button>
+      <button id="scores-ver-resultados-btn" style="flex:1;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px;cursor:pointer;">Ver resultados →</button>
+    </div>
+  </div>
   <div id="scores-success">
     <h2>¡Gracias, Bicho!</h2>
     <p>Tus puntajes fueron registrados.<br>Vamos Argentinos 🔴🤍</p>
@@ -437,9 +462,24 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
     <h2>⭐ Puntajes</h2>
     <div class="subtitle">Promedio de la gente</div>
     <div id="scores-total-votes" style="font-size:11px;color:#555;text-align:center;margin-bottom:8px;"></div>
+    <div class="mp-toggle">
+      <button class="global-toggle-btn active" data-view="planilla">Planilla</button>
+      <button class="global-toggle-btn" data-view="cancha">Cancha</button>
+    </div>
     <div id="scores-results-list"><div>Cargando...</div></div>
     <button id="download-scores-results-btn" style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer;width:100%;margin-top:8px;">⬇ Descargar resultados</button>
     <button id="back-scores-results-btn" style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:#aaa;background:none;border:1px solid #333;border-radius:8px;padding:8px 20px;cursor:pointer;width:100%;margin-top:8px;">← Volver</button>
+  </div>
+  <div id="mis-puntajes-screen">
+    <h2>⭐ Mis puntajes</h2>
+    <div class="subtitle">Tus notas</div>
+    <div class="mp-toggle">
+      <button class="mp-toggle-btn active" data-view="planilla">Planilla</button>
+      <button class="mp-toggle-btn" data-view="cancha">Cancha</button>
+    </div>
+    <div id="mis-puntajes-content"></div>
+    <button id="download-mis-puntajes-btn" style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer;width:100%;margin-top:8px;">⬇ Descargar</button>
+    <button id="back-mis-puntajes-btn" style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:#aaa;background:none;border:1px solid #333;border-radius:8px;padding:8px 20px;cursor:pointer;width:100%;margin-top:8px;">← Volver</button>
   </div>
   <div class="locked-overlay" id="scores-locked">
     <div class="lock-big">🔒</div>
@@ -683,6 +723,31 @@ let onPitch=[], draggingNew=null, activePitchDrag=null;
 let dragOffX=0, dragOffY=0, sending=false, wasReady=false;
 let rivalVisible=false, rivalElements=[];
 let userScores={}, scoresWasReady=false;
+let userFigure=(()=>{try{const v=localStorage.getItem(LS_SCORES_KEY+'_figura');return v?Number(v):null;}catch(e){return null;}})();
+let misPuntajesView=(()=>{try{return localStorage.getItem(LS_SCORES_KEY+'_view')||'planilla';}catch(e){return 'planilla';}})();
+let globalView=(()=>{try{return localStorage.getItem('aaaj_global_view')||'planilla';}catch(e){return 'planilla';}})();
+
+// Posiciones de los AAAJ titulares — Playoff 1 vs Lanús
+const playedSquadPositions = [
+  {fid:424153,  name:'Cortés',     x:50,   y:8},
+  {fid:1238138, name:'Lozano',     x:13.4, y:31},
+  {fid:920404,  name:'Álvarez',    x:38,   y:25},
+  {fid:1277345, name:'Riquelme',   x:62,   y:25},
+  {fid:841913,  name:'Prieto',     x:84.5, y:30.1},
+  {fid:1342579, name:'Lescano',    x:27.5, y:56.7},
+  {fid:616508,  name:'Fattori',    x:50.2, y:46.2},
+  {fid:543304,  name:'Oroz',       x:70.2, y:56.9},
+  {fid:1037535, name:'López',      x:24.6, y:74.1},
+  {fid:728323,  name:'Molina',     x:50.4, y:85.3},
+  {fid:1843096, name:'Jainikoski', x:76.6, y:73.5},
+];
+
+function scoreColor(val){
+  if(val>=10) return '#ffc107';
+  if(val>=8) return '#1976d2';
+  if(val>=5) return '#43a047';
+  return '#e53935';
+}
 
 const pitch = document.getElementById('pitch');
 const grid = document.getElementById('player-grid');
@@ -740,13 +805,7 @@ function openApp(section) {
       document.getElementById('scores-locked').style.display = 'flex';
     } else {
       document.getElementById('scores-locked').style.display = 'none';
-      if (localStorage.getItem(LS_SCORES_KEY)) {
-        const btn=document.getElementById('scores-confirm-btn');
-        btn.textContent='⬇ Descargar puntajes';
-        btn.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:17px;letter-spacing:1px;background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:12px;cursor:pointer;width:100%;margin-top:16px;opacity:1;';
-      } else {
-        renderScores();
-      }
+      renderScores();
     }
   }
 }
@@ -1163,8 +1222,31 @@ function renderScores(){
       avWrap.appendChild(img); avWrap.appendChild(fb); row.appendChild(avWrap);
       const info=document.createElement('div'); info.className='score-player-info';
       const numEl=document.createElement('div'); numEl.className='score-player-num'; numEl.textContent=p.tipo==='dt'?'DT':`#${p.num}`;
+      const nameRow=document.createElement('div'); nameRow.style.cssText='display:flex;align-items:center;gap:6px;';
       const nameEl=document.createElement('div'); nameEl.className='score-player-name'; nameEl.textContent=p.name;
-      info.appendChild(numEl); info.appendChild(nameEl); row.appendChild(info);
+      nameRow.appendChild(nameEl);
+      if(p.tipo!=='dt'){
+        const star=document.createElement('button');
+        star.className='figure-star'+(userFigure===p.fid?' active':'');
+        star.dataset.fid=p.fid;
+        star.title='Marcar como figura del partido';
+        star.textContent=userFigure===p.fid?'★':'☆';
+        star.addEventListener('click',e=>{
+          e.stopPropagation();
+          userFigure=(userFigure===p.fid)?null:p.fid;
+          try{
+            if(userFigure===null) localStorage.removeItem(LS_SCORES_KEY+'_figura');
+            else localStorage.setItem(LS_SCORES_KEY+'_figura',String(userFigure));
+          }catch(_){}
+          document.querySelectorAll('.figure-star').forEach(s=>{
+            const isActive=Number(s.dataset.fid)===userFigure;
+            s.classList.toggle('active',isActive);
+            s.textContent=isActive?'★':'☆';
+          });
+        });
+        nameRow.appendChild(star);
+      }
+      info.appendChild(numEl); info.appendChild(nameRow); row.appendChild(info);
       const btns=document.createElement('div'); btns.className='score-btns';
       for(let i=1;i<=10;i++){
         const btn=document.createElement('button'); btn.className='score-btn'; btn.textContent=i;
@@ -1193,17 +1275,33 @@ function renderScores(){
   renderGroup('TITULARES',titulares);
   renderGroup('SUPLENTES QUE INGRESARON',suplentes,true);
   renderGroup('DIRECTOR TÉCNICO',dt);
+  checkScoresReady();
 }
 
 function checkScoresReady(){
-  const isReady=Object.keys(userScores).length===playedSquad.length&&playedSquad.length>0;
-  const btn=document.getElementById('scores-confirm-btn');
-  if(isReady&&!scoresWasReady){btn.classList.remove('ready');void btn.offsetWidth;btn.classList.add('ready');}
-  else if(!isReady) btn.classList.remove('ready');
+  const total=playedSquad.length;
+  const completados=Object.keys(userScores).length;
+  document.getElementById('scores-count').textContent=completados;
+  document.getElementById('scores-total').textContent=total;
+  const isReady=completados===total&&total>0;
+  const dlBtn=document.getElementById('scores-download-btn');
+  const cfBtn=document.getElementById('scores-confirm-btn');
+  const alreadyVoted=!!localStorage.getItem(LS_SCORES_KEY);
+  dlBtn.disabled=!isReady;
+  dlBtn.style.opacity=isReady?'1':'0.3';
+  dlBtn.style.cursor=isReady?'pointer':'not-allowed';
+  if(alreadyVoted){
+    cfBtn.disabled=true; cfBtn.style.opacity='0.3'; cfBtn.style.cursor='not-allowed'; cfBtn.textContent='Ya enviaste ✓';
+  } else {
+    cfBtn.disabled=!isReady; cfBtn.style.opacity=isReady?'1':'0.3'; cfBtn.style.cursor=isReady?'pointer':'not-allowed';
+    cfBtn.textContent='Enviar a encuesta';
+    if(isReady&&!scoresWasReady){cfBtn.style.animation='none';void cfBtn.offsetWidth;cfBtn.style.animation='pulse-btn 1s ease-in-out 3';}
+  }
+  if(!isReady) cfBtn.style.animation='';
   scoresWasReady=isReady;
 }
 
-function makeScoreCard(p, rank, avatarSize=44, noMedal=false){
+function makeScoreCard(p, rank, avatarSize=44, noMedal=false, figureFid=null){
   const medals=['🥇','🥈','🥉'];
   const card=document.createElement('div');
   card.style.cssText='background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;';
@@ -1212,6 +1310,12 @@ function makeScoreCard(p, rank, avatarSize=44, noMedal=false){
   rankEl.style.cssText='position:absolute;top:6px;left:8px;font-family:"Bebas Neue",sans-serif;font-size:11px;color:rgba(255,255,255,0.3);';
   rankEl.textContent=(!noMedal && rank<3)?medals[rank]:`${rank+1}°`;
   card.appendChild(rankEl);
+  if(figureFid!=null && p.fid===figureFid){
+    const star=document.createElement('div');
+    star.style.cssText='position:absolute;top:6px;right:8px;color:#ffc107;font-size:14px;line-height:1;text-shadow:0 0 4px rgba(255,193,7,0.6);';
+    star.textContent='★';
+    card.appendChild(star);
+  }
   card.appendChild(makeAvatar(FOTO(p.fid),p.num,avatarSize));
   const nameEl=document.createElement('div');
   nameEl.style.cssText='font-size:11px;color:#ccc;text-align:center;line-height:1.2;';
@@ -1224,17 +1328,260 @@ function makeScoreCard(p, rank, avatarSize=44, noMedal=false){
   return card;
 }
 
-function addGrid(container, players, cols, startRank, avatarSize, noMedal=false){
+function addGrid(container, players, cols, startRank, avatarSize, noMedal=false, figureFid=null){
   const grid=document.createElement('div');
   grid.style.cssText=`display:grid;grid-template-columns:repeat(${cols},1fr);gap:6px;margin-bottom:6px;`;
-  players.forEach((p,i)=>grid.appendChild(makeScoreCard(p,startRank+i,avatarSize,noMedal)));
+  players.forEach((p,i)=>grid.appendChild(makeScoreCard(p,startRank+i,avatarSize,noMedal,figureFid)));
   container.appendChild(grid);
+}
+
+function buildMyScoresCards(container){
+  const dtNums=new Set(playedSquad.filter(s=>s.tipo==='dt').map(s=>s.num));
+  const suplNums=new Set(playedSquad.filter(s=>s.tipo==='suplente').map(s=>s.num));
+  const sorted=Object.entries(userScores).filter(([,v])=>v!==null).map(([num,val])=>{
+    const p=playedSquad.find(s=>s.num===Number(num));
+    return {num:Number(num),name:p?.name||`#${num}`,fid:p?.fid||0,val:Number(val)};
+  }).sort((a,b)=>{
+    if(b.val!==a.val) return b.val-a.val;
+    if(a.fid===userFigure) return -1;
+    if(b.fid===userFigure) return 1;
+    return 0;
+  });
+  const titSorted=sorted.filter(p=>!suplNums.has(p.num)&&!dtNums.has(p.num));
+  const suplSorted=sorted.filter(p=>suplNums.has(p.num));
+  const dtSorted=sorted.filter(p=>dtNums.has(p.num));
+
+  if(titSorted[0])               addGrid(container,[titSorted[0]],1,0,52,false,userFigure);
+  if(titSorted.slice(1,3).length) addGrid(container,titSorted.slice(1,3),2,1,44,false,userFigure);
+  if(titSorted.slice(3,7).length) addGrid(container,titSorted.slice(3,7),4,3,36,false,userFigure);
+  if(titSorted.slice(7).length)   addGrid(container,titSorted.slice(7),4,7,36,false,userFigure);
+
+  if(suplSorted.length){
+    const sep=document.createElement('div');
+    sep.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:13px;color:#555;letter-spacing:2px;text-align:center;margin:10px 0 6px;';
+    sep.textContent='SUPLENTES';
+    container.appendChild(sep);
+    addGrid(container,suplSorted,3,0,36,true,userFigure);
+  }
+  if(dtSorted.length){
+    const sep=document.createElement('div');
+    sep.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:13px;color:#555;letter-spacing:2px;text-align:center;margin:10px 0 6px;';
+    sep.textContent='DIRECTOR TÉCNICO';
+    container.appendChild(sep);
+    addGrid(container,dtSorted,1,0,44,true);
+  }
+}
+
+function fmtScore(v){ return Number.isInteger(v) ? String(v) : Number(v).toFixed(1); }
+
+function makeBenchItem(p, scoreVal, figureFid){
+  const item=document.createElement('div'); item.className='mp-bench-item';
+  const av=document.createElement('div'); av.className='mp-bench-avatar';
+  const img=document.createElement('img'); img.src=FOTO(p.fid);
+  const fb=document.createElement('span'); fb.className='fallback-num'; fb.textContent=p.tipo==='dt'?'DT':p.num;
+  img.onload=()=>{fb.style.display='none';};
+  img.onerror=()=>{img.style.display='none';};
+  av.appendChild(img); av.appendChild(fb);
+  const name=document.createElement('div'); name.className='mp-bench-name';
+  name.textContent=p.name + (figureFid===p.fid?' ★':'');
+  if(figureFid===p.fid) name.style.color='#ffc107';
+  const scoreEl=document.createElement('div'); scoreEl.className='mp-bench-score';
+  if(scoreVal!=null){
+    scoreEl.style.background=scoreColor(scoreVal);
+    scoreEl.textContent=fmtScore(scoreVal);
+  } else {
+    scoreEl.style.background='rgba(255,255,255,0.08)';
+    scoreEl.textContent='—';
+    scoreEl.style.color='#666';
+  }
+  item.appendChild(av); item.appendChild(name); item.appendChild(scoreEl);
+  return item;
+}
+
+function attachMpDrag(pitch){
+  let dragEl=null, offX=0, offY=0;
+  pitch.querySelectorAll('.mp-player').forEach(el=>{
+    el.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      dragEl=el;
+      el.setPointerCapture(e.pointerId);
+      const rect=pitch.getBoundingClientRect();
+      const cx=e.clientX-rect.left;
+      const cy=e.clientY-rect.top;
+      const px=(parseFloat(el.style.left)/100)*rect.width;
+      const py=(parseFloat(el.style.top)/100)*rect.height;
+      offX=cx-px; offY=cy-py;
+    });
+    el.addEventListener('pointermove',e=>{
+      if(dragEl!==el) return;
+      const rect=pitch.getBoundingClientRect();
+      let x=((e.clientX-rect.left-offX)/rect.width)*100;
+      let y=((e.clientY-rect.top-offY)/rect.height)*100;
+      x=Math.max(2,Math.min(98,x));
+      y=Math.max(2,Math.min(98,y));
+      el.style.left=x+'%';
+      el.style.top=y+'%';
+      const fid=Number(el.dataset.fid);
+      const p=playedSquadPositions.find(pp=>pp.fid===fid);
+      if(p){p.x=Math.round(x*10)/10; p.y=Math.round(y*10)/10;}
+    });
+    el.addEventListener('pointerup',e=>{ if(dragEl===el){el.releasePointerCapture(e.pointerId); dragEl=null;} });
+    el.addEventListener('pointercancel',()=>{ dragEl=null; });
+  });
+}
+
+function showPlayedPositions(){
+  const titulares=playedSquad.filter(p=>p.tipo==='titular');
+  const lines=titulares.map(p=>{
+    const pos=playedSquadPositions.find(pp=>pp.fid===p.fid);
+    return `  {fid:${p.fid}, name:'${p.name}', x:${pos?pos.x:50}, y:${pos?pos.y:50}},`;
+  }).join('\n');
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+  const box=document.createElement('div');
+  box.style.cssText='background:#1a1a2e;border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:16px;max-width:420px;width:100%;';
+  const title=document.createElement('div');
+  title.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:16px;color:#fff;margin-bottom:8px;letter-spacing:1px;';
+  title.textContent='Posiciones AAAJ titulares';
+  const ta=document.createElement('textarea');
+  ta.value=lines;
+  ta.style.cssText='width:100%;height:200px;background:#0d0d1a;color:#64b5f6;font-family:monospace;font-size:11px;border:1px solid #333;border-radius:6px;padding:8px;resize:none;';
+  const closeBtn=document.createElement('button');
+  closeBtn.textContent='Cerrar';
+  closeBtn.style.cssText='margin-top:10px;font-family:"Bebas Neue",sans-serif;font-size:14px;background:var(--rojo);color:#fff;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;width:100%;';
+  closeBtn.addEventListener('click',()=>document.body.removeChild(overlay));
+  box.appendChild(title);box.appendChild(ta);box.appendChild(closeBtn);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  ta.select();
+}
+
+function buildMisPuntajesCancha(container, scoresMap, figureFid, includePos=true, squad=playedSquad){
+  const titulares=squad.filter(p=>p.tipo==='titular');
+  const suplentes=squad.filter(p=>p.tipo==='suplente');
+  const dt=squad.filter(p=>p.tipo==='dt');
+
+  const pitch=document.createElement('div');
+  pitch.className='mp-pitch';
+  pitch.innerHTML=`
+    <div class="stripe" style="left:0%"></div><div class="stripe" style="left:12.5%"></div>
+    <div class="stripe" style="left:25%"></div><div class="stripe" style="left:37.5%"></div>
+    <div class="stripe" style="left:50%"></div><div class="stripe" style="left:62.5%"></div>
+    <div class="stripe" style="left:75%"></div><div class="stripe" style="left:87.5%"></div>
+    <div class="pl" style="left:5%;right:5%;top:0;border-top:1.5px solid rgba(255,255,255,0.5);border-left:none;border-right:none;border-bottom:none;height:0"></div>
+    <div class="pl" style="left:5%;right:5%;bottom:0;border-bottom:1.5px solid rgba(255,255,255,0.5);border-left:none;border-right:none;border-top:none;height:0"></div>
+    <div class="pl" style="left:5%;top:0;bottom:0;width:0;border-left:1.5px solid rgba(255,255,255,0.5);"></div>
+    <div class="pl" style="right:5%;top:0;bottom:0;width:0;border-left:1.5px solid rgba(255,255,255,0.5);"></div>
+    <div class="pl" style="left:5%;right:5%;top:50%;height:0;border-top:1.5px solid rgba(255,255,255,0.5);"></div>
+    <div class="pc" style="left:50%;top:50%;width:18%;padding-top:18%;transform:translate(-50%,-50%);"></div>
+    <div class="pc" style="left:50%;top:50%;width:3%;padding-top:3%;transform:translate(-50%,-50%);background:rgba(255,255,255,0.5);border:none;"></div>
+    <div class="pl" style="left:21%;right:21%;top:0;height:18%;border:1.5px solid rgba(255,255,255,0.5);border-top:none;"></div>
+    <div class="pl" style="left:21%;right:21%;bottom:0;height:18%;border:1.5px solid rgba(255,255,255,0.5);border-bottom:none;"></div>
+    <div class="pl" style="left:33%;right:33%;top:0;height:9%;border:1.5px solid rgba(255,255,255,0.5);border-top:none;"></div>
+    <div class="pl" style="left:33%;right:33%;bottom:0;height:9%;border:1.5px solid rgba(255,255,255,0.5);border-bottom:none;"></div>
+  `;
+
+  titulares.forEach(p=>{
+    const pos=playedSquadPositions.find(pp=>pp.fid===p.fid);
+    if(!pos) return;
+    const wrap=document.createElement('div');
+    wrap.className='mp-player';
+    wrap.style.left=pos.x+'%';
+    wrap.style.top=pos.y+'%';
+    wrap.dataset.fid=p.fid;
+
+    const top=document.createElement('div');
+    top.className='mp-player-top';
+
+    const bubble=document.createElement('div');
+    bubble.className='mp-player-bubble';
+    const img=document.createElement('img'); img.src=FOTO(p.fid);
+    const fb=document.createElement('span'); fb.className='fallback-num'; fb.textContent=p.num;
+    img.onload=()=>{fb.style.display='none';};
+    img.onerror=()=>{img.style.display='none';};
+    bubble.appendChild(img); bubble.appendChild(fb);
+    top.appendChild(bubble);
+
+    const score=scoresMap[p.num];
+    if(score!=null){
+      const scoreBadge=document.createElement('div');
+      scoreBadge.className='mp-player-score';
+      scoreBadge.style.background=scoreColor(score);
+      scoreBadge.textContent=fmtScore(score);
+      top.appendChild(scoreBadge);
+    }
+    if(figureFid===p.fid){
+      const star=document.createElement('div');
+      star.className='mp-player-figure';
+      star.textContent='★';
+      top.appendChild(star);
+    }
+
+    const name=document.createElement('div');
+    name.className='mp-player-name';
+    name.textContent=p.name;
+
+    wrap.appendChild(top);
+    wrap.appendChild(name);
+    pitch.appendChild(wrap);
+  });
+
+  container.appendChild(pitch);
+  if(includePos) attachMpDrag(pitch);
+
+  if(includePos){
+    const posBtn=document.createElement('button');
+    posBtn.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:12px;letter-spacing:1px;background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:5px 12px;cursor:pointer;display:block;margin:0 auto 10px;';
+    posBtn.textContent='📋 POS (titulares)';
+    posBtn.addEventListener('click',showPlayedPositions);
+    container.appendChild(posBtn);
+  }
+
+  if(suplentes.length){
+    const sep=document.createElement('div'); sep.className='mp-section-label'; sep.textContent='SUPLENTES';
+    container.appendChild(sep);
+    const grid=document.createElement('div'); grid.className='mp-bench-list';
+    suplentes.forEach(p=>grid.appendChild(makeBenchItem(p,scoresMap[p.num],figureFid)));
+    container.appendChild(grid);
+  }
+  if(dt.length){
+    const sep=document.createElement('div'); sep.className='mp-section-label'; sep.textContent='DIRECTOR TÉCNICO';
+    container.appendChild(sep);
+    const grid=document.createElement('div'); grid.className='mp-bench-list'; grid.style.gridTemplateColumns='1fr';
+    dt.forEach(p=>grid.appendChild(makeBenchItem(p,scoresMap[p.num],figureFid)));
+    container.appendChild(grid);
+  }
+}
+
+function setMisPuntajesView(v){
+  misPuntajesView=v;
+  try{localStorage.setItem(LS_SCORES_KEY+'_view',v);}catch(_){}
+  document.querySelectorAll('.mp-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  renderMisPuntajesContent();
+}
+
+function renderMisPuntajesContent(){
+  const c=document.getElementById('mis-puntajes-content');
+  c.innerHTML='';
+  const hasScores=Object.keys(userScores).filter(k=>userScores[k]!==null).length>0;
+  if(!hasScores){
+    c.innerHTML='<div style="color:#555;text-align:center;padding:20px;font-size:13px;">Todavía no cargaste puntajes en esta sesión.</div>';
+    return;
+  }
+  if(misPuntajesView==='cancha') buildMisPuntajesCancha(c,userScores,userFigure,false);
+  else buildMyScoresCards(c);
+}
+
+function showMyScoresOnScreen(){
+  document.querySelectorAll('.mp-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===misPuntajesView));
+  renderMisPuntajesContent();
+  document.getElementById('mis-puntajes-screen').style.display='flex';
 }
 
 async function downloadMyScores(){
   try{
     const tmp=document.createElement('div');
-    tmp.style.cssText='background:#1a1a2e;padding:16px;width:320px;position:fixed;left:-9999px;top:0;';
+    tmp.style.cssText='background:#1a1a2e;padding:16px;width:340px;position:fixed;left:-9999px;top:0;';
     const title=document.createElement('div');
     title.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:20px;color:#fff;text-align:center;margin-bottom:4px;letter-spacing:2px;';
     title.textContent='MIS PUNTAJES';
@@ -1243,74 +1590,52 @@ async function downloadMyScores(){
     sub.textContent=`AAAJ vs ${RIVAL}`;
     tmp.appendChild(title); tmp.appendChild(sub);
 
-    const dtNums=new Set(playedSquad.filter(s=>s.tipo==='dt').map(s=>s.num));
-    const suplNums=new Set(playedSquad.filter(s=>s.tipo==='suplente').map(s=>s.num));
-    const sorted=Object.entries(userScores).filter(([,v])=>v!==null).map(([num,val])=>{
-      const p=playedSquad.find(s=>s.num===Number(num));
-      return {num:Number(num),name:p?.name||`#${num}`,fid:p?.fid||0,val:Number(val)};
-    }).sort((a,b)=>b.val-a.val);
-    const titSorted=sorted.filter(p=>!suplNums.has(p.num)&&!dtNums.has(p.num));
-    const suplSorted=sorted.filter(p=>suplNums.has(p.num));
-    const dtSorted=sorted.filter(p=>dtNums.has(p.num));
-
-    if(titSorted[0])               addGrid(tmp,[titSorted[0]],1,0,52);
-    if(titSorted.slice(1,3).length) addGrid(tmp,titSorted.slice(1,3),2,1,44);
-    if(titSorted.slice(3,7).length) addGrid(tmp,titSorted.slice(3,7),4,3,36);
-    if(titSorted.slice(7).length)   addGrid(tmp,titSorted.slice(7),4,7,36);
-
-    if(suplSorted.length){
-      const sep=document.createElement('div');
-      sep.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:13px;color:#555;letter-spacing:2px;text-align:center;margin:10px 0 6px;';
-      sep.textContent='SUPLENTES';
-      tmp.appendChild(sep);
-      addGrid(tmp,suplSorted,3,0,36,true);
-    }
-    if(dtSorted.length){
-      const sep=document.createElement('div');
-      sep.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:13px;color:#555;letter-spacing:2px;text-align:center;margin:10px 0 6px;';
-      sep.textContent='DIRECTOR TÉCNICO';
-      tmp.appendChild(sep);
-      addGrid(tmp,dtSorted,1,0,44,true);
-    }
+    if(misPuntajesView==='cancha') buildMisPuntajesCancha(tmp,userScores,userFigure,false);
+    else buildMyScoresCards(tmp);
 
     document.body.appendChild(tmp);
-    await new Promise(r=>setTimeout(r,200));
-    const canvas=await html2canvas(tmp,{backgroundColor:'#1a1a2e',scale:2,logging:false});
+    await new Promise(r=>setTimeout(r,300));
+    const canvas=await html2canvas(tmp,{backgroundColor:'#1a1a2e',scale:2,logging:false,useCORS:true});
     document.body.removeChild(tmp);
     const link=document.createElement('a');
-    link.download=`mis-puntajes-aaaj-vs-${RIVAL.toLowerCase()}.png`;
+    link.download=`mis-puntajes-aaaj-vs-${RIVAL.toLowerCase()}-${misPuntajesView}.png`;
     link.href=canvas.toDataURL('image/png'); link.click();
     showToast('Descargada!');
   }catch(e){showToast('No se pudo generar.');}
 }
 
 document.getElementById('scores-confirm-btn').addEventListener('click',async()=>{
-  const btn=document.getElementById('scores-confirm-btn');
-  if(localStorage.getItem(LS_SCORES_KEY)){ downloadMyScores(); return; }
-  if(Object.keys(userScores).length!==playedSquad.length||!playedSquad.length)return;
+  const cfBtn=document.getElementById('scores-confirm-btn');
+  if(cfBtn.disabled) return;
   try{
     const puntajesFiltered=Object.fromEntries(Object.entries(userScores).filter(([,v])=>v!==null));
     await fetch(`${SUPABASE_URL}/rest/v1/puntajes`,{
       method:'POST',
       headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Prefer':'return=minimal'},
-      body:JSON.stringify({rival:RIVAL,puntajes:puntajesFiltered})
+      body:JSON.stringify({rival:RIVAL,puntajes:puntajesFiltered,figura:userFigure})
     });
     try{localStorage.setItem(LS_SCORES_KEY,'1');}catch(e){}
-    btn.textContent='⬇ Descargar puntajes';
-    btn.style.cssText='font-family:"Bebas Neue",sans-serif;font-size:17px;letter-spacing:1px;background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:12px;cursor:pointer;width:100%;margin-top:16px;opacity:1;';
-    btn.classList.remove('ready');
-    await showScoresResults();
+    checkScoresReady();
+    showMyScoresOnScreen();
   }catch(e){showToast('Error de conexion.');}
 });
+
+document.getElementById('scores-download-btn').addEventListener('click',()=>{
+  if(document.getElementById('scores-download-btn').disabled) return;
+  downloadMyScores();
+});
+
+document.getElementById('scores-mis-puntajes-btn').addEventListener('click', showMyScoresOnScreen);
 
 
 async function showScoresResults(){
   document.getElementById('scores-results-screen').style.display='flex';
   document.getElementById('scores-success').style.display='none';
+  document.querySelectorAll('.global-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===globalView));
   const list=document.getElementById('scores-results-list');
   list.innerHTML='<div style="color:#555;text-align:center;padding:20px;">Cargando...</div>';
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes&rival=eq.${encodeURIComponent(RIVAL)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(RIVAL)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
     const data=await res.json();
     if(!data.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px;">Sin resultados aún.</div>';document.getElementById('scores-total-votes').textContent='';return;}
     const totalVoters=data.length;
@@ -1328,27 +1653,35 @@ async function showScoresResults(){
     const suplResults=results.filter(p=>suplNums.has(p.num));
     const dtResults=results.filter(p=>dtNums.has(p.num));
 
-    // Titulares: 1 / 2 / 4 / 4
-    if(titResults[0])               addGrid(list,[titResults[0]],1,0,52);
-    if(titResults.slice(1,3).length) addGrid(list,titResults.slice(1,3),2,1,44);
-    if(titResults.slice(3,7).length) addGrid(list,titResults.slice(3,7),4,3,36);
-    if(titResults.slice(7).length)   addGrid(list,titResults.slice(7),4,7,36);
+    const globalFigFid=titResults[0]?.fid??null;
 
-    if(suplResults.length){
-      const sepLabel=document.createElement('div');
-      sepLabel.className='scores-section-title';
-      sepLabel.style.marginTop='10px';
-      sepLabel.textContent='SUPLENTES';
-      list.appendChild(sepLabel);
-      addGrid(list,suplResults,3,0,36,true);
-    }
-    if(dtResults.length){
-      const sepLabel=document.createElement('div');
-      sepLabel.className='scores-section-title';
-      sepLabel.style.marginTop='10px';
-      sepLabel.textContent='DIRECTOR TÉCNICO';
-      list.appendChild(sepLabel);
-      addGrid(list,dtResults,1,0,44,true);
+    if(globalView==='cancha'){
+      const scoresMap={};
+      results.forEach(r=>{ scoresMap[r.num]=r.avg; });
+      buildMisPuntajesCancha(list,scoresMap,globalFigFid,false);
+    } else {
+      // Titulares: 1 / 2 / 4 / 4 (estrella en el #1 del ranking)
+      if(titResults[0])               addGrid(list,[titResults[0]],1,0,52,false,globalFigFid);
+      if(titResults.slice(1,3).length) addGrid(list,titResults.slice(1,3),2,1,44);
+      if(titResults.slice(3,7).length) addGrid(list,titResults.slice(3,7),4,3,36);
+      if(titResults.slice(7).length)   addGrid(list,titResults.slice(7),4,7,36);
+
+      if(suplResults.length){
+        const sepLabel=document.createElement('div');
+        sepLabel.className='scores-section-title';
+        sepLabel.style.marginTop='10px';
+        sepLabel.textContent='SUPLENTES';
+        list.appendChild(sepLabel);
+        addGrid(list,suplResults,3,0,36,true);
+      }
+      if(dtResults.length){
+        const sepLabel=document.createElement('div');
+        sepLabel.className='scores-section-title';
+        sepLabel.style.marginTop='10px';
+        sepLabel.textContent='DIRECTOR TÉCNICO';
+        list.appendChild(sepLabel);
+        addGrid(list,dtResults,1,0,44,true);
+      }
     }
   }catch(e){list.innerHTML='<div style="color:#555">Error al cargar.</div>';}
 }
@@ -1357,6 +1690,31 @@ document.getElementById('scores-ver-resultados-btn').addEventListener('click', s
 
 document.getElementById('back-scores-results-btn').addEventListener('click',()=>{
   document.getElementById('scores-results-screen').style.display='none';
+});
+
+document.getElementById('back-mis-puntajes-btn').addEventListener('click',()=>{
+  document.getElementById('mis-puntajes-screen').style.display='none';
+});
+
+document.querySelectorAll('.mp-toggle-btn').forEach(b=>{
+  b.addEventListener('click',()=>setMisPuntajesView(b.dataset.view));
+});
+
+document.querySelectorAll('.global-toggle-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    globalView=b.dataset.view;
+    try{localStorage.setItem('aaaj_global_view',globalView);}catch(_){}
+    document.querySelectorAll('.global-toggle-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===globalView));
+    showScoresResults();
+  });
+});
+
+document.getElementById('download-mis-puntajes-btn').addEventListener('click',()=>{
+  if(!Object.keys(userScores).filter(k=>userScores[k]!==null).length){
+    showToast('Todavía no cargaste puntajes');
+    return;
+  }
+  downloadMyScores();
 });
 
 renderGrid(); updateCounter();
@@ -1964,26 +2322,26 @@ function resetPlayoffToBase(){
 
 
 // ===== TABLA Y SIMULADOR =====
-const API_KEY_TABLA = 'b8bbfc856fd5cf12cd7d697b2b01887d';
 const ESCUDO_MAP = {
-  438:'velezsarsfield',450:'estudiantes',451:'bocajuniors',442:'defensayjusticia',
-  441:'union',446:'lanus',456:'talleres',453:'independiente',460:'sanlorenzo',
-  1064:'clubatleticoplatense',1066:'gimnasiamendoza',1065:'centralcordobadesantiago',
-  478:'instituto',476:'deportivoriestra',457:'newellsoldboys',473:'independienterivadavia',
-  435:'riverplate',458:'argentinosjuniors',440:'belgrano',436:'racingclub',
-  437:'rosariocentral',452:'tigre',2432:'barracascentral',474:'sarmiento',
-  445:'huracan',434:'gimnasialp',449:'banfield',455:'atleticotucuman',
-  463:'aldosivi',2424:'estudiantesderiocuarto'
+  10076:'riverplate',10077:'bocajuniors',10078:'independiente',10079:'velezsarsfield',
+  10080:'racingclub',10081:'huracan',10082:'lanus',10083:'sanlorenzo',10084:'rosariocentral',
+  10086:'argentinosjuniors',10087:'banfield',10089:'clubatleticoplatense',10090:'instituto',
+  10092:'belgrano',10094:'estudiantes',10096:'union',10101:'talleres',10103:'gimnasialp',
+  10201:'newellsoldboys',89396:'tigre',161727:'atleticotucuman',161728:'aldosivi',
+  161729:'independienterivadavia',161730:'defensayjusticia',202757:'sarmiento',
+  213534:'barracascentral',213591:'estudiantesderiocuarto',213596:'centralcordobadesantiago',
+  298629:'deportivoriestra',568727:'gimnasiamendoza'
 };
 const NOMBRE_CORTO_T = {
-  438:'Vélez',450:'Estudiantes',451:'Boca',442:'Def. Justicia',441:'Unión SF',
-  446:'Lanús',456:'Talleres',453:'Independiente',460:'San Lorenzo',1064:'Platense',
-  1066:'Gimnasia M',1065:'Cen. Córdoba',478:'Instituto',476:'Riestra',457:"Newell's",
-  473:'Ind. Rivadavia',435:'River',458:'Argentinos',440:'Belgrano',436:'Racing',
-  437:'Rosario C',452:'Tigre',2432:'Barracas C',474:'Sarmiento',445:'Huracán',
-  434:'Gimnasia LP',449:'Banfield',455:'Atl. Tucumán',463:'Aldosivi',2424:'Est. Río Cuarto'
+  10076:'River',10077:'Boca',10078:'Independiente',10079:'Vélez',10080:'Racing',
+  10081:'Huracán',10082:'Lanús',10083:'San Lorenzo',10084:'Rosario C',10086:'Argentinos',
+  10087:'Banfield',10089:'Platense',10090:'Instituto',10092:'Belgrano',10094:'Estudiantes',
+  10096:'Unión SF',10101:'Talleres',10103:'Gimnasia LP',10201:"Newell's",89396:'Tigre',
+  161727:'Atl. Tucumán',161728:'Aldosivi',161729:'Ind. Rivadavia',161730:'Def. Justicia',
+  202757:'Sarmiento',213534:'Barracas C',213591:'Est. Río Cuarto',
+  213596:'Cen. Córdoba',298629:'Riestra',568727:'Gimnasia M'
 };
-const AAAJ_ID_T = 458;
+const AAAJ_ID_T = 10086;
 const FIXTURE_T = {
   A:[
     {fecha:13,partidos:[{h:446,a:1064},{h:441,a:476},{h:460,a:450},{h:1066,a:438},{h:1065,a:457},{h:478,a:442},{h:451,a:456},{h:453,a:436}]},
@@ -2001,7 +2359,9 @@ const FIXTURE_T = {
   ]
 };
 
-let tablaData=null, tablaZona='B', simZonaT='B', selectedTeamsT=[], simStateT=null, simFechaIdxT=0, elimOpenT=false, tablaNextRival={}, simModeActive=false, simAutoTimer=null;
+const TABLA_DATA_HARDCODED = [[{"rank":1,"team":{"id":10094,"name":"Estudiantes"},"points":31,"goalsDiff":12,"form":"LWWDW","all":{"played":16,"win":9,"draw":4,"lose":3,"goals":{"for":19,"against":7}}},{"rank":2,"team":{"id":10077,"name":"Boca Juniors"},"points":30,"goalsDiff":13,"form":"DWWWL","all":{"played":16,"win":8,"draw":6,"lose":2,"goals":{"for":22,"against":9}}},{"rank":3,"team":{"id":10079,"name":"Velez Sarsfield"},"points":28,"goalsDiff":6,"form":"LWDDD","all":{"played":16,"win":7,"draw":7,"lose":2,"goals":{"for":18,"against":12}}},{"rank":4,"team":{"id":10101,"name":"Talleres"},"points":26,"goalsDiff":4,"form":"WWDDL","all":{"played":16,"win":7,"draw":5,"lose":4,"goals":{"for":17,"against":13}}},{"rank":5,"team":{"id":10078,"name":"Independiente"},"points":24,"goalsDiff":4,"form":"WDWLW","all":{"played":16,"win":6,"draw":6,"lose":4,"goals":{"for":24,"against":20}}},{"rank":6,"team":{"id":10082,"name":"Lanus"},"points":24,"goalsDiff":3,"form":"WLDDL","all":{"played":16,"win":6,"draw":6,"lose":4,"goals":{"for":18,"against":15}}},{"rank":7,"team":{"id":10083,"name":"San Lorenzo"},"points":22,"goalsDiff":0,"form":"WDDWL","all":{"played":16,"win":5,"draw":7,"lose":4,"goals":{"for":14,"against":14}}},{"rank":8,"team":{"id":10096,"name":"Union"},"points":21,"goalsDiff":4,"form":"LLDDW","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":24,"against":20}}},{"rank":9,"team":{"id":10090,"name":"Instituto"},"points":21,"goalsDiff":0,"form":"WWLDW","all":{"played":16,"win":6,"draw":3,"lose":7,"goals":{"for":17,"against":17}}},{"rank":10,"team":{"id":161730,"name":"Defensa y Justicia"},"points":19,"goalsDiff":-3,"form":"LLLLL","all":{"played":16,"win":4,"draw":7,"lose":5,"goals":{"for":18,"against":21}}},{"rank":11,"team":{"id":568727,"name":"Gimnasia Mendoza"},"points":19,"goalsDiff":-8,"form":"WDWLW","all":{"played":16,"win":5,"draw":4,"lose":7,"goals":{"for":14,"against":22}}},{"rank":12,"team":{"id":10089,"name":"Club Atletico Platense"},"points":16,"goalsDiff":-5,"form":"DDLLL","all":{"played":16,"win":3,"draw":7,"lose":6,"goals":{"for":10,"against":15}}},{"rank":13,"team":{"id":213596,"name":"Central Cordoba de Santiago"},"points":16,"goalsDiff":-10,"form":"LLWDL","all":{"played":16,"win":4,"draw":4,"lose":8,"goals":{"for":11,"against":21}}},{"rank":14,"team":{"id":10201,"name":"Newell's Old Boys"},"points":15,"goalsDiff":-12,"form":"WDWDD","all":{"played":16,"win":3,"draw":6,"lose":7,"goals":{"for":15,"against":27}}},{"rank":15,"team":{"id":298629,"name":"Deportivo Riestra"},"points":11,"goalsDiff":-7,"form":"LLLWD","all":{"played":16,"win":1,"draw":8,"lose":7,"goals":{"for":5,"against":12}}}],[{"rank":1,"team":{"id":161729,"name":"Independiente Rivadavia"},"points":34,"goalsDiff":14,"form":"WDWDL","all":{"played":16,"win":10,"draw":4,"lose":2,"goals":{"for":29,"against":15}}},{"rank":2,"team":{"id":10076,"name":"River Plate"},"points":29,"goalsDiff":10,"form":"WWLWL","all":{"played":16,"win":9,"draw":2,"lose":5,"goals":{"for":22,"against":12}}},{"rank":3,"team":{"id":10086,"name":"Argentinos Juniors"},"points":29,"goalsDiff":4,"form":"LWWLW","all":{"played":16,"win":8,"draw":5,"lose":3,"goals":{"for":17,"against":13}}},{"rank":4,"team":{"id":10084,"name":"Rosario Central"},"points":28,"goalsDiff":4,"form":"WLWWD","all":{"played":16,"win":8,"draw":4,"lose":4,"goals":{"for":20,"against":16}}},{"rank":5,"team":{"id":10092,"name":"Belgrano"},"points":26,"goalsDiff":4,"form":"WDLWW","all":{"played":16,"win":7,"draw":5,"lose":4,"goals":{"for":17,"against":13}}},{"rank":6,"team":{"id":10103,"name":"Gimnasia LP"},"points":26,"goalsDiff":0,"form":"LWWWW","all":{"played":16,"win":8,"draw":2,"lose":6,"goals":{"for":19,"against":19}}},{"rank":7,"team":{"id":10081,"name":"Huracan"},"points":22,"goalsDiff":4,"form":"WDLDW","all":{"played":16,"win":5,"draw":7,"lose":4,"goals":{"for":17,"against":13}}},{"rank":8,"team":{"id":10080,"name":"Racing Club"},"points":21,"goalsDiff":2,"form":"LLDDD","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":17,"against":15}}},{"rank":9,"team":{"id":213534,"name":"Barracas Central"},"points":21,"goalsDiff":0,"form":"LWDDL","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":15,"against":15}}},{"rank":10,"team":{"id":89396,"name":"Tigre"},"points":20,"goalsDiff":3,"form":"LDDLD","all":{"played":16,"win":4,"draw":8,"lose":4,"goals":{"for":18,"against":15}}},{"rank":11,"team":{"id":202757,"name":"Sarmiento"},"points":19,"goalsDiff":-7,"form":"WLLWL","all":{"played":16,"win":6,"draw":1,"lose":9,"goals":{"for":13,"against":20}}},{"rank":12,"team":{"id":10087,"name":"Banfield"},"points":18,"goalsDiff":-2,"form":"LLDDW","all":{"played":16,"win":5,"draw":3,"lose":8,"goals":{"for":17,"against":19}}},{"rank":13,"team":{"id":161727,"name":"Atletico Tucuman"},"points":14,"goalsDiff":-5,"form":"LDLDW","all":{"played":16,"win":3,"draw":5,"lose":8,"goals":{"for":15,"against":20}}},{"rank":14,"team":{"id":161728,"name":"Aldosivi"},"points":8,"goalsDiff":-13,"form":"DLDLD","all":{"played":16,"win":0,"draw":8,"lose":8,"goals":{"for":6,"against":19}}},{"rank":15,"team":{"id":213591,"name":"Estudiantes de Rio Cuarto"},"points":5,"goalsDiff":-19,"form":"DLLLL","all":{"played":16,"win":1,"draw":2,"lose":13,"goals":{"for":5,"against":24}}}],[{"rank":1,"team":{"id":161729,"name":"Independiente Rivadavia"},"points":34,"goalsDiff":14,"form":"WDWDL","all":{"played":16,"win":10,"draw":4,"lose":2,"goals":{"for":29,"against":15}}},{"rank":2,"team":{"id":10094,"name":"Estudiantes"},"points":31,"goalsDiff":12,"form":"LWWDW","all":{"played":16,"win":9,"draw":4,"lose":3,"goals":{"for":19,"against":7}}},{"rank":3,"team":{"id":10077,"name":"Boca Juniors"},"points":30,"goalsDiff":13,"form":"DWWWL","all":{"played":16,"win":8,"draw":6,"lose":2,"goals":{"for":22,"against":9}}},{"rank":4,"team":{"id":10076,"name":"River Plate"},"points":29,"goalsDiff":10,"form":"WWLWL","all":{"played":16,"win":9,"draw":2,"lose":5,"goals":{"for":22,"against":12}}},{"rank":5,"team":{"id":10086,"name":"Argentinos Juniors"},"points":29,"goalsDiff":4,"form":"LWWLW","all":{"played":16,"win":8,"draw":5,"lose":3,"goals":{"for":17,"against":13}}},{"rank":6,"team":{"id":10079,"name":"Velez Sarsfield"},"points":28,"goalsDiff":6,"form":"LWDDD","all":{"played":16,"win":7,"draw":7,"lose":2,"goals":{"for":18,"against":12}}},{"rank":7,"team":{"id":10084,"name":"Rosario Central"},"points":28,"goalsDiff":4,"form":"WLWWD","all":{"played":16,"win":8,"draw":4,"lose":4,"goals":{"for":20,"against":16}}},{"rank":8,"team":{"id":10101,"name":"Talleres"},"points":26,"goalsDiff":4,"form":"WWDDL","all":{"played":16,"win":7,"draw":5,"lose":4,"goals":{"for":17,"against":13}}},{"rank":9,"team":{"id":10092,"name":"Belgrano"},"points":26,"goalsDiff":4,"form":"WDLWW","all":{"played":16,"win":7,"draw":5,"lose":4,"goals":{"for":17,"against":13}}},{"rank":10,"team":{"id":10103,"name":"Gimnasia LP"},"points":26,"goalsDiff":0,"form":"LWWWW","all":{"played":16,"win":8,"draw":2,"lose":6,"goals":{"for":19,"against":19}}},{"rank":11,"team":{"id":10078,"name":"Independiente"},"points":24,"goalsDiff":4,"form":"WDWLW","all":{"played":16,"win":6,"draw":6,"lose":4,"goals":{"for":24,"against":20}}},{"rank":12,"team":{"id":10082,"name":"Lanus"},"points":24,"goalsDiff":3,"form":"WLDDL","all":{"played":16,"win":6,"draw":6,"lose":4,"goals":{"for":18,"against":15}}},{"rank":13,"team":{"id":10081,"name":"Huracan"},"points":22,"goalsDiff":4,"form":"WDLDW","all":{"played":16,"win":5,"draw":7,"lose":4,"goals":{"for":17,"against":13}}},{"rank":14,"team":{"id":10083,"name":"San Lorenzo"},"points":22,"goalsDiff":0,"form":"WDDWL","all":{"played":16,"win":5,"draw":7,"lose":4,"goals":{"for":14,"against":14}}},{"rank":15,"team":{"id":10096,"name":"Union"},"points":21,"goalsDiff":4,"form":"LLDDW","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":24,"against":20}}},{"rank":16,"team":{"id":10080,"name":"Racing Club"},"points":21,"goalsDiff":2,"form":"LLDDD","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":17,"against":15}}},{"rank":17,"team":{"id":10090,"name":"Instituto"},"points":21,"goalsDiff":0,"form":"WWLDW","all":{"played":16,"win":6,"draw":3,"lose":7,"goals":{"for":17,"against":17}}},{"rank":18,"team":{"id":213534,"name":"Barracas Central"},"points":21,"goalsDiff":0,"form":"LWDDL","all":{"played":16,"win":5,"draw":6,"lose":5,"goals":{"for":15,"against":15}}},{"rank":19,"team":{"id":89396,"name":"Tigre"},"points":20,"goalsDiff":3,"form":"LDDLD","all":{"played":16,"win":4,"draw":8,"lose":4,"goals":{"for":18,"against":15}}},{"rank":20,"team":{"id":161730,"name":"Defensa y Justicia"},"points":19,"goalsDiff":-3,"form":"LLLLL","all":{"played":16,"win":4,"draw":7,"lose":5,"goals":{"for":18,"against":21}}},{"rank":21,"team":{"id":202757,"name":"Sarmiento"},"points":19,"goalsDiff":-7,"form":"WLLWL","all":{"played":16,"win":6,"draw":1,"lose":9,"goals":{"for":13,"against":20}}},{"rank":22,"team":{"id":568727,"name":"Gimnasia Mendoza"},"points":19,"goalsDiff":-8,"form":"WDWLW","all":{"played":16,"win":5,"draw":4,"lose":7,"goals":{"for":14,"against":22}}},{"rank":23,"team":{"id":10087,"name":"Banfield"},"points":18,"goalsDiff":-2,"form":"LLDDW","all":{"played":16,"win":5,"draw":3,"lose":8,"goals":{"for":17,"against":19}}},{"rank":24,"team":{"id":10089,"name":"Club Atletico Platense"},"points":16,"goalsDiff":-5,"form":"DDLLL","all":{"played":16,"win":3,"draw":7,"lose":6,"goals":{"for":10,"against":15}}},{"rank":25,"team":{"id":213596,"name":"Central Cordoba de Santiago"},"points":16,"goalsDiff":-10,"form":"LLWDL","all":{"played":16,"win":4,"draw":4,"lose":8,"goals":{"for":11,"against":21}}},{"rank":26,"team":{"id":10201,"name":"Newell's Old Boys"},"points":15,"goalsDiff":-12,"form":"WDWDD","all":{"played":16,"win":3,"draw":6,"lose":7,"goals":{"for":15,"against":27}}},{"rank":27,"team":{"id":161727,"name":"Atletico Tucuman"},"points":14,"goalsDiff":-5,"form":"LDLDW","all":{"played":16,"win":3,"draw":5,"lose":8,"goals":{"for":15,"against":20}}},{"rank":28,"team":{"id":298629,"name":"Deportivo Riestra"},"points":11,"goalsDiff":-7,"form":"LLLWD","all":{"played":16,"win":1,"draw":8,"lose":7,"goals":{"for":5,"against":12}}},{"rank":29,"team":{"id":161728,"name":"Aldosivi"},"points":8,"goalsDiff":-13,"form":"DLDLD","all":{"played":16,"win":0,"draw":8,"lose":8,"goals":{"for":6,"against":19}}},{"rank":30,"team":{"id":213591,"name":"Estudiantes de Rio Cuarto"},"points":5,"goalsDiff":-19,"form":"DLLLL","all":{"played":16,"win":1,"draw":2,"lose":13,"goals":{"for":5,"against":24}}}],[{"rank":1,"team":{"id":10077,"name":"Boca Juniors"},"points":159,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":2,"team":{"id":10076,"name":"River Plate"},"points":152,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":3,"team":{"id":10080,"name":"Racing Club"},"points":144,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":4,"team":{"id":10079,"name":"Velez Sarsfield"},"points":144,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":5,"team":{"id":10086,"name":"Argentinos Juniors"},"points":142,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":6,"team":{"id":10084,"name":"Rosario Central"},"points":141,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":7,"team":{"id":10094,"name":"Estudiantes"},"points":136,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":8,"team":{"id":10078,"name":"Independiente"},"points":134,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":9,"team":{"id":10082,"name":"Lanus"},"points":133,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":10,"team":{"id":10101,"name":"Talleres"},"points":132,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":11,"team":{"id":10081,"name":"Huracan"},"points":131,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":12,"team":{"id":161729,"name":"Independiente Rivadavia"},"points":123,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":13,"team":{"id":10096,"name":"Union"},"points":120,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":14,"team":{"id":213534,"name":"Barracas Central"},"points":119,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":15,"team":{"id":10083,"name":"San Lorenzo"},"points":118,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":16,"team":{"id":161730,"name":"Defensa y Justicia"},"points":115,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":17,"team":{"id":10103,"name":"Gimnasia LP"},"points":112,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":18,"team":{"id":10092,"name":"Belgrano"},"points":112,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":19,"team":{"id":298629,"name":"Deportivo Riestra"},"points":111,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":20,"team":{"id":10089,"name":"Club Atletico Platense"},"points":108,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":21,"team":{"id":89396,"name":"Tigre"},"points":108,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":22,"team":{"id":10090,"name":"Instituto"},"points":108,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":23,"team":{"id":568727,"name":"Gimnasia Mendoza"},"points":19,"goalsDiff":0,"form":"","all":{"played":16,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":24,"team":{"id":213596,"name":"Central Cordoba de Santiago"},"points":100,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":25,"team":{"id":161727,"name":"Atletico Tucuman"},"points":98,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":26,"team":{"id":10201,"name":"Newell's Old Boys"},"points":97,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":27,"team":{"id":10087,"name":"Banfield"},"points":94,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":28,"team":{"id":202757,"name":"Sarmiento"},"points":89,"goalsDiff":0,"form":"","all":{"played":89,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":29,"team":{"id":161728,"name":"Aldosivi"},"points":41,"goalsDiff":0,"form":"","all":{"played":48,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}},{"rank":30,"team":{"id":213591,"name":"Estudiantes de Rio Cuarto"},"points":5,"goalsDiff":0,"form":"","all":{"played":16,"win":0,"draw":0,"lose":0,"goals":{"for":0,"against":0}}}]];
+
+let tablaData=TABLA_DATA_HARDCODED, tablaZona='B', simZonaT='B', selectedTeamsT=[], simStateT=null, simFechaIdxT=0, elimOpenT=false, tablaNextRival={}, simModeActive=false, simAutoTimer=null;
 
 function escudoImgT(id,size=22){
   const img=document.createElement('img');
@@ -2009,40 +2369,6 @@ function escudoImgT(id,size=22){
   img.src=`/fotosEscudos/${ESCUDO_MAP[id]||'argentinosjuniors'}.png`;
   img.onerror=()=>{img.style.display='none';};
   return img;
-}
-
-async function fetchTablaData(){
-  const [sRes,f13Res,f14Res]=await Promise.all([
-    fetch(`https://v3.football.api-sports.io/standings?league=128&season=2026`,{headers:{'x-apisports-key':API_KEY_TABLA}}),
-    fetch(`https://v3.football.api-sports.io/fixtures?league=128&season=2026&round=Regular%20Season%20-%2013`,{headers:{'x-apisports-key':API_KEY_TABLA}}),
-    fetch(`https://v3.football.api-sports.io/fixtures?league=128&season=2026&round=Regular%20Season%20-%2014`,{headers:{'x-apisports-key':API_KEY_TABLA}})
-  ]);
-  const sData=await sRes.json();
-  const f13Data=await f13Res.json();
-  const f14Data=await f14Res.json();
-  // Construir mapa próximo rival: para cada equipo, si ya jugó fecha 13 → próximo es 14, sino es 13
-  const nextRival={};
-  const played13=new Set();
-  (f13Data.response||[]).forEach(f=>{
-    if(f.fixture.status.short==='FT'||f.fixture.status.short==='AET'||f.fixture.status.short==='PEN'){
-      played13.add(f.teams.home.id);
-      played13.add(f.teams.away.id);
-    }
-  });
-  // Asignar próximo rival fecha 13 (para los que no jugaron aún)
-  (f13Data.response||[]).forEach(f=>{
-    const ns=f.fixture.status.short==='NS'||f.fixture.status.short==='1H'||f.fixture.status.short==='HT'||f.fixture.status.short==='2H';
-    if(ns){
-      nextRival[f.teams.home.id]={id:f.teams.away.id,local:true};
-      nextRival[f.teams.away.id]={id:f.teams.home.id,local:false};
-    }
-  });
-  // Asignar próximo rival fecha 14 (para los que ya jugaron fecha 13)
-  (f14Data.response||[]).forEach(f=>{
-    if(!nextRival[f.teams.home.id])nextRival[f.teams.home.id]={id:f.teams.away.id,local:true};
-    if(!nextRival[f.teams.away.id])nextRival[f.teams.away.id]={id:f.teams.home.id,local:false};
-  });
-  return {standings:sData.response[0].league.standings, nextRival};
 }
 
 function formChips(form){
@@ -2421,7 +2747,7 @@ function openTabla(){
   document.getElementById('tabla-screen').style.display='block';
   document.getElementById('tabla-fab').style.display='none';
   document.getElementById('fecha-fab').style.display='none';
-  if(!tablaData) loadTablaData();
+  loadTablaData();
 }
 function closeTabla(){
   document.getElementById('tabla-screen').style.display='none';
@@ -2430,20 +2756,12 @@ function closeTabla(){
 }
 
 async function loadTablaData(){
-  try{
-    const result=await fetchTablaData();
-    tablaData=result.standings;
-    tablaNextRival=result.nextRival;
-    // Default: Zona B (donde está Argentinos)
-    renderTablaT(tablaData[1],document.getElementById('tabla-content'),tablaNextRival);
-    renderAnualT(tablaData[2],document.getElementById('anual-content'));
-    renderPromediosT(tablaData[3],document.getElementById('promedios-content'));
-    initPlayoff();
-  }catch(e){
-    ['tabla-content','anual-content','promedios-content'].forEach(id=>{
-      document.getElementById(id).innerHTML='<div style="text-align:center;color:var(--rojo);font-size:12px;padding:20px;">Error al cargar. Intentá de nuevo.</div>';
-    });
-  }
+  tablaData = TABLA_DATA_HARDCODED;
+  tablaNextRival = {};
+  renderTablaT(tablaData[1], document.getElementById('tabla-content'), tablaNextRival);
+  renderAnualT(tablaData[2], document.getElementById('anual-content'));
+  renderPromediosT(tablaData[3], document.getElementById('promedios-content'));
+  initPlayoff();
 }
 
 // Tabs
@@ -2466,44 +2784,6 @@ document.querySelectorAll('.zona-btn').forEach(btn=>{
     if(simModeActive&&simStateT){renderTablaInlineMode();}
     else if(tablaData){renderTablaT(tablaData[tablaZona==='A'?0:1],document.getElementById('tabla-content'),tablaNextRival||{});}
   });
-});
-
-// Botón simular inline
-document.getElementById('sim-inline-btn').addEventListener('click',()=>{
-  if(!tablaData)return;
-  simModeActive=!simModeActive;
-  const btn=document.getElementById('sim-inline-btn');
-  const nav=document.getElementById('sim-fecha-nav-inline');
-  if(simModeActive){
-    btn.textContent='✕ Salir';
-    btn.style.background='rgba(229,57,53,0.2)';btn.style.borderColor='var(--rojo)';btn.style.color='#fff';
-    nav.style.display='flex';
-    selectedTeamsT=[];
-    simFechaIdxT=0;
-    // Init simStateT
-    simStateT={
-      A:tablaData[0].map(t=>({id:t.team.id,name:NOMBRE_CORTO_T[t.team.id]||t.team.name,pts:t.points,ptsBase:t.points,form:t.form||'DDDDD'})),
-      B:tablaData[1].map(t=>({id:t.team.id,name:NOMBRE_CORTO_T[t.team.id]||t.team.name,pts:t.points,ptsBase:t.points,form:t.form||'DDDDD'})),
-      resultados:{A:{},B:{}}
-    };
-    renderTablaInlineMode();
-  } else {
-    btn.textContent='⚡ Simular';
-    btn.style.background='transparent';btn.style.borderColor='rgba(255,255,255,0.15)';btn.style.color='rgba(255,255,255,0.5)';
-    nav.style.display='none';
-    simStateT=null;selectedTeamsT=[];
-    renderTablaT(tablaData[tablaZona==='A'?0:1],document.getElementById('tabla-content'),tablaNextRival||{});
-    resetPlayoffToBase();
-  }
-});
-
-// Navegador de fechas inline
-document.getElementById('sim-prev-inline').addEventListener('click',()=>{
-  if(simFechaIdxT>0){simFechaIdxT--;renderTablaInlineMode();}
-});
-document.getElementById('sim-next-inline').addEventListener('click',()=>{
-  const max=(FIXTURE_T[tablaZona]||[]).length-1;
-  if(simFechaIdxT<max){simFechaIdxT++;renderTablaInlineMode();}
 });
 
 // ===== PANEL DE FECHAS =====
@@ -2616,14 +2896,19 @@ async function fetchPrevFormations(fecha){
 async function fetchPrevScores(fecha){
   const container=document.getElementById('prev-fecha-scores');
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes&rival=eq.${encodeURIComponent(fecha.rival)}`,{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(fecha.rival)}`,{
       headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}
     });
     const data=await res.json();
     if(!data.length){container.innerHTML='<div style="text-align:center;color:#555;padding:20px;font-size:13px;">Sin puntajes enviados.</div>';return;}
     const totalVoters=data.length;
-    const totals={},counts2={};
-    data.forEach(row=>{Object.entries(row.puntajes||{}).forEach(([num,val])=>{totals[num]=(totals[num]||0)+Number(val);counts2[num]=(counts2[num]||0)+1;});});
+    const totals={},counts2={},figureVotes={};
+    data.forEach(row=>{
+      Object.entries(row.puntajes||{}).forEach(([num,val])=>{totals[num]=(totals[num]||0)+Number(val);counts2[num]=(counts2[num]||0)+1;});
+      if(row.figura!=null) figureVotes[row.figura]=(figureVotes[row.figura]||0)+1;
+    });
+    const topFigure=Object.entries(figureVotes).sort((a,b)=>b[1]-a[1])[0];
+    const prevFigFid=topFigure?Number(topFigure[0]):null;
     const results=Object.keys(totals).map(num=>{
       const p=fecha.playedSquad?.find(s=>s.num===Number(num));
       return{num:Number(num),name:p?.name||`#${num}`,fid:p?.fid||0,avg:totals[num]/counts2[num]};
@@ -2642,6 +2927,12 @@ async function fetchPrevScores(fecha){
       row.appendChild(makeAvatar(FOTO(p.fid),p.num,36));
       const inf=document.createElement('div');inf.style.cssText='flex:1;';
       const nm=document.createElement('div');nm.style.cssText='font-size:13px;color:#fff;';nm.textContent=p.name;
+      if(prevFigFid!=null && p.fid===prevFigFid){
+        const star=document.createElement('span');
+        star.style.cssText='color:#ffc107;font-size:13px;margin-left:5px;text-shadow:0 0 4px rgba(255,193,7,0.6);';
+        star.textContent='★';
+        nm.appendChild(star);
+      }
       const num=document.createElement('div');num.style.cssText='font-size:11px;color:#555;';num.textContent=p?.tipo==='dt'?'DT':`#${p.num}`;
       inf.appendChild(nm);inf.appendChild(num);row.appendChild(inf);
       const val=document.createElement('div');
