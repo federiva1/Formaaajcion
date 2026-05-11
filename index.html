@@ -2042,11 +2042,17 @@ function advanceWinner(state, ronda, matchIdx, winnerId){
 function renderPlayoff(){
   const container=document.getElementById('playoff-bracket');
   if(!container) return;
+  // Preservar scroll del contenedor: al borrar innerHTML el navegador pierde el
+  // ancla de scroll-anchoring (el <img> clickeado se destruye) y en mobile
+  // el scrollTop salta al inicio.
+  const scrollHost=container.closest('#tabla-screen')||document.scrollingElement;
+  const savedScrollTop=scrollHost?scrollHost.scrollTop:0;
   // Limpiar tooltip viejo
   const oldTip=document.getElementById('playoff-tooltip');
   if(oldTip) oldTip.remove();
   if(!playoffState){
     container.innerHTML='<div style="text-align:center;color:#555;font-size:12px;padding:16px;">Cargando...</div>';
+    if(scrollHost) scrollHost.scrollTop=savedScrollTop;
     return;
   }
   container.innerHTML='';
@@ -2294,6 +2300,7 @@ function renderPlayoff(){
 
   wrapper.appendChild(svg);
   container.appendChild(wrapper);
+  if(scrollHost) scrollHost.scrollTop=savedScrollTop;
 }
 
 function initPlayoff(){
