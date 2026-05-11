@@ -1930,19 +1930,19 @@ function getTop8(zona){
 }
 
 function buildPlayoffState(top8A, top8B){
-  // Layout en espejo:
+  // Layout en espejo (orden AFA Apertura 2026):
   // IZQUIERDA: oct[0..3] → qtr[0..1] → semi[0] → fin[0]
   // DERECHA:   oct[4..7] → qtr[2..3] → semi[1] → fin[0]
-  // Cruces: 1A-8B, 2A-7B, 3A-6B, 4A-5B | 1B-8A, 2B-7A, 3B-6A, 4B-5A
+  // Cruces por lado: 1A-8B, 4B-5A, 2B-7A, 3A-6B | 1B-8A, 4A-5B, 2A-7B, 3B-6A
   const oct=[
     {top:top8A[0],bot:top8B[7],winner:null}, // izq-1: 1A vs 8B
-    {top:top8A[1],bot:top8B[6],winner:null}, // izq-2: 2A vs 7B
-    {top:top8A[2],bot:top8B[5],winner:null}, // izq-3: 3A vs 6B
-    {top:top8A[3],bot:top8B[4],winner:null}, // izq-4: 4A vs 5B
+    {top:top8B[3],bot:top8A[4],winner:null}, // izq-2: 4B vs 5A
+    {top:top8B[1],bot:top8A[6],winner:null}, // izq-3: 2B vs 7A
+    {top:top8A[2],bot:top8B[5],winner:null}, // izq-4: 3A vs 6B
     {top:top8B[0],bot:top8A[7],winner:null}, // der-1: 1B vs 8A
-    {top:top8B[1],bot:top8A[6],winner:null}, // der-2: 2B vs 7A
-    {top:top8B[2],bot:top8A[5],winner:null}, // der-3: 3B vs 6A
-    {top:top8B[3],bot:top8A[4],winner:null}, // der-4: 4B vs 5A
+    {top:top8A[3],bot:top8B[4],winner:null}, // der-2: 4A vs 5B
+    {top:top8A[1],bot:top8B[6],winner:null}, // der-3: 2A vs 7B
+    {top:top8B[2],bot:top8A[5],winner:null}, // der-4: 3B vs 6A
   ];
   return {
     oct,
