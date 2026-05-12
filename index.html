@@ -1942,20 +1942,27 @@ function buildPlayoffState(top8A, top8B){
   // IZQUIERDA: oct[0..3] → qtr[0..1] → semi[0] → fin[0]
   // DERECHA:   oct[4..7] → qtr[2..3] → semi[1] → fin[0]
   // Cruces por lado: 1A-8B, 4B-5A, 2B-7A, 3A-6B | 1B-8A, 4A-5B, 2A-7B, 3B-6A
+  // Octavos resultados fijos (los 8 ganadores reales pasaron a cuartos):
+  // Racing, Central, River, Gimnasia LP | Unión, Belgrano, Huracán, AAAJ
   const oct=[
-    {top:top8A[0],bot:top8B[7],winner:null}, // izq-1: 1A vs 8B
-    {top:top8B[3],bot:top8A[4],winner:null}, // izq-2: 4B vs 5A
-    {top:top8B[1],bot:top8A[6],winner:null}, // izq-3: 2B vs 7A
-    {top:top8A[2],bot:top8B[5],winner:null}, // izq-4: 3A vs 6B
-    {top:top8B[0],bot:top8A[7],winner:null}, // der-1: 1B vs 8A
-    {top:top8A[3],bot:top8B[4],winner:null}, // der-2: 4A vs 5B
-    {top:top8A[1],bot:top8B[6],winner:null}, // der-3: 2A vs 7B
-    {top:top8B[2],bot:top8A[5],winner:null}, // der-4: 3B vs 6A
+    {top:top8A[0],bot:top8B[7],winner:top8B[7]}, // izq-1: Racing
+    {top:top8B[3],bot:top8A[4],winner:top8B[3]}, // izq-2: Central
+    {top:top8B[1],bot:top8A[6],winner:top8B[1]}, // izq-3: River
+    {top:top8A[2],bot:top8B[5],winner:top8B[5]}, // izq-4: Gimnasia LP
+    {top:top8B[0],bot:top8A[7],winner:top8A[7]}, // der-1: Unión
+    {top:top8A[3],bot:top8B[4],winner:top8B[4]}, // der-2: Belgrano
+    {top:top8A[1],bot:top8B[6],winner:top8B[6]}, // der-3: Huracán
+    {top:top8B[2],bot:top8A[5],winner:top8B[2]}, // der-4: AAAJ
+  ];
+  // Cuartos: ganadores de octavos ya cargados (click habilitado para simular)
+  const qtr=[
+    {top:oct[0].winner,bot:oct[1].winner,winner:null}, // Racing vs Central
+    {top:oct[2].winner,bot:oct[3].winner,winner:null}, // River vs Gimnasia
+    {top:oct[4].winner,bot:oct[5].winner,winner:null}, // Unión vs Belgrano
+    {top:oct[6].winner,bot:oct[7].winner,winner:null}, // Huracán vs AAAJ
   ];
   return {
-    oct,
-    qtr:[{top:null,bot:null,winner:null},{top:null,bot:null,winner:null},
-         {top:null,bot:null,winner:null},{top:null,bot:null,winner:null}],
+    oct, qtr,
     semi:[{top:null,bot:null,winner:null},{top:null,bot:null,winner:null}],
     fin:[{top:null,bot:null,winner:null}]
   };
@@ -2217,7 +2224,7 @@ function renderPlayoff(){
       const ey = ti===0 ? y+2 : y+MH+MGAP+2;
       const isW = match.winner===tid;
       const isL = match.winner && match.winner!==tid;
-      const canClick = match.top && match.bot && tid;
+      const canClick = match.top && match.bot && tid && ronda !== 'oct'; // octavos fijos
 
       if(isW){
         const wr=document.createElementNS('http://www.w3.org/2000/svg','rect');
