@@ -499,6 +499,10 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // ============================================================
 // FECHA ACTUAL (actualizar cada fecha):
 const RIVAL = 'Huracán';
+// Clave única usada para guardar/consultar en Supabase. Tiene que ser distinta
+// de cualquier `rival` previo en la tabla cuando el mismo equipo se repite
+// (p. ej. fase regular vs playoff). RIVAL queda solo para mostrar en pantalla.
+const RIVAL_KEY = 'Huracán Playoff 2';
 const LS_KEY = 'aaaj_vs_huracan_playoff2';
 const LS_FORMATION_KEY = 'aaaj_vs_huracan_playoff2_formacion';
 const LS_SCORES_KEY = 'aaaj_vs_huracan_playoff2_puntajes';
@@ -531,6 +535,7 @@ const FECHAS = [
     num: 'PO2',
     label: 'Playoff 2',
     rival: 'Huracán',
+    rivalKey: 'Huracán Playoff 2',
     escudoFile: 'huracan',
     isCurrent: true
   },
@@ -1085,14 +1090,14 @@ document.getElementById('confirm-btn').addEventListener('click',async()=>{
     const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones`,{
       method:'POST',
       headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Prefer':'return=minimal'},
-      body:JSON.stringify({jugadores,rival:RIVAL,device_id:getDeviceId()})
+      body:JSON.stringify({jugadores,rival:RIVAL_KEY,device_id:getDeviceId()})
     });
     if(res.ok||res.status===201){
       try{localStorage.setItem(LS_KEY,'1');localStorage.setItem(LS_FORMATION_KEY,JSON.stringify(jugadores));}catch(e){}
       if(rivalVisible){ rivalElements.forEach(el=>el.remove()); rivalElements=[]; rivalVisible=false; document.getElementById('rival-btn').classList.remove('active'); }
       updateCounter();
       try{
-        const allRes=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(RIVAL)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
+        const allRes=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(RIVAL_KEY)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
         const allData=await allRes.json();
         if(Array.isArray(allData)&&allData.length>=2){
           const counts={};
@@ -1123,7 +1128,7 @@ async function showResults(){
   const totalEl=document.getElementById('total-votes');
   list.innerHTML='<div id="results-loading">Cargando...</div>'; totalEl.textContent='';
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(RIVAL)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(RIVAL_KEY)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
     const data=await res.json();
     const total=data.length;
     if(total===0){list.innerHTML='<div id="results-loading">Todavía no hay formaciones enviadas.</div>';return;}
@@ -1638,7 +1643,7 @@ document.getElementById('scores-confirm-btn').addEventListener('click',async()=>
     await fetch(`${SUPABASE_URL}/rest/v1/puntajes`,{
       method:'POST',
       headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Prefer':'return=minimal'},
-      body:JSON.stringify({rival:RIVAL,puntajes:puntajesFiltered,figura:userFigure})
+      body:JSON.stringify({rival:RIVAL_KEY,puntajes:puntajesFiltered,figura:userFigure})
     });
     try{localStorage.setItem(LS_SCORES_KEY,'1');}catch(e){}
     checkScoresReady();
@@ -1661,7 +1666,7 @@ async function showScoresResults(){
   const list=document.getElementById('scores-results-list');
   list.innerHTML='<div style="color:#555;text-align:center;padding:20px;">Cargando...</div>';
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(RIVAL)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(RIVAL_KEY)}`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
     const data=await res.json();
     if(!data.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px;">Sin resultados aún.</div>';document.getElementById('scores-total-votes').textContent='';return;}
     const totalVoters=data.length;
@@ -1890,7 +1895,7 @@ async function openFeed(){
 
   const deviceId=getDeviceId();
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=id,jugadores,likes,device_id,created_at&order=likes.desc,created_at.desc&limit=80&rival=eq.${encodeURIComponent(RIVAL)}`,{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=id,jugadores,likes,device_id,created_at&order=likes.desc,created_at.desc&limit=80&rival=eq.${encodeURIComponent(RIVAL_KEY)}`,{
       headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}
     });
     const data=await res.json();
@@ -2894,7 +2899,7 @@ async function showPrevFechaResults(fecha){
 async function fetchPrevFormations(fecha){
   const container=document.getElementById('prev-fecha-formations');
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(fecha.rival)}`,{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/formaciones?select=jugadores&rival=eq.${encodeURIComponent(fecha.rivalKey||fecha.rival)}`,{
       headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}
     });
     const data=await res.json();
@@ -2936,7 +2941,7 @@ async function fetchPrevFormations(fecha){
 async function fetchPrevScores(fecha){
   const container=document.getElementById('prev-fecha-scores');
   try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(fecha.rival)}`,{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/puntajes?select=puntajes,figura&rival=eq.${encodeURIComponent(fecha.rivalKey||fecha.rival)}`,{
       headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}
     });
     const data=await res.json();
