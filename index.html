@@ -379,7 +379,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
   <div id="header">
     <h1>⚽ Armá tu formación</h1>
     <div class="rival-tag">AAAJ vs Belgrano</div>
-    <p>Arrastrá jugadores del banco a la cancha · Soltá en el banco para quitar</p>
+    <p>Tocá o arrastrá un jugador del banco a la cancha · Soltá en el banco para quitar</p>
   </div>
   <div id="rival-toggle-bar">
     <button class="rival-toggle-btn" id="rival-btn" onclick="toggleRival()">
@@ -739,6 +739,21 @@ const squad = [
   {num:50, name:'Rodríguez',   fid:186986},
 ].sort((a,b)=>a.num-b.num);
 
+// Posición x/y por defecto al tocar un jugador del banco (tap-to-place).
+// Orientación del armador: AAAJ ataca hacia arriba, arquero abajo (y alto).
+// Los 11 regulares usan coords reales de formaciones previas rotadas 180°; el resto, aproximado por puesto.
+// Si dos caen cerca, placeFromBench los separa; la gente igual los mueve a gusto.
+const DEFAULT_POS = {
+  1:{x:50,y:92}, 12:{x:50,y:92}, 25:{x:50,y:92}, 32:{x:50,y:92}, 50:{x:50,y:92},
+  22:{x:86.6,y:69}, 20:{x:15.5,y:70}, 16:{x:62,y:75}, 6:{x:38,y:75},
+  4:{x:60,y:73}, 3:{x:40,y:73}, 14:{x:15,y:69}, 13:{x:50,y:73}, 18:{x:76,y:70}, 38:{x:70,y:66},
+  24:{x:50,y:54}, 33:{x:50,y:52}, 8:{x:58,y:48}, 42:{x:42,y:48}, 28:{x:54,y:45},
+  10:{x:72.5,y:43}, 11:{x:30,y:43}, 21:{x:62,y:45}, 17:{x:36,y:49}, 7:{x:66,y:50},
+  26:{x:34,y:38}, 19:{x:42,y:38}, 34:{x:46,y:40}, 9:{x:26,y:36},
+  23:{x:75.4,y:26}, 48:{x:23.4,y:26.5}, 27:{x:49.6,y:15},
+  30:{x:50,y:20}, 29:{x:70,y:22}, 31:{x:30,y:22}, 36:{x:60,y:20}, 47:{x:38,y:20},
+};
+
 // Rival squad — Belgrano Playoff 3 (XI titular, posiciones finales)
 const banfieldSquad = [
   {num:25, name:'Cardozo',   fid:643566,  x:50,   y:6},
@@ -759,7 +774,7 @@ const GOALKEEPERS = [12,32];
 const INJURED = [];
 const SUSPENDED = [];
 let onPitch=[], draggingNew=null, activePitchDrag=null;
-let dragOffX=0, dragOffY=0, sending=false, wasReady=false;
+let dragOffX=0, dragOffY=0, dragStartX=0, dragStartY=0, sending=false, wasReady=false;
 let rivalVisible=false, rivalElements=[];
 let userScores={}, scoresWasReady=false;
 let userFigure=(()=>{try{const v=localStorage.getItem(LS_SCORES_KEY+'_figura');return v?Number(v):null;}catch(e){return null;}})();
@@ -921,8 +936,8 @@ function renderGrid() {
     if(isInjured){ const b=document.createElement('div'); b.className='injury-badge'; b.textContent='🏥'; chip.appendChild(b); }
     if(isSuspended){ const b=document.createElement('div'); b.className='injury-badge'; b.style.background='#f9a825'; b.textContent='🟨'; chip.appendChild(b); }
     if(!used&&!blocked){
-      chip.addEventListener('touchstart',e=>{e.preventDefault();draggingNew=p;},{passive:false});
-      chip.addEventListener('mousedown',e=>{e.preventDefault();draggingNew=p;});
+      chip.addEventListener('touchstart',e=>{e.preventDefault();draggingNew=p;dragStartX=e.touches[0].clientX;dragStartY=e.touches[0].clientY;},{passive:false});
+      chip.addEventListener('mousedown',e=>{e.preventDefault();draggingNew=p;dragStartX=e.clientX;dragStartY=e.clientY;});
     }
     grid.appendChild(chip);
   });
@@ -968,6 +983,21 @@ function addToPitch(p,xPct,yPct,silent=false){
   pitch.appendChild(el);
   onPitch.push({num:p.num,name:p.name,fid:p.fid,xPct,yPct,el});
   if(!silent){updateCounter();renderGrid();}
+}
+
+// Tap-to-place: ubica al jugador en su posición por defecto, esquivando a los que ya están.
+function placeFromBench(p){
+  if(onPitch.find(x=>x.num===p.num))return;
+  if(onPitch.length>=11){ showToast('Ya tenés 11 en la cancha — mandá uno al banco primero'); return; }
+  const base=DEFAULT_POS[p.num]||{x:50,y:50};
+  let x=base.x, y=base.y, tries=0;
+  while(tries<32 && onPitch.some(o=>Math.hypot(o.xPct-x,o.yPct-y)<10)){
+    const ang=tries*(Math.PI/4), ring=1+Math.floor(tries/8);
+    x=Math.max(5,Math.min(95,base.x+Math.cos(ang)*9*ring));
+    y=Math.max(8,Math.min(95,base.y+Math.sin(ang)*9*ring));
+    tries++;
+  }
+  addToPitch(p,Math.round(x*10)/10,Math.round(y*10)/10);
 }
 
 function toggleRival(){
@@ -1031,12 +1061,18 @@ function handleEnd(cx,cy){
     }
     grid.classList.remove('drag-over'); activePitchDrag=null;
   } else if(draggingNew){
-    if(isOver(pitch,cx,cy)&&onPitch.length<11){
-      const rect=pitch.getBoundingClientRect();
-      addToPitch(draggingNew,
-        Math.max(3,Math.min(97,((cx-rect.left)/pitch.clientWidth)*100)),
-        Math.max(3,Math.min(97,((cy-rect.top)/pitch.clientHeight)*100))
-      );
+    if(isOver(pitch,cx,cy)){
+      if(onPitch.length<11){
+        const rect=pitch.getBoundingClientRect();
+        addToPitch(draggingNew,
+          Math.max(3,Math.min(97,((cx-rect.left)/pitch.clientWidth)*100)),
+          Math.max(3,Math.min(97,((cy-rect.top)/pitch.clientHeight)*100))
+        );
+      } else {
+        showToast('Ya tenés 11 en la cancha — mandá uno al banco primero');
+      }
+    } else if(Math.hypot(cx-dragStartX,cy-dragStartY)<12){
+      placeFromBench(draggingNew);
     }
     draggingNew=null;
   }
