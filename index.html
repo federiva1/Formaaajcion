@@ -385,7 +385,6 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
     <button class="rival-toggle-btn" id="rival-btn" onclick="toggleRival()">
       <span class="toggle-dot"></span>VER RIVAL (BELGRANO)
     </button>
-    <button class="rival-toggle-btn" onclick="showRivalPositions()" title="Ver posiciones del rival" style="padding:5px 12px;">📋 POS</button>
   </div>
   <div id="pitch-row">
     <div id="pitch">
@@ -740,19 +739,19 @@ const squad = [
   {num:50, name:'Rodríguez',   fid:186986},
 ].sort((a,b)=>a.num-b.num);
 
-// Rival squad — Belgrano Playoff 3 (XI titular; ajustar con 📋 POS)
+// Rival squad — Belgrano Playoff 3 (XI titular, posiciones finales)
 const banfieldSquad = [
   {num:25, name:'Cardozo',   fid:643566,  x:50,   y:6},
   {num:3,  name:'Spörle',    fid:743009,  x:85,   y:26},
-  {num:2,  name:'Maldonado', fid:743052,  x:61,   y:21},
-  {num:14, name:'Morales',   fid:795485,  x:39,   y:21},
-  {num:17, name:'López',     fid:182456,  x:15,   y:26},
-  {num:21, name:'Sánchez',   fid:1118246, x:72,   y:44},
-  {num:5,  name:'Longo',     fid:1132245, x:50,   y:46},
-  {num:24, name:'Rigoni',    fid:371543,  x:28,   y:44},
-  {num:10, name:'Zelarayán', fid:322965,  x:50,   y:60},
-  {num:11, name:'Metili',    fid:748843,  x:65,   y:78},
-  {num:22, name:'Fernández', fid:566676,  x:35,   y:78},
+  {num:2,  name:'Maldonado', fid:743052,  x:36.1, y:21},
+  {num:14, name:'Morales',   fid:795485,  x:14.3, y:26.2},
+  {num:17, name:'López',     fid:182456,  x:64.4, y:20.2},
+  {num:21, name:'Sánchez',   fid:1118246, x:63.2, y:41.6},
+  {num:5,  name:'Longo',     fid:1132245, x:35.2, y:42.7},
+  {num:24, name:'Rigoni',    fid:371543,  x:16.5, y:63.5},
+  {num:10, name:'Zelarayán', fid:322965,  x:49.1, y:65.8},
+  {num:11, name:'Metili',    fid:748843,  x:81.3, y:63.9},
+  {num:22, name:'Fernández', fid:566676,  x:49.8, y:83.6},
 ];
 
 const GOALKEEPERS = [12,32];
