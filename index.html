@@ -23,7 +23,7 @@
   --dark: #0d0d1a;
   --dark2: #1a1a2e;
   --verde-banfield: #2e7d32;
-  --azul-rival: #ffffff;
+  --azul-rival: #6cace4;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -327,7 +327,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
       <div class="carousel-track" id="track-left"></div>
     </div>
     <div class="panel-overlay">
-      <div class="panel-tag">⚽ vs Huracán</div>
+      <div class="panel-tag">⚽ vs Belgrano</div>
       <div class="panel-title">ARMÁ TU FORMACIÓN</div>
       <div class="panel-sub">Elegí los 11 titulares que pondrías vos</div>
       <button class="panel-cta">ENTRAR →</button>
@@ -378,13 +378,14 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
   </div>
   <div id="header">
     <h1>⚽ Armá tu formación</h1>
-    <div class="rival-tag">AAAJ vs Huracán</div>
+    <div class="rival-tag">AAAJ vs Belgrano</div>
     <p>Arrastrá jugadores del banco a la cancha · Soltá en el banco para quitar</p>
   </div>
   <div id="rival-toggle-bar">
     <button class="rival-toggle-btn" id="rival-btn" onclick="toggleRival()">
-      <span class="toggle-dot"></span>VER RIVAL (HURACÁN)
+      <span class="toggle-dot"></span>VER RIVAL (BELGRANO)
     </button>
+    <button class="rival-toggle-btn" onclick="showRivalPositions()" title="Ver posiciones del rival" style="padding:5px 12px;">📋 POS</button>
   </div>
   <div id="pitch-row">
     <div id="pitch">
@@ -439,7 +440,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
   <button class="back-btn" onclick="goHome()">← Volver</button>
   <div class="scores-header">
     <h1>⭐ Puntuá el partido</h1>
-    <div class="rival-tag">AAAJ vs Huracán</div>
+    <div class="rival-tag">AAAJ vs Belgrano</div>
     <p>Poné tu nota del 1 al 10 a cada jugador</p>
   </div>
   <div id="scores-list"></div>
@@ -498,46 +499,54 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 // ============================================================
 // FECHA ACTUAL (actualizar cada fecha):
-const RIVAL = 'Huracán';
+const RIVAL = 'Belgrano';
 // Clave única usada para guardar/consultar en Supabase. Tiene que ser distinta
 // de cualquier `rival` previo en la tabla cuando el mismo equipo se repite
 // (p. ej. fase regular vs playoff). RIVAL queda solo para mostrar en pantalla.
-const RIVAL_KEY = 'Huracán Playoff 2';
-const LS_KEY = 'aaaj_vs_huracan_playoff2';
-const LS_FORMATION_KEY = 'aaaj_vs_huracan_playoff2_formacion';
-const LS_SCORES_KEY = 'aaaj_vs_huracan_playoff2_puntajes';
-const SCORES_ENABLED = true;
+const RIVAL_KEY = 'Belgrano';
+const LS_KEY = 'aaaj_vs_belgrano_playoff3';
+const LS_FORMATION_KEY = 'aaaj_vs_belgrano_playoff3_formacion';
+const LS_SCORES_KEY = 'aaaj_vs_belgrano_playoff3_puntajes';
+const SCORES_ENABLED = false;
 
-const playedSquad = [
-  {num:25, name:'Cortés',     fid:424153,  tipo:'titular'},
-  {num:22, name:'Lozano',     fid:1238138, tipo:'titular'},
-  {num:16, name:'Álvarez',    fid:920404,  tipo:'titular'},
-  {num:6,  name:'Riquelme',   fid:1277345, tipo:'titular'},
-  {num:20, name:'Prieto',     fid:841913,  tipo:'titular'},
-  {num:10, name:'Lescano',    fid:1342579, tipo:'titular'},
-  {num:24, name:'Fattori',    fid:616508,  tipo:'titular'},
-  {num:11, name:'Oroz',       fid:543304,  tipo:'titular'},
-  {num:23, name:'López',      fid:1037535, tipo:'titular'},
-  {num:27, name:'Molina',     fid:728323,  tipo:'titular'},
-  {num:48, name:'Jainikoski', fid:1843096, tipo:'titular'},
-  {num:30, name:'Morales',    fid:785840,  tipo:'suplente'},
-  {num:7,  name:'Giaccone',   fid:1220657, tipo:'suplente'},
-  {num:33, name:'Enzo Pérez', fid:40148,   tipo:'suplente'},
-  {num:8,  name:'Gómez',      fid:1609797, tipo:'suplente'},
-  {num:4,  name:'Godoy',      fid:316878,  tipo:'suplente'},
-  {num:0,  name:'N. Diez',    fid:49658,   tipo:'dt'},
-];
+const playedSquad = [];
 // ============================================================
 
 // ===== HISTORIAL DE FECHAS =====
 const FECHAS = [
+  {
+    num: 'PO3',
+    label: 'Playoff 3',
+    rival: 'Belgrano',
+    escudoFile: 'belgrano',
+    isCurrent: true
+  },
   {
     num: 'PO2',
     label: 'Playoff 2',
     rival: 'Huracán',
     rivalKey: 'Huracán Playoff 2',
     escudoFile: 'huracan',
-    isCurrent: true
+    isCurrent: false,
+    playedSquad: [
+      {num:25, name:'Cortés',     fid:424153,  tipo:'titular'},
+      {num:22, name:'Lozano',     fid:1238138, tipo:'titular'},
+      {num:16, name:'Álvarez',    fid:920404,  tipo:'titular'},
+      {num:6,  name:'Riquelme',   fid:1277345, tipo:'titular'},
+      {num:20, name:'Prieto',     fid:841913,  tipo:'titular'},
+      {num:10, name:'Lescano',    fid:1342579, tipo:'titular'},
+      {num:24, name:'Fattori',    fid:616508,  tipo:'titular'},
+      {num:11, name:'Oroz',       fid:543304,  tipo:'titular'},
+      {num:23, name:'López',      fid:1037535, tipo:'titular'},
+      {num:27, name:'Molina',     fid:728323,  tipo:'titular'},
+      {num:48, name:'Jainikoski', fid:1843096, tipo:'titular'},
+      {num:30, name:'Morales',    fid:785840,  tipo:'suplente'},
+      {num:7,  name:'Giaccone',   fid:1220657, tipo:'suplente'},
+      {num:33, name:'Enzo Pérez', fid:40148,   tipo:'suplente'},
+      {num:8,  name:'Gómez',      fid:1609797, tipo:'suplente'},
+      {num:4,  name:'Godoy',      fid:316878,  tipo:'suplente'},
+      {num:0,  name:'N. Diez',    fid:49658,   tipo:'dt'},
+    ]
   },
   {
     num: 'PO1',
@@ -689,7 +698,7 @@ const FECHAS = [
 ];
 
 const FOTO = id => `/fotos/${id}.png`;
-const FOTO_B = id => `/fotosHuracan/${id}.png`;
+const FOTO_B = id => `/fotosBelgrano/${id}.png`;
 
 const squad = [
   {num:1,  name:'Mangiaut',    fid:1680187},
@@ -731,24 +740,24 @@ const squad = [
   {num:50, name:'Rodríguez',   fid:186986},
 ].sort((a,b)=>a.num-b.num);
 
-// Rival squad — Huracán Playoff 2 (XI base de F16; ajustar con 📋 POS si cambia)
+// Rival squad — Belgrano Playoff 3 (XI titular; ajustar con 📋 POS)
 const banfieldSquad = [
-  {num:1,  name:'Galíndez', fid:146801,  x:50,   y:5.8},
-  {num:25, name:'Ibáñez',   fid:1092826, x:85.7, y:30.7},
-  {num:6,  name:'Pereyra',  fid:889736,  x:36.1, y:22.2},
-  {num:35, name:'Palazzo',  fid:1695062, x:61,   y:22},
-  {num:2,  name:'Blondel',  fid:823206,  x:14.7, y:30},
-  {num:20, name:'Ojeda',    fid:800716,  x:35.5, y:42},
-  {num:15, name:'Waller',   fid:725073,  x:62.6, y:41},
-  {num:8,  name:'Gil',      fid:469590,  x:17.8, y:64.1},
-  {num:7,  name:'Cortés',   fid:1433070, x:82.8, y:62.5},
-  {num:10, name:'Romero',   fid:274528,  x:50.5, y:63.1},
-  {num:9,  name:'Caicedo',  fid:766159,  x:50,   y:82},
+  {num:25, name:'Cardozo',   fid:643566,  x:50,   y:6},
+  {num:3,  name:'Spörle',    fid:743009,  x:85,   y:26},
+  {num:2,  name:'Maldonado', fid:743052,  x:61,   y:21},
+  {num:14, name:'Morales',   fid:795485,  x:39,   y:21},
+  {num:17, name:'López',     fid:182456,  x:15,   y:26},
+  {num:21, name:'Sánchez',   fid:1118246, x:72,   y:44},
+  {num:5,  name:'Longo',     fid:1132245, x:50,   y:46},
+  {num:24, name:'Rigoni',    fid:371543,  x:28,   y:44},
+  {num:10, name:'Zelarayán', fid:322965,  x:50,   y:60},
+  {num:11, name:'Metili',    fid:748843,  x:65,   y:78},
+  {num:22, name:'Fernández', fid:566676,  x:35,   y:78},
 ];
 
 const GOALKEEPERS = [12,32];
-// No convocados para Playoff 2 vs Huracán (squad numbers que NO están en la lista de convocados):
-const INJURED = [1, 3, 13, 19, 28, 29, 36, 38, 42, 50];
+// Playoff 3 vs Belgrano — todos los jugadores de AAAJ elegibles:
+const INJURED = [];
 const SUSPENDED = [];
 let onPitch=[], draggingNew=null, activePitchDrag=null;
 let dragOffX=0, dragOffY=0, sending=false, wasReady=false;
