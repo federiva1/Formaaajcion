@@ -385,6 +385,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
     <button class="rival-toggle-btn" id="rival-btn" onclick="toggleRival()">
       <span class="toggle-dot"></span>VER RIVAL (BELGRANO)
     </button>
+    <button class="rival-toggle-btn" onclick="showRivalPositions()" title="Ver posiciones del rival" style="padding:5px 12px;">📋 POS</button>
   </div>
   <div id="pitch-row">
     <div id="pitch">
@@ -754,7 +755,7 @@ const DEFAULT_POS = {
   30:{x:50,y:20}, 29:{x:70,y:22}, 31:{x:30,y:22}, 36:{x:60,y:20}, 47:{x:38,y:20},
 };
 
-// Rival squad — Belgrano Playoff 3 (XI titular, posiciones finales)
+// Rival squad — Belgrano Playoff 3 (XI titular; ajustar con 📋 POS)
 const banfieldSquad = [
   {num:25, name:'Cardozo',   fid:643566,  x:50,   y:6},
   {num:3,  name:'Spörle',    fid:743009,  x:85,   y:26},
@@ -766,12 +767,12 @@ const banfieldSquad = [
   {num:24, name:'Rigoni',    fid:371543,  x:16.5, y:63.5},
   {num:10, name:'Zelarayán', fid:322965,  x:49.1, y:65.8},
   {num:11, name:'Metili',    fid:748843,  x:81.3, y:63.9},
-  {num:22, name:'Fernández', fid:566676,  x:49.8, y:83.6},
+  {num:9,  name:'Passerini', fid:564614,  x:49.8, y:83.6},
 ];
 
 const GOALKEEPERS = [12,32];
-// Playoff 3 vs Belgrano — todos los jugadores de AAAJ elegibles:
-const INJURED = [];
+// Playoff 3 vs Belgrano — 24 convocados; el resto queda no disponible:
+const INJURED = [1, 3, 13, 18, 19, 28, 29, 31, 34, 36, 38, 42, 50];
 const SUSPENDED = [];
 let onPitch=[], draggingNew=null, activePitchDrag=null;
 let dragOffX=0, dragOffY=0, dragStartX=0, dragStartY=0, sending=false, wasReady=false;
