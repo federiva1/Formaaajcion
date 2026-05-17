@@ -853,6 +853,7 @@ function openApp(section) {
   document.getElementById('tabla-fab').style.display = 'none';
   if (section === 'formation') {
     document.getElementById('app-screen').style.display = 'block';
+    try{ gtag('event','armar_formacion_open',{rival:RIVAL_KEY}); }catch(_){}
   } else {
     document.getElementById('scores-screen').style.display = 'block';
     if (!SCORES_ENABLED) {
@@ -1096,6 +1097,7 @@ try {
 document.getElementById('download-pitch-btn').addEventListener('click',async()=>{
   const btn=document.getElementById('download-pitch-btn');
   if(onPitch.length!==11)return;
+  try{ gtag('event','armar_formacion_download',{rival:RIVAL_KEY}); }catch(_){}
   btn.textContent='Generando...'; btn.disabled=true;
   document.querySelectorAll('.xbtn').forEach(x=>x.style.display='none');
   const rivalWasVisible=rivalVisible;
