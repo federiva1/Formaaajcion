@@ -1,0 +1,2505 @@
+{
+  "fecha_revision": "2026-11-25",
+  "fuentes": {
+    "1976": "https://www.rsssf.org/tablesa/arg76.html",
+    "1977": "https://www.rsssf.org/tablesa/arg77.html",
+    "1978": "https://www.rsssf.org/tablesa/arg78.html",
+    "1979": "https://www.rsssf.org/tablesa/arg79.html",
+    "1980": "https://www.rsssf.org/tablesa/arg80.html",
+    "champ": "https://www.rsssf.org/tablesa/arg-champdet-1980-1989.html",
+    "copa": "https://www.rsssf.org/sacups/copa85.html",
+    "clausura": "https://www.rsssf.org/tablesa/arg2010.html",
+    "goles": "https://www.rsssf.org/players/maradonadata.html"
+  },
+  "alcance": "Contraste de fecha, rival y marcador. La coincidencia no valida alineaciones, árbitros, público ni presencia individual de Diego.",
+  "campanas": {
+    "metropolitano_1984": [
+      {
+        "id": "Fecha 01",
+        "fecha": "01/04/1984",
+        "rival": "Chacarita Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 03",
+        "fecha": "15/04/1984",
+        "rival": "River Plate",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 04",
+        "fecha": "22/04/1984",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 05",
+        "fecha": "29/04/1984",
+        "rival": "Atlanta",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 06",
+        "fecha": "06/05/1984",
+        "rival": "Huracan",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 07",
+        "fecha": "13/05/1984",
+        "rival": "Instituto (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 08",
+        "fecha": "20/05/1984",
+        "rival": "Rosario Central",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 09",
+        "fecha": "27/05/1984",
+        "rival": "Independiente",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 10",
+        "fecha": "03/06/1984",
+        "rival": "Estudiantes (La Plata)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 11",
+        "fecha": "10/06/1984",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 12",
+        "fecha": "20/06/1984",
+        "rival": "Boca Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 13",
+        "fecha": "24/06/1984",
+        "rival": "Platense",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 14",
+        "fecha": "01/07/1984",
+        "rival": "San Lorenzo",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 15",
+        "fecha": "08/07/1984",
+        "rival": "Talleres (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 16",
+        "fecha": "14/07/1984",
+        "rival": "Racing (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 17",
+        "fecha": "22/07/1984",
+        "rival": "Newell'S Old Boys",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 18",
+        "fecha": "29/07/1984",
+        "rival": "Union",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 19",
+        "fecha": "05/08/1984",
+        "rival": "Temperley",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 20",
+        "fecha": "12/08/1984",
+        "rival": "Chacarita Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 22",
+        "fecha": "16/09/1984",
+        "rival": "River Plate",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 23",
+        "fecha": "23/09/1984",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 24",
+        "fecha": "30/09/1984",
+        "rival": "Atlanta",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 25",
+        "fecha": "03/10/1984",
+        "rival": "Huracan",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 26",
+        "fecha": "07/10/1984",
+        "rival": "Instituto (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 27",
+        "fecha": "14/10/1984",
+        "rival": "Rosario Central",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 28",
+        "fecha": "22/10/1984",
+        "rival": "Independiente",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 29",
+        "fecha": "28/10/1984",
+        "rival": "Estudiantes (La Plata)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 30",
+        "fecha": "03/11/1984",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 31",
+        "fecha": "14/11/1984",
+        "rival": "Boca Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 32",
+        "fecha": "11/11/1984",
+        "rival": "Platense",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 33",
+        "fecha": "18/11/1984",
+        "rival": "San Lorenzo",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 34",
+        "fecha": "24/11/1984",
+        "rival": "Talleres (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 35",
+        "fecha": "02/12/1984",
+        "rival": "Racing (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 36",
+        "fecha": "09/12/1984",
+        "rival": "Newell'S Old Boys",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 37",
+        "fecha": "16/12/1984",
+        "rival": "Union",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Fecha 38",
+        "fecha": "23/12/1984",
+        "rival": "Temperley",
+        "estado": "coincide",
+        "diferencias": {}
+      }
+    ],
+    "nacional_1985": [
+      {
+        "id": "Partido 01",
+        "fecha": "17/02/1985",
+        "rival": "Central Norte (Salta)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 02",
+        "fecha": "24/02/1985",
+        "rival": "Chacarita Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 03",
+        "fecha": "03/03/1985",
+        "rival": "Belgrano (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 04",
+        "fecha": "06/03/1985",
+        "rival": "Chacarita Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 05",
+        "fecha": "10/03/1985",
+        "rival": "Belgrano (Córdoba)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 06",
+        "fecha": "17/03/1985",
+        "rival": "Central Norte (Salta)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 07",
+        "fecha": "20/03/1985",
+        "rival": "San Lorenzo",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 08",
+        "fecha": "24/03/1985",
+        "rival": "San Lorenzo",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 09",
+        "fecha": "30/03/1985",
+        "rival": "San Martin (Tucumán)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 10",
+        "fecha": "07/04/1985",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 11",
+        "fecha": "09/07/1985",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 12",
+        "fecha": "17/07/1985",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 13",
+        "fecha": "28/08/1985",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 14",
+        "fecha": "04/09/1985",
+        "rival": "Velez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      }
+    ],
+    "libertadores_1985": [
+      {
+        "id": "Partido 01",
+        "fecha": "26/07/1985",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 02",
+        "fecha": "02/08/1985",
+        "rival": "Vasco da Gama",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 03",
+        "fecha": "05/08/1985",
+        "rival": "Fluminense",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 04",
+        "fecha": "09/08/1985",
+        "rival": "Vasco da Gama",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 05",
+        "fecha": "15/08/1985",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 06",
+        "fecha": "23/08/1985",
+        "rival": "Fluminense",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 07",
+        "fecha": "11/09/1985",
+        "rival": "Ferro Carril Oeste",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 08",
+        "fecha": "16/09/1985",
+        "rival": "Independiente",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 09",
+        "fecha": "19/09/1985",
+        "rival": "Club Blooming",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 10",
+        "fecha": "01/10/1985",
+        "rival": "Club Blooming",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 11",
+        "fecha": "10/10/1985",
+        "rival": "Independiente",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 12",
+        "fecha": "17/10/1985",
+        "rival": "América de Cali",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 13",
+        "fecha": "22/10/1985",
+        "rival": "América de Cali",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 14",
+        "fecha": "24/10/1985",
+        "rival": "América de Cali",
+        "estado": "coincide",
+        "diferencias": {}
+      }
+    ],
+    "interamericana_1986": [
+      {
+        "id": "Partido 01",
+        "fecha": "10/12/1986",
+        "rival": "Defence Force",
+        "estado": "coincide",
+        "diferencias": {}
+      }
+    ],
+    "clausura_2010": [
+      {
+        "id": "Partido 01",
+        "fecha": "31/01/2010",
+        "rival": "Boca Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 02",
+        "fecha": "24/02/2010",
+        "rival": "CA Banfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 03",
+        "fecha": "06/02/2010",
+        "rival": "Lanús",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 04",
+        "fecha": "15/02/2010",
+        "rival": "Newell's Old Boys",
+        "estado": "diferencia",
+        "diferencias": {
+          "fecha": {
+            "local": "15/02/2010",
+            "fuente": "17/03/2010"
+          }
+        }
+      },
+      {
+        "id": "Partido 05",
+        "fecha": "21/02/2010",
+        "rival": "Atlético Tucumán",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 06",
+        "fecha": "28/02/2010",
+        "rival": "Godoy Cruz",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 07",
+        "fecha": "03/03/2010",
+        "rival": "Estudiantes (LP)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 08",
+        "fecha": "07/03/2010",
+        "rival": "Vélez Sarsfield",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 09",
+        "fecha": "14/03/2010",
+        "rival": "Racing Club",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 10",
+        "fecha": "20/03/2010",
+        "rival": "Tigre",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 11",
+        "fecha": "29/03/2010",
+        "rival": "River Plate",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 12",
+        "fecha": "03/04/2010",
+        "rival": "Chacarita Juniors",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 13",
+        "fecha": "08/04/2010",
+        "rival": "Rosario Central",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 14",
+        "fecha": "12/04/2010",
+        "rival": "Colón",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 15",
+        "fecha": "19/04/2010",
+        "rival": "Arsenal",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 16",
+        "fecha": "25/04/2010",
+        "rival": "Gimnasia y Esgrima (LP)",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 17",
+        "fecha": "02/05/2010",
+        "rival": "San Lorenzo",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 18",
+        "fecha": "09/05/2010",
+        "rival": "Independiente",
+        "estado": "coincide",
+        "diferencias": {}
+      },
+      {
+        "id": "Partido 19",
+        "fecha": "16/05/2010",
+        "rival": "Huracán",
+        "estado": "coincide",
+        "diferencias": {}
+      }
+    ]
+  },
+  "maradona_partidos": [
+    {
+      "id": "76-01",
+      "fecha": "20/10/1976",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "76-02",
+      "fecha": "22/10/1976",
+      "rival": "Newell'S Old Boys",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "22/10/1976",
+          "fuente": "24/10/1976"
+        }
+      }
+    },
+    {
+      "id": "76-03",
+      "fecha": "01/11/1976",
+      "rival": "Ferro Carril Oeste",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "01/11/1976",
+          "fuente": "31/10/1976"
+        }
+      }
+    },
+    {
+      "id": "76-04",
+      "fecha": "06/11/1976",
+      "rival": "Huracan (Comodoro Rivadavia)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "06/11/1976",
+          "fuente": "07/11/1976"
+        }
+      }
+    },
+    {
+      "id": "76-05",
+      "fecha": "12/11/1976",
+      "rival": "San Lorenzo (Mar Del Plata)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "12/11/1976",
+          "fuente": "14/11/1976"
+        }
+      }
+    },
+    {
+      "id": "76-06",
+      "fecha": "20/11/1976",
+      "rival": "Central Norte (Salta)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "20/11/1976",
+          "fuente": "21/11/1976"
+        }
+      }
+    },
+    {
+      "id": "76-07",
+      "fecha": "24/11/1976",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "76-08",
+      "fecha": "01/12/1976",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "76-09",
+      "fecha": "04/12/1976",
+      "rival": "San Lorenzo",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "04/12/1976",
+          "fuente": "05/12/1976"
+        }
+      }
+    },
+    {
+      "id": "76-10",
+      "fecha": "08/12/1976",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "76-11",
+      "fecha": "10/12/1976",
+      "rival": "Newell'S Old Boys",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "10/12/1976",
+          "fuente": "12/12/1976"
+        }
+      }
+    },
+    {
+      "id": "77-01",
+      "fecha": "20/02/1977",
+      "rival": "Quilmes",
+      "estado": "diferencia",
+      "diferencias": {
+        "res": {
+          "local": "1-2",
+          "fuente": "1-1"
+        }
+      }
+    },
+    {
+      "id": "77-02",
+      "fecha": "06/03/1977",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-03",
+      "fecha": "13/03/1977",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-04",
+      "fecha": "20/03/1977",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-05",
+      "fecha": "27/03/1977",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-06",
+      "fecha": "04/05/1977",
+      "rival": "Banfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-07",
+      "fecha": "08/05/1977",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-08",
+      "fecha": "15/05/1977",
+      "rival": "Lanus",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-09",
+      "fecha": "22/05/1977",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-10",
+      "fecha": "25/05/1977",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-11",
+      "fecha": "17/07/1977",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-12",
+      "fecha": "24/07/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-13",
+      "fecha": "27/07/1977",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-14",
+      "fecha": "31/07/1977",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-15",
+      "fecha": "07/08/1977",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-16",
+      "fecha": "10/08/1977",
+      "rival": "Ferro Carril Oeste",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-17",
+      "fecha": "14/08/1977",
+      "rival": "Temperley",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-18",
+      "fecha": "17/08/1977",
+      "rival": "Gimnasia Y Esg. (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-19",
+      "fecha": "21/08/1977",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-20",
+      "fecha": "28/08/1977",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-21",
+      "fecha": "04/09/1977",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-22",
+      "fecha": "07/09/1977",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-23",
+      "fecha": "23/09/1977",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-24",
+      "fecha": "25/09/1977",
+      "rival": "San Lorenzo",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-25",
+      "fecha": "28/09/1977",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-26",
+      "fecha": "05/10/1977",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-27",
+      "fecha": "09/10/1977",
+      "rival": "Lanus",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-28",
+      "fecha": "12/10/1977",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-29",
+      "fecha": "16/10/1977",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-30",
+      "fecha": "19/10/1977",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-31",
+      "fecha": "23/10/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-32",
+      "fecha": "26/10/1977",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-33",
+      "fecha": "30/10/1977",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-34",
+      "fecha": "02/11/1977",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-35",
+      "fecha": "06/11/1977",
+      "rival": "Ferro Carril Oeste",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-36",
+      "fecha": "09/11/1977",
+      "rival": "Temperley",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-37",
+      "fecha": "13/11/1977",
+      "rival": "Gimnasia Y Esg. (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-38",
+      "fecha": "20/11/1977",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-39",
+      "fecha": "23/11/1977",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-40",
+      "fecha": "27/11/1977",
+      "rival": "Atl. Ledesma (Jujuy)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-41",
+      "fecha": "30/11/1977",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-42",
+      "fecha": "04/12/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-43",
+      "fecha": "08/12/1977",
+      "rival": "Belgrano (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-44",
+      "fecha": "17/12/1977",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-45",
+      "fecha": "21/12/1977",
+      "rival": "Atl. Ledesma (Jujuy)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-46",
+      "fecha": "28/12/1977",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-47",
+      "fecha": "04/01/1978",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-48",
+      "fecha": "07/01/1978",
+      "rival": "Belgrano (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-49",
+      "fecha": "11/01/1978",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-01",
+      "fecha": "12/03/1978",
+      "rival": "Boca Juniors",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "12/03/1978",
+          "fuente": "10/03/1978"
+        }
+      }
+    },
+    {
+      "id": "78-02",
+      "fecha": "16/03/1978",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-03",
+      "fecha": "20/03/1978",
+      "rival": "Estudiantes (Bs. Aires)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "20/03/1978",
+          "fuente": "19/03/1978"
+        }
+      }
+    },
+    {
+      "id": "78-04",
+      "fecha": "23/03/1978",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-05",
+      "fecha": "26/03/1978",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-06",
+      "fecha": "21/05/1978",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-07",
+      "fecha": "02/07/1978",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-08",
+      "fecha": "12/07/1978",
+      "rival": "San Lorenzo",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "12/07/1978",
+          "fuente": "07/07/1978"
+        }
+      }
+    },
+    {
+      "id": "78-09",
+      "fecha": "16/07/1978",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-10",
+      "fecha": "23/07/1978",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-11",
+      "fecha": "30/07/1978",
+      "rival": "Gimnasia Y Esg. (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-12",
+      "fecha": "09/08/1978",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-13",
+      "fecha": "13/08/1978",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-14",
+      "fecha": "17/08/1978",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-15",
+      "fecha": "20/08/1978",
+      "rival": "Estudiantes (Buenos Aires)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-16",
+      "fecha": "27/08/1978",
+      "rival": "Newell'S Old Boys",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "27/08/1978",
+          "fuente": "25/08/1978"
+        }
+      }
+    },
+    {
+      "id": "78-17",
+      "fecha": "30/08/1978",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-18",
+      "fecha": "10/09/1978",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-19",
+      "fecha": "14/09/1978",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-20",
+      "fecha": "18/09/1978",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-21",
+      "fecha": "20/09/1978",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-22",
+      "fecha": "25/09/1978",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-23",
+      "fecha": "27/09/1978",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-24",
+      "fecha": "01/10/1978",
+      "rival": "Banfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-25",
+      "fecha": "08/10/1978",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-26",
+      "fecha": "11/10/1978",
+      "rival": "Rosario Central",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "11/10/1978",
+          "fuente": "10/10/1978"
+        }
+      }
+    },
+    {
+      "id": "78-27",
+      "fecha": "15/10/1978",
+      "rival": "San Lorenzo",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "15/10/1978",
+          "fuente": "16/10/1978"
+        }
+      }
+    },
+    {
+      "id": "78-28",
+      "fecha": "18/10/1978",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-29",
+      "fecha": "22/10/1978",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-30",
+      "fecha": "25/10/1978",
+      "rival": "Gimnasia Y Esg. (La Plata)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "25/10/1978",
+          "fuente": "24/10/1978"
+        }
+      }
+    },
+    {
+      "id": "78-31",
+      "fecha": "29/10/1978",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-32",
+      "fecha": "05/11/1978",
+      "rival": "Racing (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-33",
+      "fecha": "12/11/1978",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-34",
+      "fecha": "19/11/1978",
+      "rival": "Altos Hornos Zapla",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-35",
+      "fecha": "26/11/1978",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-01",
+      "fecha": "05/03/1979",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-02",
+      "fecha": "11/03/1979",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-03",
+      "fecha": "18/03/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-04",
+      "fecha": "25/03/1979",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-05",
+      "fecha": "01/04/1979",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-06",
+      "fecha": "08/04/1979",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-07",
+      "fecha": "15/04/1979",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-08",
+      "fecha": "22/04/1979",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-09",
+      "fecha": "29/04/1979",
+      "rival": "Gimnasia Y Esg. (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-10",
+      "fecha": "13/05/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-11",
+      "fecha": "10/06/1979",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-12",
+      "fecha": "17/06/1979",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-13",
+      "fecha": "23/06/1979",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-14",
+      "fecha": "01/07/1979",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-15",
+      "fecha": "16/09/1979",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-16",
+      "fecha": "23/09/1979",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-17",
+      "fecha": "30/09/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-18",
+      "fecha": "07/10/1979",
+      "rival": "Atletico Tucuman",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-19",
+      "fecha": "14/10/1979",
+      "rival": "Indep. Rivadavia (Mza.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-20",
+      "fecha": "21/10/1979",
+      "rival": "Altos Hornos Zapla",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-21",
+      "fecha": "28/10/1979",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-22",
+      "fecha": "04/11/1979",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-23",
+      "fecha": "11/11/1979",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-24",
+      "fecha": "18/11/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-25",
+      "fecha": "25/11/1979",
+      "rival": "Atletico Tucuman",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-26",
+      "fecha": "02/12/1979",
+      "rival": "Indep. Rivadavia (Mza.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-01",
+      "fecha": "10/02/1980",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-02",
+      "fecha": "17/02/1980",
+      "rival": "San Lorenzo",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-03",
+      "fecha": "02/03/1980",
+      "rival": "Ferro Carril Oeste",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-04",
+      "fecha": "05/03/1980",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-05",
+      "fecha": "09/03/1980",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-06",
+      "fecha": "19/03/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-07",
+      "fecha": "23/03/1980",
+      "rival": "Platense",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "23/03/1980",
+          "fuente": "24/03/1980"
+        }
+      }
+    },
+    {
+      "id": "80-08",
+      "fecha": "30/03/1980",
+      "rival": "Racing Club",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "30/03/1980",
+          "fuente": "31/03/1980"
+        }
+      }
+    },
+    {
+      "id": "80-09",
+      "fecha": "03/04/1980",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-10",
+      "fecha": "06/04/1980",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-11",
+      "fecha": "13/04/1980",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-12",
+      "fecha": "20/04/1980",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-13",
+      "fecha": "23/04/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-14",
+      "fecha": "27/04/1980",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-15",
+      "fecha": "28/05/1980",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-16",
+      "fecha": "04/05/1980",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-17",
+      "fecha": "25/05/1980",
+      "rival": "Tigre",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-18",
+      "fecha": "01/06/1980",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-19",
+      "fecha": "04/06/1980",
+      "rival": "San Lorenzo",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-20",
+      "fecha": "15/06/1980",
+      "rival": "Ferro Carril Oeste",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-21",
+      "fecha": "19/06/1980",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-22",
+      "fecha": "22/06/1980",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-23",
+      "fecha": "29/06/1980",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-24",
+      "fecha": "02/07/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-25",
+      "fecha": "06/07/1980",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-26",
+      "fecha": "09/07/1980",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-27",
+      "fecha": "13/07/1980",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-28",
+      "fecha": "20/07/1980",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-29",
+      "fecha": "27/07/1980",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-30",
+      "fecha": "04/08/1980",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-31",
+      "fecha": "07/08/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-32",
+      "fecha": "10/08/1980",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-33",
+      "fecha": "14/09/1980",
+      "rival": "San Lorenzo (M.d.p.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-34",
+      "fecha": "21/09/1980",
+      "rival": "San Martin (Mendoza)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-35",
+      "fecha": "24/09/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-36",
+      "fecha": "28/09/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-37",
+      "fecha": "05/10/1980",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-38",
+      "fecha": "19/10/1980",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-39",
+      "fecha": "26/10/1980",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-40",
+      "fecha": "29/10/1980",
+      "rival": "San Lorenzo (M.d.p.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-41",
+      "fecha": "02/11/1980",
+      "rival": "San Martin (Mendoza)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-42",
+      "fecha": "05/11/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-43",
+      "fecha": "09/11/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-44",
+      "fecha": "16/11/1980",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-45",
+      "fecha": "23/11/1980",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    }
+  ],
+  "maradona_goles": [
+    {
+      "id": "76-05",
+      "fecha": "12/11/1976",
+      "rival": "San Lorenzo (Mar Del Plata)",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "12/11/1976",
+          "fuente": "14/11/1976"
+        }
+      }
+    },
+    {
+      "id": "77-02",
+      "fecha": "06/03/1977",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-08",
+      "fecha": "15/05/1977",
+      "rival": "Lanus",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-09",
+      "fecha": "22/05/1977",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-12",
+      "fecha": "24/07/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-14",
+      "fecha": "31/07/1977",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-19",
+      "fecha": "21/08/1977",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-21",
+      "fecha": "04/09/1977",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-26",
+      "fecha": "05/10/1977",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-31",
+      "fecha": "23/10/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-34",
+      "fecha": "02/11/1977",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-39",
+      "fecha": "23/11/1977",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-40",
+      "fecha": "27/11/1977",
+      "rival": "Atl. Ledesma (Jujuy)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-42",
+      "fecha": "04/12/1977",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-44",
+      "fecha": "17/12/1977",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "77-48",
+      "fecha": "07/01/1978",
+      "rival": "Belgrano (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-02",
+      "fecha": "16/03/1978",
+      "rival": "Atlanta",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-06",
+      "fecha": "21/05/1978",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-08",
+      "fecha": "12/07/1978",
+      "rival": "San Lorenzo",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "12/07/1978",
+          "fuente": "07/07/1978"
+        }
+      }
+    },
+    {
+      "id": "78-12",
+      "fecha": "09/08/1978",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-17",
+      "fecha": "30/08/1978",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-18",
+      "fecha": "10/09/1978",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-19",
+      "fecha": "14/09/1978",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-20",
+      "fecha": "18/09/1978",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-21",
+      "fecha": "20/09/1978",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-22",
+      "fecha": "25/09/1978",
+      "rival": "Quilmes",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "25/09/1978",
+          "fuente": "24/09/1978"
+        }
+      }
+    },
+    {
+      "id": "78-24",
+      "fecha": "01/10/1978",
+      "rival": "Banfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-25",
+      "fecha": "08/10/1978",
+      "rival": "Chacarita Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-26",
+      "fecha": "11/10/1978",
+      "rival": "Rosario Central",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "11/10/1978",
+          "fuente": "12/10/1978"
+        }
+      }
+    },
+    {
+      "id": "78-28",
+      "fecha": "18/10/1978",
+      "rival": "All Boys",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "18/10/1978",
+          "fuente": "19/10/1978"
+        }
+      }
+    },
+    {
+      "id": "78-31",
+      "fecha": "29/10/1978",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-32",
+      "fecha": "05/11/1978",
+      "rival": "Racing (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-34",
+      "fecha": "19/11/1978",
+      "rival": "Altos Hornos Zapla",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "78-35",
+      "fecha": "26/11/1978",
+      "rival": "Rosario Central",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-02",
+      "fecha": "11/03/1979",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-03",
+      "fecha": "18/03/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-04",
+      "fecha": "25/03/1979",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-05",
+      "fecha": "01/04/1979",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-07",
+      "fecha": "15/04/1979",
+      "rival": "River Plate",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-10",
+      "fecha": "13/05/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-11",
+      "fecha": "10/06/1979",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-12",
+      "fecha": "17/06/1979",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-13",
+      "fecha": "23/06/1979",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-16",
+      "fecha": "23/09/1979",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-19",
+      "fecha": "14/10/1979",
+      "rival": "Indep. Rivadavia (Mza.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-20",
+      "fecha": "21/10/1979",
+      "rival": "Altos Hornos Zapla",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-21",
+      "fecha": "28/10/1979",
+      "rival": "All Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-22",
+      "fecha": "04/11/1979",
+      "rival": "Racing Club",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-23",
+      "fecha": "11/11/1979",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-24",
+      "fecha": "18/11/1979",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-25",
+      "fecha": "25/11/1979",
+      "rival": "Atletico Tucuman",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "79-26",
+      "fecha": "02/12/1979",
+      "rival": "Indep. Rivadavia (Mza.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-01",
+      "fecha": "10/02/1980",
+      "rival": "Independiente",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-02",
+      "fecha": "17/02/1980",
+      "rival": "San Lorenzo",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-03",
+      "fecha": "02/03/1980",
+      "rival": "Ferro Carril Oeste",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-04",
+      "fecha": "05/03/1980",
+      "rival": "Colon",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-05",
+      "fecha": "09/03/1980",
+      "rival": "Estudiantes (La Plata)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-06",
+      "fecha": "19/03/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-08",
+      "fecha": "30/03/1980",
+      "rival": "Racing Club",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "30/03/1980",
+          "fuente": "31/03/1980"
+        }
+      }
+    },
+    {
+      "id": "80-09",
+      "fecha": "03/04/1980",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-11",
+      "fecha": "13/04/1980",
+      "rival": "Velez Sarsfield",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-13",
+      "fecha": "23/04/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-15",
+      "fecha": "28/05/1980",
+      "rival": "Newell'S Old Boys",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-16",
+      "fecha": "04/05/1980",
+      "rival": "River Plate",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "04/05/1980",
+          "fuente": "05/05/1980"
+        }
+      }
+    },
+    {
+      "id": "80-17",
+      "fecha": "25/05/1980",
+      "rival": "Tigre",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-19",
+      "fecha": "04/06/1980",
+      "rival": "San Lorenzo",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-25",
+      "fecha": "06/07/1980",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-30",
+      "fecha": "04/08/1980",
+      "rival": "All Boys",
+      "estado": "diferencia",
+      "diferencias": {
+        "fecha": {
+          "local": "04/08/1980",
+          "fuente": "03/08/1980"
+        }
+      }
+    },
+    {
+      "id": "80-31",
+      "fecha": "07/08/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-32",
+      "fecha": "10/08/1980",
+      "rival": "Quilmes",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-33",
+      "fecha": "14/09/1980",
+      "rival": "San Lorenzo (M.d.p.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-35",
+      "fecha": "24/09/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-36",
+      "fecha": "28/09/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-38",
+      "fecha": "19/10/1980",
+      "rival": "Platense",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-39",
+      "fecha": "26/10/1980",
+      "rival": "Talleres (Córdoba)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-40",
+      "fecha": "29/10/1980",
+      "rival": "San Lorenzo (M.d.p.)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-41",
+      "fecha": "02/11/1980",
+      "rival": "San Martin (Mendoza)",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-42",
+      "fecha": "05/11/1980",
+      "rival": "Union",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-43",
+      "fecha": "09/11/1980",
+      "rival": "Boca Juniors",
+      "estado": "coincide",
+      "diferencias": {}
+    },
+    {
+      "id": "80-44",
+      "fecha": "16/11/1980",
+      "rival": "Huracan",
+      "estado": "coincide",
+      "diferencias": {}
+    }
+  ],
+  "resumen": {
+    "metropolitano_1984": {
+      "coincide": 36
+    },
+    "nacional_1985": {
+      "coincide": 14
+    },
+    "libertadores_1985": {
+      "coincide": 14
+    },
+    "interamericana_1986": {
+      "coincide": 1
+    },
+    "clausura_2010": {
+      "coincide": 18,
+      "diferencia": 1
+    },
+    "maradona_partidos": {
+      "coincide": 149,
+      "diferencia": 17
+    },
+    "maradona_goles": {
+      "diferencia": 8,
+      "coincide": 72
+    }
+  },
+  "observaciones": [
+    "Quilmes 20/02/1977: RSSSF registra el parcial 1-1. Archivo Quilmes y BeSoccer respaldan el resultado final local 1-2; se conserva.",
+    "Newells 15/02/2010: partido suspendido y completado el 17/03/2010. Se conserva la fecha de inicio.",
+    "Metropolitano 1984: se corrigió una falsa detección de autogol en el penal de Olguín ante Central y se recuperó el gol de Castro ante Atlanta mezclado con el campo Cancha. Los 69 goles, incluidos 2 autogoles, coinciden con RSSSF.",
+    "Los 29 goles del Nacional 1985 coinciden con el ranking de RSSSF. La suma de titulares no equivale a partidos disputados.",
+    "La consulta de RSSSF no certifica presencia individual, once inicial, suplentes, árbitro, estadio, público, minutos o cambios. Esos campos requieren contraste independiente con crónicas.",
+    "Maradona: se adopta el criterio del club de 3 goles ante Chacarita el 21/05/1978, explicitando la discrepancia con las crónicas que atribuyen uno a Favret."
+  ]
+}

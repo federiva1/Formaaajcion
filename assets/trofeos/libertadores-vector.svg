@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 620" fill="white">
+  <title>Copa Libertadores — ilustración vectorial</title>
+  <!-- Figura, globo, asas, pedestal y placas. Sin imágenes rasterizadas. -->
+  <circle cx="159" cy="18" r="10"/>
+  <path d="M151 31 Q158 27 167 33 L177 40 199 29 205 20 Q211 16 213 22 L206 36 178 52 171 48 168 75 174 102 171 125 160 125 163 101 155 83 143 99 123 104 113 116 105 111 117 94 137 86 146 65 147 48 136 59 128 79 119 75 129 52Z"/>
+  <circle cx="167" cy="132" r="9"/>
+  <path d="M144 143H178V153H144Z"/>
+  <circle cx="160" cy="227" r="75"/>
+  <path d="M83 214H66V208H57V202H47V197H38V252H47V247H57V241H66V235H83ZM237 214H254V208H263V202H273V197H282V252H273V247H263V241H254V235H237Z"/>
+  <path d="M146 296H174V312H168L171 369Q174 395 211 404V417H109V404Q146 395 149 369L152 312H146Z"/>
+  <path d="M105 421H215L224 435H96Z"/>
+  <path d="M89 439Q160 429 231 439L241 464H79Z"/>
+  <path d="M78 469H242V592Q160 615 78 592Z"/>
+  <path d="M72 593Q160 618 248 593V607Q160 631 72 607Z"/>
+  <g fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3">
+    <ellipse cx="160" cy="227" rx="43" ry="73"/>
+    <path d="M87 218H233M87 236H233M79 500Q160 515 241 500M79 536Q160 552 241 536M79 572Q160 588 241 572M115 475V596M160 478V601M205 475V596"/>
+  </g>
+</svg>

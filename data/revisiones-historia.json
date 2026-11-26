@@ -1,0 +1,324 @@
+{
+  "maradona": {
+    "78-15": {
+      "cambios": {
+        "rival": "Estudiantes (Buenos Aires)",
+        "res": "2-0"
+      },
+      "nota": "El rival era Estudiantes de Buenos Aires y el resultado fue 2-0 para Argentinos, en cancha de Chacarita. Coinciden RSSSF y el archivo histórico 2-3-5.",
+      "fuente": "https://2-3-5.com.ar/dos-partidos-por-el-metro-1978-estudiantes-de-buenos-aires-y-diego/"
+    },
+    "77-47": {
+      "cambios": {
+        "fecha": "04/01/1978"
+      },
+      "nota": "El Nacional 1977 terminó en enero de 1978.",
+      "fuente": "https://www.rsssf.org/tablesa/arg77.html"
+    },
+    "77-48": {
+      "cambios": {
+        "fecha": "07/01/1978"
+      },
+      "nota": "El Nacional 1977 terminó en enero de 1978.",
+      "fuente": "https://www.rsssf.org/tablesa/arg77.html"
+    },
+    "77-49": {
+      "cambios": {
+        "fecha": "11/01/1978"
+      },
+      "nota": "El Nacional 1977 terminó en enero de 1978.",
+      "fuente": "https://www.rsssf.org/tablesa/arg77.html"
+    },
+    "78-06": {
+      "cambios": {
+        "goles": 3,
+        "detalleGoles": [
+          {
+            "min": "18",
+            "autor": "Lopez",
+            "nuestro": true,
+            "ec": false,
+            "penal": true
+          },
+          {
+            "min": "62",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "66",
+            "autor": "Jorge Lopez",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "73",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false,
+            "atribucionDisputada": true
+          },
+          {
+            "min": "82",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          }
+        ]
+      },
+      "nota": "Se adopta la atribución del Departamento de Historia del club: 3 goles de Diego. Otras crónicas atribuyen uno a Rubén Favret y contabilizan 2.",
+      "fuente": "https://chile.as.com/chile/2020/11/26/futbol/1606404192_400012.html"
+    },
+    "79-07": {
+      "cambios": {
+        "goles": 2,
+        "detalleGoles": [
+          {
+            "min": "35 seg.",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "36",
+            "autor": "Passarella",
+            "nuestro": false,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "65",
+            "autor": "Saggioratto",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "87",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          }
+        ]
+      },
+      "nota": "Doblete de Diego, confirmado por el registro de goles de RSSSF y la ficha de Todo River. Se recupera de la crónica original el gol del primer minuto, omitido en las incidencias del Excel.",
+      "fuente": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1979.pdf#page=15"
+    },
+    "80-30": {
+      "cambios": {
+        "goles": 2,
+        "detalleGoles": [
+          {
+            "min": "30 seg.",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "6",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": true
+          },
+          {
+            "min": "13",
+            "autor": "Juarez",
+            "nuestro": false,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "53",
+            "autor": "Brailovsky",
+            "nuestro": false,
+            "ec": false,
+            "penal": true
+          },
+          {
+            "min": "75",
+            "autor": "ALI",
+            "nuestro": false,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "84",
+            "autor": "Espindola",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          }
+        ]
+      },
+      "nota": "Dos goles de Diego. Se conserva la fecha de la planilla (4 de agosto); el registro de goles de RSSSF difiere en un día. Se recupera de la crónica original el gol del primer minuto, omitido en las incidencias del Excel.",
+      "fuente": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1980.pdf#page=68"
+    },
+    "77-26": {
+      "cambios": {
+        "detalleGoles": [
+          {
+            "min": "30 seg.",
+            "autor": "Letanú",
+            "nuestro": false,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "43",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          }
+        ]
+      },
+      "nota": "Se recupera de la crónica original el gol del primer minuto, omitido en las incidencias del Excel.",
+      "fuente": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1977.pdf#page=73"
+    },
+    "77-40": {
+      "cambios": {
+        "detalleGoles": [
+          {
+            "min": "15 seg.",
+            "autor": "Britez",
+            "nuestro": false,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "38",
+            "autor": "Premici",
+            "nuestro": true,
+            "ec": false,
+            "penal": false
+          },
+          {
+            "min": "84",
+            "autor": "Maradona",
+            "nuestro": true,
+            "ec": false,
+            "penal": true
+          }
+        ]
+      },
+      "nota": "Se recupera de la crónica original el gol del primer minuto, omitido en las incidencias del Excel.",
+      "fuente": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1977.pdf#page=136"
+    }
+  },
+  "metropolitano_1984": {
+    "Fecha 31": {
+      "cambios": {
+        "fecha": "14/11/1984"
+      },
+      "nota": "Fecha contrastada con RSSSF y el archivo BocaStats.",
+      "fuente": "https://bocastats.com/partido/boca-vs-argentinos-1984-11-14/"
+    },
+    "Fecha 22": {
+      "cambios": {
+        "fecha": "16/09/1984"
+      },
+      "nota": "Fecha contrastada con RSSSF y el historial de Estadísticas River.",
+      "fuente": "https://estadisticasriver.com/historial/argentinos-juniors/"
+    },
+    "Fecha 24": {
+      "cambios": {
+        "cancha": "Ferro Carril Oeste",
+        "goles": [
+          {
+            "ec": false,
+            "min": "27 seg.",
+            "autor": "Castro",
+            "nuestro": true,
+            "detalle": "27 seg. 1-0 CASTRO"
+          },
+          {
+            "ec": false,
+            "min": "10",
+            "autor": "Pasculli",
+            "nuestro": true,
+            "detalle": "10 m. 2-0 PASCULLI"
+          },
+          {
+            "ec": false,
+            "min": "81",
+            "autor": "Ereros",
+            "nuestro": true,
+            "detalle": "81 m. 3-0 EREROS"
+          }
+        ]
+      },
+      "nota": "El gol de Castro a los 27 segundos estaba mezclado con el campo Cancha en el Excel y no se extraía. Se recupera y coincide con el registro de goleadores de RSSSF.",
+      "fuente": "https://www.rsssf.org/tablesa/arg-champdet-1980-1989.html"
+    },
+    "Fecha 30": {
+      "cambios": {
+        "fecha": "03/11/1984"
+      },
+      "nota": "Fecha contrastada con RSSSF y el historial de SAGfutbol.",
+      "fuente": "https://sagfutbol.com/clubes/argentinos-juniors/vs/ferro-carril-oeste"
+    }
+  },
+  "libertadores_1985": {
+    "Partido 01": {
+      "cambios": {
+        "fecha": "26/07/1985"
+      },
+      "nota": "Fecha contrastada con RSSSF y el historial de SAGfutbol.",
+      "fuente": "https://sagfutbol.com/clubes/argentinos-juniors/vs/ferro-carril-oeste"
+    },
+    "Partido 05": {
+      "cambios": {
+        "goles": [
+          {
+            "ec": false,
+            "min": "5",
+            "autor": "Esteban González",
+            "nuestro": false,
+            "detalle": "5' | Gol 1:0: Esteban González , 4. gol del torneo"
+          },
+          {
+            "ec": true,
+            "min": "18",
+            "autor": "Jose Luis Fantaguzzi",
+            "nuestro": true,
+            "detalle": "18' | Gol 1:1: Jose Luis Fantaguzzi, gol en contra (autor revisado; minuto pendiente de contraste)"
+          },
+          {
+            "ec": false,
+            "min": "32",
+            "autor": "José Luis Pavoni",
+            "nuestro": true,
+            "detalle": "32' | Gol 1:2: José Luis Pavoni , 1. gol del torneo"
+          },
+          {
+            "ec": false,
+            "min": "44",
+            "autor": "Claudio Borghi",
+            "nuestro": true,
+            "detalle": "44' | Gol 1:3: Claudio Borghi , 2. gol del torneo"
+          }
+        ]
+      },
+      "nota": "El registro oficial del club y RSSSF atribuyen el autogol a Fantaguzzi, no a Cuper como figuraba en la planilla.",
+      "fuente": "https://argentinosjuniors.com.ar/el-club/titulos/"
+    }
+  },
+  "nacional_1985": {
+    "Partido 08": {
+      "cambios": {
+        "fecha": "24/03/1985"
+      },
+      "nota": "Fecha contrastada con RSSSF y el archivo Historia Azulgrana.",
+      "fuente": "https://www.historiaazulgrana.com.ar/competencias/nacional/?year=1985"
+    }
+  }
+}

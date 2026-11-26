@@ -1,0 +1,24 @@
+{
+  "nombre": "Diego Armando Maradona",
+  "bajada": "Argentinos Juniors · 1976 – 1981",
+  "hero": "assets/maradona/hero.jpg",
+  "chips": [
+    { "k": "Debut",    "v": "20/10/1976" },
+    { "k": "Edad",     "v": "15 años" },
+    { "k": "Partidos", "v": "—" },
+    { "k": "Goles",    "v": "—" }
+  ],
+  "intro": "Texto de presentación de la sección.",
+  "hitos": [
+    { "a": "1976", "t": "Debuta en Primera con 15 años." },
+    { "a": "1981", "t": "Último partido con la camiseta de Argentinos." }
+  ],
+  "fotos": [
+    { "src": "assets/maradona/01.jpg", "cap": "Epígrafe de la foto" }
+  ],
+  "partidos": [
+    { "fecha": "20/10/1976", "torneo": "Metropolitano", "rival": "EJEMPLO - reemplazar", "cond": "Local", "res": "1-0", "goles": 0 },
+    { "fecha": "14/11/1976", "torneo": "Metropolitano", "rival": "EJEMPLO - reemplazar", "cond": "Visitante", "res": "2-1", "goles": 1 }
+  ],
+  "borrador": true
+}

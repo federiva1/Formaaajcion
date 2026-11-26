@@ -1,0 +1,27 @@
+{
+  "tool": "image_gen integrada",
+  "referencia": "fotosTitulos/Trofeos.jpeg",
+  "nota": "Recreaciones decorativas basadas en referencia de baja resolución; no son reproducciones documentales de grabados.",
+  "outputs": [
+    {
+      "id": "metro84",
+      "prompt": "Edit target: the supplied official club photo contains five trophies displayed on the pitch. Isolate and faithfully reconstruct ONLY the FIRST trophy from the LEFT (small traditional silver cup, two thin tall handles, short stem, dark brown tiered circular wooden pedestal). Remove every other trophy, the stadium, grass, black margins, club crest overlay, captions and photograph background. Deliver ONE trophy centered fully visible as a crisp realistic metal museum product cutout on a genuinely transparent background. Preserve the specific shape, proportions, handles, pedestal and metal tone shown in the reference. Use restrained realistic relief, no added ornaments, no invented readable inscriptions. Any indistinct engraved lettering should remain subtle and unreadable. Do not substitute a generic modern football cup. No logo or extra text outside the object. Intended as a decorative image on this championship archive, matching the realistic silver Copa Libertadores cutout already used. High resolution, sharp contour, soft photographic lighting, small transparent margins.",
+      "path": "C:/Users/feder/OneDrive/Escritorio/Formaaajcion/assets/trofeos/metro84-fiel.png"
+    },
+    {
+      "id": "nacional85",
+      "prompt": "Edit target: the supplied official club photo contains five trophies displayed on the pitch. Isolate and faithfully reconstruct ONLY the SECOND trophy from the LEFT (traditional pale gold/silver bowl cup with two curled handles, short stem, dark brown stepped circular wooden base, thin red and white ribbons). Remove every other trophy, the stadium, grass, black margins, club crest overlay, captions and photograph background. Deliver ONE trophy centered fully visible as a crisp realistic metal museum product cutout on a genuinely transparent background. Preserve the specific shape, proportions, handles, pedestal and metal tone shown in the reference. Use restrained realistic relief, no added ornaments, no invented readable inscriptions. Any indistinct engraved lettering should remain subtle and unreadable. Do not substitute a generic modern football cup. No logo or extra text outside the object. Intended as a decorative image on this championship archive, matching the realistic silver Copa Libertadores cutout already used. High resolution, sharp contour, soft photographic lighting, small transparent margins.",
+      "path": "C:/Users/feder/OneDrive/Escritorio/Formaaajcion/assets/trofeos/nacional85-fiel.png"
+    },
+    {
+      "id": "interamericana",
+      "prompt": "Edit target: the supplied official club photo contains five trophies displayed on the pitch. Isolate and faithfully reconstruct ONLY the FOURTH trophy from the LEFT (tall gold trophy, gold football sphere on top, tall tapering open column framework rising from a sculptural gold foot, dark square pedestal). Remove every other trophy, the stadium, grass, black margins, club crest overlay, captions and photograph background. Deliver ONE trophy centered fully visible as a crisp realistic metal museum product cutout on a genuinely transparent background. Preserve the specific shape, proportions, handles, pedestal and metal tone shown in the reference. Use restrained realistic relief, no added ornaments, no invented readable inscriptions. Any indistinct engraved lettering should remain subtle and unreadable. Do not substitute a generic modern football cup. No logo or extra text outside the object. Intended as a decorative image on this championship archive, matching the realistic silver Copa Libertadores cutout already used. High resolution, sharp contour, soft photographic lighting, small transparent margins.",
+      "path": "C:/Users/feder/OneDrive/Escritorio/Formaaajcion/assets/trofeos/interamericana-fiel.png"
+    },
+    {
+      "id": "clausura2010",
+      "prompt": "Edit target: the supplied official club photo contains five trophies displayed on the pitch. Isolate and faithfully reconstruct ONLY the FIFTH and LAST trophy on the RIGHT (2010 IVECO geometric trophy: upright tall gold/silver trapezoidal rectangular plate/frame, wider at top, angular projecting side wings, dark rectangular stepped pedestal, blue ribbons on sides). Preserve this distinctive flat angular shape, NOT a cup with bowl. Remove every other trophy, the stadium, grass, black margins, club crest overlay, captions and photograph background. Deliver ONE trophy centered fully visible as a crisp realistic metal museum product cutout on a genuinely transparent background. Preserve the specific shape, proportions, handles, pedestal and metal tone shown in the reference. Use restrained realistic relief, no added ornaments, no invented readable inscriptions. Any indistinct engraved lettering should remain subtle and unreadable. Do not substitute a generic modern football cup. No logo or extra text outside the object. Intended as a decorative image on this championship archive, matching the realistic silver Copa Libertadores cutout already used. High resolution, sharp contour, soft photographic lighting, small transparent margins.",
+      "path": "C:/Users/feder/OneDrive/Escritorio/Formaaajcion/assets/trofeos/clausura2010-fiel.png"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Create a finished Spanish football starting-eleven roster graphic for Argentinos Juniors, a polished flat editorial poster (not a photo of a printed poster). Portrait aspect ratio about 4:5, high resolution with razor-sharp typography. Background is the Argentinos FLAG: rich club red in the upper-right and lower-left corners, with one broad pure WHITE diagonal sash descending from UPPER LEFT to LOWER RIGHT. The white diagonal must be unmistakable, wide and continuous across the whole poster, with red clearly visible at both ends. No individual white player cards, no opaque list panel covering the sash. Lay out eleven names in a tidy single vertical list on the broad white central area, black/dark charcoal readable typography; position the list so the sash remains clearly visible around it. Header in strong condensed sporting typography, red and white as appropriate: 'ARGENTINOS JUNIORS', then small 'ONCE INICIAL · LIBERTADORES 1985'. Exact player list, each on its own row, with compact red ordinal at the left (these are list numbers, not jersey illustrations):
+1  Enrique Vidallé
+2  Adrián Domenech
+3  José Luis Pavoni
+4  Carmelo Villalba
+5  Jorge Olguín
+6  Emilio Commisso
+7  Mario Videla
+8  Sergio Batista
+9  Carlos Ereros
+10  José Antonio Castro
+11  Claudio Borghi
+Footer exact: 'DT · JOSÉ YUDICA'. No faces, no portraits, no badges, no sponsor logos, no score or date, no extra names. Prioritize accurate accents and spelling, orderly even line spacing, generous readable font size and the visible red-white diagonal flag. Clean modern red white and charcoal palette, flat colors, subtle fine separators optional. Fill frame with finished graphic.

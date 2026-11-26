@@ -1,0 +1,115 @@
+{
+  "ferro": {
+    "archivo": "ferro.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Ferro_Carril_Oeste",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Escudo_club_ferro_c_oeste.svg"
+  },
+  "vasco": {
+    "archivo": "vasco.svg",
+    "pagina": "https://en.wikipedia.org/wiki/CR_Vasco_da_Gama",
+    "original": "https://upload.wikimedia.org/wikipedia/en/a/a5/Club_de_Regatas_Vasco_da_Gama_logo_%282021%29.svg"
+  },
+  "fluminense": {
+    "archivo": "fluminense.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Fluminense_FC",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/12/Fluminense_Football_Club.svg"
+  },
+  "blooming": {
+    "archivo": "blooming.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Club_Blooming",
+    "original": "https://upload.wikimedia.org/wikipedia/en/c/cb/Club_Blooming.svg"
+  },
+  "america": {
+    "archivo": "america.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Am%C3%A9rica_de_Cali",
+    "original": "https://upload.wikimedia.org/wikipedia/en/7/77/Am%C3%A9rica_de_Cali_logo.svg"
+  },
+  "arsenal": {
+    "archivo": "arsenal.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Arsenal_de_Sarand%C3%AD",
+    "original": "https://upload.wikimedia.org/wikipedia/en/6/60/Arsenal_Sarand%C3%AD_logo.svg"
+  },
+  "atlanta": {
+    "archivo": "atlanta.png",
+    "pagina": "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Atlanta",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0b/C.a._atlanta.png"
+  },
+  "centralnorte": {
+    "archivo": "centralnorte.png",
+    "pagina": "https://en.wikipedia.org/wiki/Central_Norte",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/54/Escudo_CN5.png"
+  },
+  "chacarita": {
+    "archivo": "chacarita.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Chacarita_Juniors",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Escudo_del_Club_Atl%C3%A9tico_Chacarita_Juniors.svg"
+  },
+  "colon": {
+    "archivo": "colon.png",
+    "pagina": "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Col%C3%B3n",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/68/Escudo_Colon_Con_Estrella.png"
+  },
+  "defenceforce": {
+    "archivo": "defenceforce.png",
+    "pagina": "https://en.wikipedia.org/wiki/Defence_Force_F.C.",
+    "original": "https://upload.wikimedia.org/wikipedia/en/1/12/Defence_Force_FC_%28Trinidad_%26_Tobago%29.png"
+  },
+  "racingcordoba": {
+    "archivo": "racingcordoba.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Racing_de_C%C3%B3rdoba",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Escudo_del_Club_Racing_de_C%C3%B3rdoba.svg"
+  },
+  "sanmartintucuman": {
+    "archivo": "sanmartintucuman.svg",
+    "pagina": "https://en.wikipedia.org/wiki/San_Mart%C3%ADn_de_Tucum%C3%A1n",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fe/San_Martin_de_Tucuman_logo.svg"
+  },
+  "temperley": {
+    "archivo": "temperley.png",
+    "pagina": "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Temperley",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Club-Atl%C3%A9tico-Temperley.png"
+  },
+  "godoycruz": {
+    "archivo": "godoycruz.png",
+    "pagina": "https://en.wikipedia.org/wiki/Godoy_Cruz_Antonio_Tomba",
+    "original": "https://upload.wikimedia.org/wikipedia/en/a/ad/Godoy_Cruz_Antonio_Tomba.png"
+  },
+  "allboys": {
+    "archivo": "allboys.svg",
+    "pagina": "https://en.wikipedia.org/wiki/All_Boys",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_del_Club_Atl%C3%A9tico_All_Boys.svg"
+  },
+  "estudiantesba": {
+    "archivo": "estudiantesba.png",
+    "pagina": "https://en.wikipedia.org/wiki/Estudiantes_de_Buenos_Aires",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Estudiantes_BA_escudo.png"
+  },
+  "huracancr": {
+    "archivo": "huracancr.png",
+    "original": "https://www.rectangulodejuego.com/portal-assets/a-huracan.png",
+    "pagina": "https://www.rectangulodejuego.com/portal.html"
+  },
+  "quilmes": {
+    "archivo": "quilmes.svg",
+    "pagina": "https://en.wikipedia.org/wiki/Quilmes_Atl%C3%A9tico_Club",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/99/Escudo_de_Quilmes_Atl%C3%A9tico_Club.svg"
+  },
+  "sanmartinmendoza": {
+    "archivo": "sanmartinmendoza.png",
+    "pagina": "https://en.wikipedia.org/wiki/San_Mart%C3%ADn_de_Mendoza",
+    "original": "https://upload.wikimedia.org/wikipedia/en/9/96/Sanmartinmendoza.png"
+  },
+  "ledesma": {
+    "archivo": "ledesma.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/Logo_Atl%C3%A9tico_Ledesma.png"
+  },
+  "sanlorenzomdp": {
+    "archivo": "sanlorenzomdp.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Escudo_oficial_del_C._A._San_Lrenzo_de_Mar_del_Plata.png"
+  },
+  "zapla": {
+    "archivo": "zapla.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Asociaci%C3%B3n_Cultural_y_Deportiva_Altos_Hornos_Zapla.png",
+    "pagina": "https://en.wikipedia.org/wiki/Altos_Hornos_Zapla"
+  }
+}

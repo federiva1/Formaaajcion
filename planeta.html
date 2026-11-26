@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RNW1QR7XGB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RNW1QR7XGB');
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Planeta Bicho — Argentinos Juniors</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+  --rojo: #e0221d;
+  --rojo-claro: #ff4b45;
+  --rojo-dark: #8e0f0c;
+  --dark: #000000;
+  --dark2: #08060a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--dark); color: #fff; overflow: hidden; }
+
+/* ===== FONDO ESPACIAL — nebulosas rojas como en el arte del planeta ===== */
+#space { position: fixed; inset: 0; background:
+  radial-gradient(ellipse 40% 30% at 12% 30%, rgba(224,34,29,0.20) 0%, transparent 70%),
+  radial-gradient(ellipse 45% 28% at 86% 74%, rgba(224,34,29,0.22) 0%, transparent 70%),
+  radial-gradient(ellipse 30% 22% at 78% 18%, rgba(255,120,90,0.10) 0%, transparent 70%),
+  var(--dark); }
+#stars { position: fixed; inset: 0; pointer-events: none; }
+.star-bg { position: absolute; background: #fff; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.12; } to { opacity: 0.95; } }
+/* algunas estrellas con destello de 4 puntas, como las del arte */
+.star-bg.flare::before, .star-bg.flare::after { content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%,-50%); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent); }
+.star-bg.flare::before { width: 22px; height: 1px; }
+.star-bg.flare::after { width: 1px; height: 22px; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.85), transparent); }
+
+/* ===== ESCENA: la foto ES la pantalla ===== */
+#scene { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+/* Cuadrado que contiene la foto entera. Las estrellas se posicionan en % de ESTE box,
+   así quedan clavadas al planeta en cualquier pantalla. En mobile el cuadrado es más
+   ancho que el viewport: recorta espacio vacío a los costados, no el planeta. */
+#hero { position: relative; width: min(100vh, 130vw); aspect-ratio: 1; z-index: 1; }
+/* Los bordes de la foto se difuminan hacia el negro de la página: el fondo del render
+   no es negro puro y si no, se ve la costura del rectángulo. Solo come espacio vacío,
+   el planeta arranca al 19% de alto. */
+#planeta-img { width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%),
+                      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%),
+                      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* La zona del planeta dentro de la foto es el botón de entrada */
+#planeta-btn { position: absolute; left: 27%; top: 22%; width: 48%; height: 54%; border-radius: 50%;
+  border: none; background: transparent; padding: 0; cursor: pointer; z-index: 3; }
+#planeta-btn::after { content: ''; position: absolute; inset: -4%; border-radius: 50%; opacity: 0;
+  transition: opacity 0.35s ease; background: radial-gradient(circle, rgba(255,255,255,0.13) 0%, transparent 68%);
+  box-shadow: 0 0 80px 18px rgba(224,34,29,0.45); }
+#planeta-btn:hover::after, #planeta-btn:focus-visible::after { opacity: 1; }
+
+/* ===== ESTRELLAS DE LOS TÍTULOS (sobre el espacio vacío del render) ===== */
+.titulo-star { position: absolute; z-index: 2; transform: translate(-50%,-50%);
+  display: flex; flex-direction: column; align-items: center; }
+.titulo-star .hit { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: none; background: transparent; padding: 6px; cursor: pointer;
+  animation: float var(--fdur) ease-in-out infinite alternate; }
+.titulo-star svg { width: clamp(26px, 4.4vmin, 46px); height: auto;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.65)) drop-shadow(0 0 20px rgba(224,34,29,0.9));
+  transition: transform 0.25s ease, filter 0.3s ease; }
+/* En reposo, la estrella va con la paleta de la página: blanco a rojo, sin contorno. */
+.titulo-star .s1 { stop-color: #ffffff; }
+.titulo-star .s2 { stop-color: #ffe3e1; }
+.titulo-star .s3 { stop-color: #ff4b45; }
+.titulo-star .s1, .titulo-star .s2, .titulo-star .s3 { transition: stop-color 0.3s ease; }
+.titulo-star svg path { stroke: transparent; transition: stroke 0.3s ease; }
+/* Con el hover aparece la copa: la estrella pasa a dorado con contorno oscuro
+   para no fundirse con ella (las dos eran claras). */
+.titulo-star:hover .s1, .titulo-star:focus-within .s1 { stop-color: #fff3c9; }
+.titulo-star:hover .s2, .titulo-star:focus-within .s2 { stop-color: #ffc63f; }
+.titulo-star:hover .s3, .titulo-star:focus-within .s3 { stop-color: #d98a00; }
+.titulo-star:hover svg path, .titulo-star:focus-within svg path { stroke: #120c02; }
+.titulo-star .hit:hover svg, .titulo-star .hit:focus-visible svg { transform: scale(1.22);
+  filter: drop-shadow(0 0 12px rgba(255,214,90,1)) drop-shadow(0 0 28px rgba(255,140,40,0.9)); }
+.titulo-star .yr { font-family: 'Bebas Neue', sans-serif; font-size: clamp(10px, 1.7vmin, 15px);
+  letter-spacing: 1.5px; color: #fff; opacity: 0.7; margin-top: 3px;
+  text-shadow: 0 0 10px rgba(224,34,29,0.95); transition: color 0.3s ease, opacity 0.3s ease; }
+@keyframes float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+
+/* --- silueta del trofeo detrás de la estrella (solo títulos con `trofeo`) --- */
+/* La copa queda DETRÁS de la estrella y centrada: el -25% vertical alinea la esfera
+   de la copa justo con el centro de la estrella, no al costado. */
+.titulo-star .trofeo { position: absolute; left: 50%; top: 50%; z-index: -1; pointer-events: none;
+  width: clamp(30px, 5.2vmin, 58px); opacity: 0; transform: translate(-50%, var(--tro-y, -40%)) scale(0.6);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.34,1.4,0.64,1);
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.35)) drop-shadow(0 0 24px rgba(224,34,29,0.8)); }
+.titulo-star .trofeo svg, .titulo-star .trofeo img { width: 100%; height: auto; display: block; }
+.titulo-star:hover .trofeo, .titulo-star:focus-within .trofeo { opacity: 0.8; transform: translate(-50%, var(--tro-y, -40%)) scale(1); }
+/* la estrella se achica pero sigue adelante, apoyada sobre la copa */
+.titulo-star:hover .hit svg, .titulo-star:focus-within .hit svg { transform: scale(0.72); }
+/* con la copa a la vista el año estorba: se va mientras dura el hover */
+.titulo-star:hover .yr, .titulo-star:focus-within .yr { opacity: 0; }
+.titulo-star .yr { transition: opacity 0.3s ease; }
+/* en touch no hay hover: la silueta queda visible en tenue */
+/* En touch no hay hover: el celular se queda solo con las estrellas, sin copa.
+   Quedan en blanco a rojo, como el resto de la página. */
+@media (hover: none) {
+  .titulo-star .trofeo { display: none; }
+}
+
+/* ===== EL 10 SOBRE LA GALAXIA ===== */
+#maradona-hot { position: absolute; z-index: 3; transform: translate(-50%,-50%);
+  display: flex; flex-direction: column; align-items: center; border: none; background: transparent;
+  padding: 10px; cursor: pointer; }
+/* Chico y tenue a propósito: tiene que leerse como algo lejano, no como un botón */
+#maradona-hot .diez { font-family: 'Bebas Neue', sans-serif; font-size: clamp(14px, 2.3vmin, 26px);
+  letter-spacing: 1.5px; line-height: 1; color: rgba(255,255,255,0.9);
+  text-shadow: 0 0 8px rgba(255,205,140,0.6), 0 0 20px rgba(255,150,60,0.35);
+  opacity: 0; animation: latido 9s ease-in-out infinite; transition: transform 0.3s ease; }
+/* al pasar el mouse se corta el ciclo y queda visible */
+#maradona-hot:hover .diez, #maradona-hot:focus-visible .diez { animation: none; opacity: 1; transform: scale(1.2); }
+@keyframes latido {
+  0%, 22%   { opacity: 0; }      /* solo la galaxia */
+  40%, 58%  { opacity: 0.55; }   /* aparece el 10 */
+  78%, 100% { opacity: 0; }      /* y se vuelve a ir */
+}
+
+/* ===== MARCA (abajo, sobre la foto) ===== */
+#scrim { position: fixed; left: 0; right: 0; bottom: 0; height: 30vh; z-index: 4; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.9) 100%); }
+#brand { position: fixed; left: 0; right: 0; bottom: max(46px, 9vh); z-index: 5; text-align: center; pointer-events: none; }
+#brand .kicker { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4); }
+#brand h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 6.4vw, 62px); letter-spacing: 5px;
+  line-height: 0.95; margin-top: 2px; color: #fff; text-shadow: 0 0 18px rgba(224,34,29,0.9), 0 0 50px rgba(224,34,29,0.5); }
+
+/* ===== FALLBACK: vaquita-planeta dibujada por CSS si la foto no carga ===== */
+#planeta-fallback { position: absolute; inset: 0; display: none; }
+#planeta-fallback .cuerpo { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 52%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; z-index: 2;
+  background: radial-gradient(circle at 33% 26%, #ff6f68 0%, var(--rojo) 42%, #a3110d 78%, #4a0705 100%);
+  box-shadow: inset -16px -18px 40px rgba(0,0,0,0.6), 0 0 70px rgba(224,34,29,0.35); }
+#planeta-fallback .cuerpo::before { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 24% 52%, #120607 0 11%, transparent 12%),
+              radial-gradient(circle at 63% 46%, #120607 0 13%, transparent 14%),
+              radial-gradient(circle at 80% 26%, #120607 0 8%, transparent 9%),
+              radial-gradient(circle at 34% 80%, #120607 0 8%, transparent 9%),
+              radial-gradient(circle at 68% 84%, #120607 0 9%, transparent 10%); }
+#planeta-fallback .cuerpo::after { content: ''; position: absolute; left: 50%; top: 8%; bottom: 0; width: 3.5%;
+  transform: translateX(-50%); background: #120607; border-radius: 2px; }
+#planeta-fallback .cabeza { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); z-index: 3;
+  width: 18%; height: 9%; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(ellipse at 40% 25%, #3a3436 0%, #161213 60%, #050303 100%); }
+#planeta-fallback .cabeza::before, #planeta-fallback .cabeza::after { content: ''; position: absolute; top: 42%;
+  width: 26%; aspect-ratio: 1; border-radius: 50%; background: #f3ece0; }
+#planeta-fallback .cabeza::before { left: 12%; }
+#planeta-fallback .cabeza::after { right: 12%; }
+#planeta-fallback .anillo { position: absolute; left: 50%; top: 50%; width: 76%; aspect-ratio: 1;
+  transform: translate(-50%,-50%) rotate(-16deg) rotateX(76deg); border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.75); box-shadow: 0 0 18px rgba(224,34,29,0.85), inset 0 0 14px rgba(224,34,29,0.7); z-index: 1; }
+#planeta-fallback .anillo.b { width: 64%; border-color: rgba(255,75,69,0.85); border-width: 5px; }
+
+#enter-hint { margin-top: clamp(8px, 3vh, 26px); font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4); animation: blink 2.6s ease-in-out infinite; z-index: 5; text-align: center; }
+@keyframes blink { 0%,100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+
+/* ===== OVERLAYS ===== */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.88); backdrop-filter: blur(10px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch; display: none; }
+.overlay.open { display: block; animation: fadeIn 0.28s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.ov-inner { max-width: 620px; margin: 0 auto; padding: 16px 16px 48px; }
+.ov-back { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 2px; background: transparent; color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 8px 14px; cursor: pointer; margin-bottom: 16px; }
+.ov-back:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+/* ===== HUB ===== */
+#hub-head { text-align: center; margin-bottom: 22px; }
+#hub-head h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 7vw, 46px); letter-spacing: 3px; }
+#hub-head p { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+#hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.hub-card { position: relative; border-radius: 14px; padding: 18px 14px 16px; min-height: 110px; cursor: pointer; text-align: left;
+  border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.hub-card:hover { transform: translateY(-3px); border-color: rgba(229,57,53,0.65); background: linear-gradient(160deg, rgba(229,57,53,0.16), rgba(255,255,255,0.02)); }
+.hub-card .ico { font-size: 24px; }
+.hub-card .ttl { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 1.5px; margin-top: 10px; }
+.hub-card .sub { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: rgba(255,255,255,0.42); letter-spacing: 0.5px; }
+.hub-card.soon { opacity: 0.5; }
+.hub-card.soon::after { content: 'PRONTO'; position: absolute; top: 10px; right: 10px; font-family: 'Bebas Neue', sans-serif;
+  font-size: 9px; letter-spacing: 1.5px; color: var(--rojo-claro); border: 1px solid rgba(255,75,69,0.45); border-radius: 4px; padding: 2px 5px; }
+
+/* ===== MODAL DE TÍTULO ===== */
+#tit-head { border-radius: 14px; padding: 20px 16px; text-align: center; margin-bottom: 16px;
+  background: linear-gradient(160deg, rgba(224,34,29,0.22), rgba(255,255,255,0.02)); border: 1px solid rgba(224,34,29,0.4); }
+#tit-head .anio { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 12vw, 72px); letter-spacing: 3px; color: #fff; text-shadow: 0 0 16px rgba(224,34,29,0.9); line-height: 0.9; }
+#tit-head .nombre { font-family: 'Bebas Neue', sans-serif; font-size: clamp(20px, 5vw, 30px); letter-spacing: 2px; margin-top: 6px; }
+#tit-head .torneo { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 6px; }
+.borrador-badge { display: inline-block; margin-top: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 1.5px;
+  color: #ffb74d; border: 1px dashed rgba(255,183,77,0.5); border-radius: 6px; padding: 4px 9px; }
+.sec-title { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.32); margin: 22px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 11px; flex: 1 1 auto; min-width: 90px; }
+.chip .k { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.chip .v { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; margin-top: 2px; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 14px; }
+.card .big { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1.5px; }
+.card .meta { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: rgba(255,255,255,0.42); letter-spacing: 1px; margin-top: 3px; }
+.card .txt { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.72); margin-top: 8px; }
+.placeholder { border: 1px dashed rgba(255,255,255,0.16); border-radius: 12px; padding: 22px 14px; text-align: center;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1px; color: rgba(255,255,255,0.3); }
+
+/* mini cancha de formación histórica */
+.mini-pitch { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, #16341c 0%, #0f2415 100%); border: 1px solid rgba(255,255,255,0.1); }
+.mini-pitch .ln { position: absolute; border: 1px solid rgba(255,255,255,0.16); }
+.mp-player { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; width: 62px; }
+.mp-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--rojo); border: 2px solid #fff; display: flex;
+  align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: #fff; }
+.mp-name { font-family: 'Barlow Condensed', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.3px; color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.95); margin-top: 2px; text-align: center; line-height: 1.1; }
+
+/* foto de plantel con jugadores identificables */
+.foto-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+.foto-wrap img { width: 100%; display: block; }
+.hotspot { position: absolute; transform: translate(-50%,-50%); width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.85); background: rgba(229,57,53,0.35); cursor: pointer; }
+.hotspot:hover { background: var(--rojo); }
+#hotspot-name { text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1.5px;
+  color: var(--rojo-claro); min-height: 24px; margin-top: 8px; }
+
+ul.plantel { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+ul.plantel li { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.04); border-radius: 6px; padding: 6px 9px; }
+
+/* ===== PANTALLA DEL 10 ===== */
+#md-hero { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 16px;
+  background: linear-gradient(160deg, rgba(255,150,60,0.16), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,180,90,0.28); }
+#md-hero img { width: 100%; display: block; }
+#md-hero .cap { padding: 18px 16px; text-align: center; }
+#md-hero .diez-big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 16vw, 96px); line-height: 0.85;
+  color: #fff; text-shadow: 0 0 22px rgba(255,170,70,0.9), 0 0 60px rgba(255,120,40,0.5); }
+#md-hero .nom { font-family: 'Bebas Neue', sans-serif; font-size: clamp(22px, 5.5vw, 34px); letter-spacing: 3px; margin-top: 6px; }
+#md-hero .sub { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+.md-timeline { position: relative; padding-left: 18px; }
+.md-timeline::before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 2px;
+  background: linear-gradient(180deg, rgba(255,170,70,0.7), rgba(255,170,70,0.05)); }
+.md-hito { position: relative; padding: 0 0 14px 4px; }
+.md-hito::before { content: ''; position: absolute; left: -18px; top: 5px; width: 10px; height: 10px;
+  border-radius: 50%; background: #ffab4d; box-shadow: 0 0 12px rgba(255,171,77,0.9); }
+.md-hito .a { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1.5px; color: #ffab4d; }
+.md-hito .t { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.75); }
+
+.md-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.md-galeria figure { margin: 0; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.05); }
+.md-galeria img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+.md-galeria figcaption { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.5); padding: 6px 8px; }
+
+.md-tabla-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,0.09); }
+table.md-tabla { width: 100%; border-collapse: collapse; font-family: 'Barlow Condensed', sans-serif; font-size: 12.5px; }
+table.md-tabla th { position: sticky; top: 0; background: #14100f; color: rgba(255,255,255,0.45);
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 7px; text-align: left; font-weight: 600; }
+table.md-tabla td { padding: 7px; border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); white-space: nowrap; }
+table.md-tabla tr:hover td { background: rgba(255,171,77,0.07); }
+table.md-tabla td.g { color: #ffab4d; font-weight: 700; }
+.md-filtros { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.md-filtro { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 1px; padding: 6px 11px;
+  border-radius: 7px; cursor: pointer; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); }
+.md-filtro.on { background: rgba(255,171,77,0.9); border-color: transparent; color: #1a1206; }
+table.md-tabla tr.conficha { cursor: pointer; }
+.ver-ficha { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 1px;
+  color: rgba(255,171,77,0.75); border: 1px solid rgba(255,171,77,0.3); border-radius: 5px; padding: 2px 6px; }
+table.md-tabla tr.conficha:hover .ver-ficha { background: rgba(255,171,77,0.9); color: #1a1206; border-color: transparent; }
+#ficha-lb { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.94); display: none;
+  align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; overflow: auto; }
+#ficha-lb.open { display: flex; }
+#ficha-lb img { max-width: 100%; max-height: 92vh; border-radius: 8px; }
+
+/* ===== VISOR DE PARTIDO (titulos y Maradona) ===== */
+#visor { z-index: 60; }
+#visor .ov-inner { max-width: 660px; }
+.vs-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.vs-nav .cnt { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.4); flex: 1; text-align: center; }
+.vs-btn { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px;
+  background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px; padding: 7px 14px; cursor: pointer; transition: background 0.2s ease; }
+.vs-btn:hover:not(:disabled) { background: rgba(224,34,29,0.55); border-color: transparent; }
+.vs-btn:disabled { opacity: 0.25; cursor: default; }
+
+#vs-head { border-radius: 14px; padding: 18px 16px; text-align: center; margin-bottom: 14px;
+  background: linear-gradient(160deg, rgba(224,34,29,0.22), rgba(255,255,255,0.02));
+  border: 1px solid rgba(224,34,29,0.35); }
+#vs-head .vs-torneo { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5); }
+#vs-head .vs-duelo { font-family: 'Bebas Neue', sans-serif; font-size: clamp(20px, 5vw, 30px);
+  letter-spacing: 1.5px; margin-top: 6px; }
+#vs-head .vs-res { font-family: 'Bebas Neue', sans-serif; font-size: clamp(34px, 9vw, 52px);
+  letter-spacing: 2px; line-height: 1; margin-top: 4px; }
+#vs-head .vs-res.g { color: #7ddc86; } #vs-head .vs-res.p { color: #ff8b86; }
+#vs-head .vs-fecha { font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+  letter-spacing: 1.5px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+
+.vs-gol { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px; border-radius: 8px;
+  background: rgba(255,255,255,0.04); margin-bottom: 5px; }
+.vs-gol .min { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: var(--rojo-claro); min-width: 34px; }
+.vs-gol .aut { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; }
+.vs-gol .det { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: rgba(255,255,255,0.4); }
+.vs-gol.rival { opacity: 0.55; }
+.vs-ficha { width: 100%; border-radius: 10px; display: block; cursor: zoom-in;
+  border: 1px solid rgba(255,255,255,0.1); }
+
+/* ===== DESPLEGABLES DE PARTIDOS ===== */
+.acc-grupo, .acc-partido { border: 1px solid rgba(255,255,255,0.09); border-radius: 10px;
+  margin-bottom: 6px; overflow: hidden; background: rgba(255,255,255,0.03); }
+.acc-grupo > summary, .acc-partido > summary { cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 10px; padding: 11px 13px; transition: background 0.2s ease; }
+.acc-grupo > summary::-webkit-details-marker, .acc-partido > summary::-webkit-details-marker { display: none; }
+.acc-grupo > summary:hover, .acc-partido > summary:hover { background: rgba(224,34,29,0.14); }
+.acc-grupo > summary::before, .acc-partido > summary::before { content: '▸'; color: var(--rojo-claro);
+  font-size: 12px; transition: transform 0.2s ease; flex-shrink: 0; }
+.acc-grupo[open] > summary::before, .acc-partido[open] > summary::before { transform: rotate(90deg); }
+.acc-grupo > summary { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1.5px; }
+.acc-grupo[open] > summary { background: rgba(224,34,29,0.16); }
+.acc-sub { margin-left: auto; font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+  letter-spacing: 1.5px; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+.acc-lista { padding: 4px 8px 8px; }
+
+.acc-partido { background: rgba(255,255,255,0.02); }
+.acc-partido > summary { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; }
+.acc-partido .p-inst { color: rgba(255,255,255,0.45); min-width: 78px; }
+.acc-partido .p-rival { font-weight: 600; letter-spacing: 0.3px; }
+.acc-partido .p-cond { color: rgba(255,255,255,0.3); font-size: 12px; }
+.acc-partido .p-res { margin-left: auto; font-family: 'Bebas Neue', sans-serif; font-size: 17px;
+  letter-spacing: 1px; padding-left: 10px; }
+.acc-partido .p-res.g { color: #7ddc86; } .acc-partido .p-res.p { color: #ff8b86; }
+.acc-partido .p-res.e { color: rgba(255,255,255,0.55); }
+.acc-partido .p-gol { color: var(--rojo-claro); font-family: 'Bebas Neue', sans-serif; font-size: 14px; }
+.acc-ficha { padding: 4px 12px 14px; }
+</style>
+<link rel="stylesheet" href="assets/interiores.css?v=20261125-6">
+<link rel="stylesheet" href="assets/fichas-partidos.css?v=20261125-20">
+</head>
+<body>
+
+<div id="space"></div>
+<div id="stars"></div>
+
+<!-- ===== ESCENA DE ENTRADA: la foto a pantalla completa ===== -->
+<div id="scene">
+  <div id="hero">
+    <img id="planeta-img" alt="Planeta Bicho — Argentinos Juniors">
+    <div id="planeta-fallback">
+      <div class="anillo"></div><div class="anillo b"></div>
+      <div class="cuerpo"></div><div class="cabeza"></div>
+    </div>
+    <!-- las 5 estrellas de los títulos se generan por JS dentro de #hero -->
+    <button id="planeta-btn" aria-label="Entrar a Planeta Bicho" onclick="abrirHub()"></button>
+  </div>
+</div>
+
+<div id="scrim"></div>
+<div id="brand">
+  <div class="kicker">Argentinos Juniors</div>
+  <h1>PLANETA BICHO</h1>
+  <div id="enter-hint">Tocá el planeta para entrar · Tocá una estrella para ver el título</div>
+</div>
+
+<!-- ===== HUB ===== -->
+<div id="hub" class="overlay">
+  <div class="ov-inner">
+    <button class="ov-back" onclick="cerrar('hub')">← Volver al planeta</button>
+    <div id="hub-head">
+      <h2>PLANETA BICHO</h2>
+      <p>Todo lo del Bicho, en un solo lugar</p>
+    </div>
+    <div id="hub-grid"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL DE TÍTULO ===== -->
+<div id="titulo" class="overlay">
+  <div class="ov-inner">
+    <button class="ov-back" onclick="cerrar('titulo')">← Volver</button>
+    <div id="titulo-body"></div>
+  </div>
+</div>
+
+<!-- ===== PANTALLA DEL 10 (MARADONA) ===== -->
+<div id="maradona" class="overlay">
+  <div class="ov-inner">
+    <button class="ov-back" onclick="cerrar('maradona')">← Volver</button>
+    <div id="maradona-body"></div>
+  </div>
+</div>
+
+<!-- Los datos van como <script> y no por fetch: abriendo el archivo con doble clic
+     (file://) el navegador bloquea fetch, pero deja cargar un script local. -->
+<script src="data/titulos.js?v=20261125-6"></script>
+<script src="data/maradona.js?v=20261125-20"></script>
+<script src="data/auditoria-historia.js?v=20261125-6"></script>
+
+<script>
+/* ==========================================================================
+   CONFIG — lo único que se toca para cambiar arte, links y datos
+   ========================================================================== */
+
+// Imagen del planeta. Si el archivo no existe, cae al planeta dibujado por CSS.
+const PLANETA_IMG = 'assets/planeta-bicho.png';
+
+// Adónde apunta cada sección del hub. Cuando formación pase a formacion.html,
+// se cambia acá y listo.
+const URL_FORMACION = 'index.html';
+
+const SECCIONES = [
+  { ico: '📰', ttl: 'Noticias',        sub: 'Lo último del Bicho',        url: null },
+  { ico: '⚽', ttl: 'Armá tu formación', sub: 'Tu 11 + puntajes',          url: URL_FORMACION },
+  { ico: '👥', ttl: 'Plantel',          sub: 'Jugadores y números',        url: null },
+  { ico: '📊', ttl: 'Estadísticas',     sub: 'Tabla, fixture y datos',     url: null },
+  { ico: '🎬', ttl: 'Contenido',        sub: 'Análisis y reacciones',      url: null },
+  { ico: '🎮', ttl: 'Juegos',           sub: 'Trivia y desafíos',          url: null },
+  { ico: '🏟️', ttl: 'El Predio',        sub: 'Recorré la casa del Bicho',  url: null },
+  { ico: '⭐', ttl: 'Historia',         sub: 'Los 5 títulos grandes',      url: '#titulos' },
+  { ico: '🔟', ttl: 'El 10',            sub: 'Maradona en el Bicho',       url: '#maradona' },
+];
+
+/* --------------------------------------------------------------------------
+   LOS 5 TÍTULOS — las estrellas de atrás del planeta.
+
+   ⚠ IMPORTANTE: los campos marcados con borrador:true están cargados de
+   memoria y NO están verificados. Revisalos/completalos y poné borrador:false
+   para que desaparezca el cartel de "datos a confirmar" en la pantalla.
+
+   Campos por título:
+     anio, nombre, torneo   → cabecera
+     dt, posicion, dato     → chips
+     destacado {titulo, meta, txt} → partido destacado
+     formacion []           → { n:dorsal, nombre, x:%, y:% } sobre la mini cancha
+     plantel []             → nombres del plantel campeón
+     foto                   → ruta a la foto de la formación (assets/titulos/…)
+     hotspots []            → { x:%, y:%, nombre } para identificar jugadores en la foto
+   -------------------------------------------------------------------------- */
+const TITULOS = [
+  {
+    id: 'metropolitano_1984', anio: '1984', nombre: 'Campeón Metropolitano', torneo: 'Torneo Metropolitano',
+    trofeo: 'metro84', trofeoY: '-49%',
+    dt: 'José Yudica', posicion: '1º', dato: 'Primer título de Primera',
+    destacado: { titulo: 'La consagración', meta: 'A completar', txt: '' },
+    formacion: [], plantel: [], hotspots: [],
+    fotos: ['fotosTitulos/1984.png', 'fotosTitulos/1984-2.png'],
+    borrador: true
+  },
+  {
+    id: 'nacional_1985', anio: '1985', nombre: 'Campeón Nacional', torneo: 'Torneo Nacional',
+    trofeo: 'nacional85', trofeoY: '-45%',
+    dt: 'José Yudica', posicion: '1º', dato: 'Segundo título local',
+    destacado: { titulo: 'La final', meta: 'A completar', txt: '' },
+    formacion: [], plantel: [], hotspots: [],
+    fotos: ['fotosTitulos/1985.png'],
+    borrador: true
+  },
+  {
+    id: 'libertadores_1985', anio: '1985', nombre: 'Copa Libertadores', torneo: 'Copa Libertadores de América',
+    trofeo: 'libertadores', trofeoY: '-16%',
+    dt: 'José Yudica', posicion: 'Campeón', dato: 'La gloria de América',
+    destacado: { titulo: 'Final vs América de Cali', meta: 'Desempate en Asunción · definido por penales', txt: '' },
+    formacion: [], plantel: [], hotspots: [],
+    fotos: ['fotosTitulos/libertadores.png', 'fotosTitulos/libertadores-2.png'],
+    borrador: true
+  },
+  {
+    id: 'interamericana_1986', anio: '1986', nombre: 'Copa Interamericana', torneo: 'Copa Interamericana',
+    trofeo: 'interamericana', trofeoY: '-45%',
+    dt: 'A completar', posicion: 'Campeón', dato: 'vs Defence Force',
+    destacado: { titulo: 'La final internacional', meta: 'A completar', txt: '' },
+    formacion: [], plantel: [], hotspots: [],
+    fotos: ['fotosTitulos/1986.png'],
+    borrador: true
+  },
+  {
+    id: 'clausura_2010', anio: '2010', nombre: 'Campeón Clausura', torneo: 'Torneo Clausura',
+    trofeo: 'clausura2010', trofeoY: '-49%',
+    dt: 'Claudio Borghi', posicion: '1º', dato: 'El regreso a la vuelta olímpica',
+    destacado: { titulo: 'La vuelta', meta: 'A completar', txt: '' },
+    formacion: [], plantel: [], hotspots: [],
+    fotos: ['fotosTitulos/2010.png'],
+    borrador: true
+  },
+];
+
+/* --------------------------------------------------------------------------
+   EL 10 — la galaxia de arriba a la derecha abre la historia de Maradona.
+   Los datos pesados (todos los partidos) se leen de data/maradona.json si existe;
+   lo de acá abajo es el fallback y la estructura que espera ese archivo.
+   -------------------------------------------------------------------------- */
+const MARADONA_POS  = { x: 89, y: 9 };      // % sobre la foto, encima de la galaxia
+const MARADONA_JSON = 'data/maradona.json';
+// Fichas de los 5 titulos, generadas con titulos_a_json.py desde los Excel de assets/Titulos
+const TITULOS_JSON  = 'data/titulos.json';
+
+const MARADONA = {
+  nombre: 'Diego Armando Maradona',
+  bajada: 'Argentinos Juniors · 1976 – 1981',
+  hero: 'assets/maradona/hero.jpg',          // foto grande (opcional)
+  chips: [
+    { k: 'Debut',    v: '20/10/1976' },
+    { k: 'Edad',     v: '15 años' },
+    { k: 'Partidos', v: '—' },
+    { k: 'Goles',    v: '—' },
+  ],
+  intro: 'Acá empezó todo. En La Paternal, con 15 años, Diego debutó en Primera y jugó cinco temporadas antes de irse a Boca. El estadio del club lleva su nombre.',
+  hitos: [
+    { a: '1976', t: 'Debuta en Primera con 15 años.' },
+  ],
+  fotos: [],        // { src: 'assets/maradona/xxx.jpg', cap: 'epígrafe' }
+  partidos: [],     // { fecha, torneo, rival, cond, res, goles }
+  borrador: true    // ⚠ mientras esté en true se muestra el cartel de datos a confirmar
+};
+
+// Siluetas de los cinco trofeos, dibujadas a partir de las fotos de fotosTitulos/.
+// `trofeoY` (más abajo, en TITULOS) define en qué punto de la copa se apoya la estrella.
+const TROFEOS_SVG = {
+
+  // Libertadores 1985: jugador arriba, esfera con las dos asas, pie acampanado y tambor.
+  libertadores: `<svg viewBox="0 0 66 199" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+    <g stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none">
+      <path d="M31 8 L29 14"/><path d="M29.5 10 L24 7.5"/><path d="M30.5 10 L37.5 6.5"/>
+      <path d="M29 14 L24.5 20"/><path d="M29 14 L35.5 18.5"/>
+    </g>
+    <circle cx="31.5" cy="4.2" r="2.6"/>
+    <circle cx="31.5" cy="24" r="2.7"/>
+    <rect x="30" y="20.5" width="3" height="5"/>
+    <circle cx="32" cy="49.5" r="22"/>
+    <rect x="0.5" y="45" width="12" height="6.5" rx="1.6"/>
+    <rect x="53.5" y="45" width="12" height="6.5" rx="1.6"/>
+    <path d="M27 67 h10 c0 21 7 40 15 51 h-40 c8 -11 15 -30 15 -51 z"/>
+    <rect x="9" y="116" width="48" height="8" rx="2.5"/>
+    <rect x="5" y="124" width="56" height="8" rx="2.5"/>
+    <path d="M4 132 h58 v53 a7 7 0 0 1 -7 7 h-44 a7 7 0 0 1 -7 -7 z"/>
+  </svg>`,
+
+  // Metropolitano 1984: copa de boca ancha, asas escuadradas y base alta de anillos.
+  // Los cuatro chicos comparten geometria: boca/apoyo de la estrella en y~53 y
+  // base terminando en y=185, para que queden alineados entre si.
+  metro84: `<svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M28 54 L13 54 L9 62 L10 82 L19 92 L33 97"/>
+      <path d="M72 54 L87 54 L91 62 L90 82 L81 92 L67 97"/>
+    </g>
+    <rect x="22" y="48" width="56" height="8" rx="2.5"/>
+    <path d="M25 56 L75 56 C71 78 63 94 58 103 L42 103 C37 94 29 78 25 56 Z"/>
+    <rect x="45" y="103" width="10" height="10"/>
+    <ellipse cx="50" cy="115" rx="12" ry="4.5"/>
+    <rect x="34" y="119" width="32" height="12" rx="2"/>
+    <rect x="30" y="131" width="40" height="13" rx="2"/>
+    <rect x="26" y="144" width="48" height="15" rx="2"/>
+    <rect x="21" y="159" width="58" height="26" rx="3"/>
+  </svg>`,
+
+  // Nacional 1985: la misma familia que la del 84 pero con las astas curvas que
+  // suben por encima de la boca, y el escalon angosto en el medio de la base.
+  nacional85: `<svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+    <g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round">
+      <path d="M34 96 C20 86 12 70 12 53 C12 41 16 32 25 31"/>
+      <path d="M66 96 C80 86 88 70 88 53 C88 41 84 32 75 31"/>
+    </g>
+    <rect x="26" y="47" width="48" height="7" rx="2.5"/>
+    <path d="M28 54 L72 54 C70 76 62 96 57 105 L43 105 C38 96 30 76 28 54 Z"/>
+    <rect x="46" y="105" width="8" height="9"/>
+    <ellipse cx="50" cy="116" rx="10" ry="4"/>
+    <rect x="36" y="120" width="28" height="12" rx="2"/>
+    <rect x="28" y="132" width="44" height="15" rx="2"/>
+    <rect x="35" y="147" width="30" height="12" rx="2"/>
+    <rect x="22" y="159" width="56" height="26" rx="3"/>
+  </svg>`,
+
+  // Interamericana 1986: la pelota sostenida por cuatro hojas (dos laterales que
+  // suben en punta y dos centrales), con las figuras al pie y la base con la placa.
+  interamericana: `<svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+    <circle cx="50" cy="31" r="23"/>
+    <path d="M21 29 C19 62 23 90 27 114 L38 114 C34 90 30 64 30 42 Z"/>
+    <path d="M79 29 C81 62 77 90 73 114 L62 114 C66 90 70 64 70 42 Z"/>
+    <path d="M43.5 50 L49 50 L48 114 L40.5 114 Z"/>
+    <path d="M56.5 50 L51 50 L52 114 L59.5 114 Z"/>
+    <circle cx="32" cy="121" r="3.4"/><path d="M28.8 125 h6.4 v13 h-6.4 z"/>
+    <circle cx="50" cy="119" r="3.8"/><path d="M46.4 123 h7.2 v15 h-7.2 z"/>
+    <circle cx="68" cy="121" r="3.4"/><path d="M64.8 125 h6.4 v13 h-6.4 z"/>
+    <path d="M24 138 L76 138 L72 166 L28 166 Z"/>
+    <rect x="36" y="146" width="28" height="11" rx="2" fill="#0b0b0b"/>
+    <path d="M16 166 L84 166 L80 185 L20 185 Z"/>
+  </svg>`,
+
+  // Clausura 2010 (Torneo IVECO del Bicentenario): cuerpo acampanado y las dos
+  // aletas triangulares que salen de los costados y bajan en punta contra el,
+  // sobre las dos losas de la base.
+  clausura2010: `<svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+    <path d="M3 60 L27 60 L32 108 Z"/>
+    <path d="M10 64 L25 64 L29 97 Z" fill="#0b0b0b"/>
+    <path d="M97 60 L73 60 L68 108 Z"/>
+    <path d="M90 64 L75 64 L71 97 Z" fill="#0b0b0b"/>
+    <path d="M26 48 L74 48 L68 134 L32 134 Z"/>
+    <rect x="22" y="134" width="56" height="19" rx="2"/>
+    <rect x="17" y="153" width="66" height="32" rx="3"/>
+    <rect x="33" y="161" width="34" height="13" rx="2" fill="#0b0b0b"/>
+  </svg>`,
+};
+
+// Miniaturas oficiales de los cinco trofeos, recortadas de la placa "Campeon 5 estrellas"
+// que publico el club (fotosTitulos/todos los titulos.jpg) con extraer_trofeos.py.
+// Todas comparten lienzo 200x380 con la base apoyada abajo, asi quedan alineadas.
+const TROFEOS = Object.fromEntries(Object.keys(TROFEOS_SVG).map(k =>
+  [k, `<img src="assets/trofeos/${k}.png" alt="" onerror="this.outerHTML = TROFEOS_SVG['${k}']">`]));
+
+
+/* ==========================================================================
+   RENDER
+   ========================================================================== */
+
+// --- fondo de estrellas ---
+(function starfield(){
+  const cont = document.getElementById('stars');
+  const n = window.innerWidth < 600 ? 70 : 130;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const s = (Math.random() * 2 + 0.6).toFixed(1);
+    // 1 de cada 18 lleva destello de 4 puntas, como las estrellas grandes del arte
+    const flare = Math.random() < 0.055 ? ' flare' : '';
+    html += `<div class="star-bg${flare}" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;`
+          + `width:${s}px;height:${s}px;--dur:${(Math.random()*3+1.5).toFixed(1)}s;`
+          + `animation-delay:${(Math.random()*3).toFixed(1)}s"></div>`;
+  }
+  cont.innerHTML = html;
+})();
+
+// --- planeta: usa la imagen si existe, si no queda el fallback CSS ---
+(function planeta(){
+  const img = document.getElementById('planeta-img');
+  const fb  = document.getElementById('planeta-fallback');
+  img.onload  = () => { img.style.display = 'block'; fb.style.display = 'none'; };
+  img.onerror = () => { img.style.display = 'none';  fb.style.display = 'flex'; };
+  img.src = PLANETA_IMG;
+})();
+
+// --- las 5 estrellas de los títulos, en % de la foto ---
+// x/y son porcentajes del cuadrado de la imagen, así quedan clavadas al planeta
+// en cualquier pantalla. Si querés moverlas, tocá solo estos números.
+// Simetricas de a pares: las dos de las puntas a la misma altura y las dos del
+// medio tambien, para que los trofeos les queden alineados al aparecer.
+const POS_ESTRELLAS = [
+  { x: 24, y: 23.5 },  // 1984
+  { x: 35, y: 14   },  // 1985 Nacional
+  { x: 50, y: 9.5  },  // 1985 Libertadores
+  { x: 65, y: 14   },  // 1986
+  { x: 76, y: 23.5 },  // 2010
+];
+(function estrellas(){
+  const hero = document.getElementById('hero');
+  // Un degradé por estrella: si comparten id, todas se pintan con el de la primera
+  // y el cambio de color al hacer hover se contagiaría a las cinco.
+  const svgStar = i => `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="estrella${i}" x1="0" y1="0" x2="0" y2="1">
+      <stop class="s1" offset="0%"/><stop class="s2" offset="55%"/><stop class="s3" offset="100%"/>
+    </linearGradient></defs>
+    <path d="M12 1.6l3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.35l-6.18 3.25L7 13.73l-5-4.87 6.91-1L12 1.6z"
+      fill="url(#estrella${i})" stroke-width="0.9" stroke-linejoin="round"/></svg>`;
+  TITULOS.forEach((t, i) => {
+    const pos = POS_ESTRELLAS[i] || { x: 50, y: 10 };
+    const el = document.createElement('div');
+    el.className = 'titulo-star';
+    el.style.left = pos.x + '%';
+    el.style.top  = pos.y + '%';
+    el.innerHTML = `<button class="hit" style="--fdur:${(3 + i * 0.4).toFixed(1)}s" aria-label="Título ${t.anio} ${t.nombre}">
+        ${svgStar(i)}<span class="yr">${t.anio}</span></button>`;
+    el.querySelector('.hit').addEventListener('click', () => abrirTitulo(i));
+
+    // silueta del trofeo detrás de la estrella (hoy solo la Libertadores)
+    if (t.trofeo && TROFEOS[t.trofeo]) {
+      const tro = document.createElement('div');
+      tro.className = 'trofeo';
+      tro.innerHTML = TROFEOS[t.trofeo];
+      // cada copa se apoya en la estrella en un punto distinto de su alto
+      if (t.trofeoY) el.style.setProperty('--tro-y', t.trofeoY);
+      el.appendChild(tro);
+    }
+    hero.appendChild(el);
+  });
+})();
+
+// --- el 10 sobre la galaxia ---
+(function diez(){
+  const hero = document.getElementById('hero');
+  const b = document.createElement('button');
+  b.id = 'maradona-hot';
+  b.style.left = MARADONA_POS.x + '%';
+  b.style.top  = MARADONA_POS.y + '%';
+  b.setAttribute('aria-label', 'La historia de Maradona en Argentinos');
+  b.innerHTML = '<span class="diez">10</span>';
+  b.addEventListener('click', abrirMaradona);
+  hero.appendChild(b);
+})();
+
+// --- hub ---
+(function hub(){
+  const grid = document.getElementById('hub-grid');
+  grid.innerHTML = SECCIONES.map((s, i) =>
+    `<div class="hub-card${s.url ? '' : ' soon'}" data-i="${i}">
+       <div class="ico">${s.ico}</div>
+       <div><div class="ttl">${s.ttl}</div><div class="sub">${s.sub}</div></div>
+     </div>`).join('');
+  grid.querySelectorAll('.hub-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const s = SECCIONES[+card.dataset.i];
+      if (!s.url) return;
+      if (s.url === '#titulos')  { cerrar('hub'); return; }
+      if (s.url === '#maradona') { cerrar('hub'); abrirMaradona(); return; }
+      gtag('event', 'hub_seccion', { seccion: s.ttl });
+      location.href = s.url;
+    });
+  });
+})();
+
+/* ==========================================================================
+   NAVEGACIÓN
+   ========================================================================== */
+function abrirHub(){
+  gtag('event', 'entrar_planeta');
+  document.getElementById('hub').classList.add('open');
+}
+let titulosData = null;
+
+async function abrirTitulo(i){
+  const base = TITULOS[i];
+  gtag('event', 'ver_titulo', { titulo: `${base.anio} ${base.nombre}` });
+  const ov = document.getElementById('titulo');
+  ov.classList.add('open');
+  ov.scrollTop = 0;
+
+  if (titulosData === null) {
+    if (window.TITULOS_DATA) {
+      titulosData = window.TITULOS_DATA;
+    } else {
+      document.getElementById('titulo-body').innerHTML = '<div class="placeholder">Cargando...</div>';
+      try {
+        const r = await fetch(TITULOS_JSON, { cache: 'no-store' });
+        titulosData = r.ok ? await r.json() : [];
+      } catch (e) { titulosData = []; }
+    }
+  }
+  // lo del JSON pisa a lo cargado a mano; la foto y la estrella siguen viniendo de acá
+  const extra = titulosData.find(x => x.id === base.id) || {};
+  const t = Object.assign({}, base, extra, { borrador: extra.partidos ? false : base.borrador });
+  document.getElementById('titulo-body').innerHTML = renderTitulo(t);
+  const acc = document.getElementById('tit-acc');
+  if (acc) activarAcordeon(acc, agruparPorFase(t.partidos || [], t.torneo + ' ' + t.anio));
+}
+function cerrar(id){ document.getElementById(id).classList.remove('open'); }
+
+/* ==========================================================================
+   PANTALLA DEL 10
+   ========================================================================== */
+let mdData = null;
+
+async function abrirMaradona(){
+  gtag('event', 'ver_maradona');
+  const ov = document.getElementById('maradona');
+  ov.classList.add('open');
+  ov.scrollTop = 0;
+  if (!mdData) {
+    document.getElementById('maradona-body').innerHTML = '<div class="placeholder">Cargando...</div>';
+    mdData = await cargarMaradona();
+  }
+  pintarMaradona();
+}
+
+// Los partidos viven en data/maradona.json para no inflar el HTML.
+// Si el archivo no está (o estamos en file://), usa lo que hay en la constante MARADONA.
+async function cargarMaradona(){
+  if (window.MARADONA_DATA) return Object.assign({}, MARADONA, window.MARADONA_DATA);
+  try {
+    const r = await fetch(MARADONA_JSON, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return Object.assign({}, MARADONA, await r.json());
+  } catch (e) {
+    return MARADONA;
+  }
+}
+
+function pintarMaradona(){
+  document.getElementById('maradona-body').innerHTML = renderMaradona(mdData);
+  const acc = document.getElementById('md-acc');
+  if (acc) activarAcordeon(acc, agruparPorAnio(mdData.partidos || []));
+}
+
+/* ==========================================================================
+   DESPLEGABLES: fase -> partido -> ficha
+   ========================================================================== */
+
+// La instancia viene jerarquica del propio dato: "Fase de grupos | Grupo 1 | Fecha 3".
+// El primer tramo es la fase; el resto, la etiqueta del partido.
+function agruparPorFase(partidos, nombreSuelto){
+  const mapa = new Map();
+  partidos.forEach(p => {
+    const fase = (p.ronda || '').split('|')[0].trim() || nombreSuelto;
+    if (!mapa.has(fase)) mapa.set(fase, []);
+    mapa.get(fase).push(p);
+  });
+  const grupos = [...mapa.entries()].map(([nombre, ps]) => ({ nombre, partidos: ps }));
+  // torneos de fecha corrida: cada "fase" seria un solo partido, no vale agrupar
+  if (grupos.every(g => /^fecha\s/i.test(g.nombre)) || (grupos.length > 3 && grupos.every(g => g.partidos.length === 1))) {
+    return [{ nombre: nombreSuelto, partidos }];
+  }
+  return grupos;
+}
+
+function agruparPorAnio(partidos){
+  const mapa = new Map();
+  partidos.forEach(p => {
+    const a = (p.torneo || '').match(/19\d{2}/)?.[0] || String(p.fecha || '').slice(-4) || 'Sin fecha';
+    if (!mapa.has(a)) mapa.set(a, []);
+    mapa.get(a).push(p);
+  });
+  return [...mapa.entries()].sort().map(([nombre, ps]) => ({ nombre, partidos: ps }));
+}
+
+function resumenGrupo(g){
+  const n = g.partidos.length;
+  const goles = g.partidos.reduce((a, p) => a + (Array.isArray(p.goles) ? 0 : (+p.goles || 0)), 0);
+  return `${n} ${n === 1 ? 'partido' : 'partidos'}${goles ? ` · ${goles} ${goles === 1 ? 'gol' : 'goles'}` : ''}`;
+}
+
+function etiquetaPartido(p){
+  const tramos = (p.ronda || '').split('|').map(x => x.trim()).filter(Boolean);
+  const inst = tramos.length > 1 ? tramos.slice(1).join(' · ') : (tramos[0] || p.fecha || '');
+  const res = p.res || '';
+  const dorado = !Array.isArray(p.goles) && +p.goles > 0 ? `<span class="p-gol">${p.goles} ⚽</span>` : '';
+  return `<span class="p-inst">${inst}</span>
+          <span class="p-rival">${p.rival || ''}</span>
+          <span class="p-cond">${p.cond === 'Local' ? '(L)' : '(V)'}</span>
+          ${dorado}
+          <span class="p-res ${(p.pts || '').toLowerCase()}" aria-label="${{G:'Victoria',E:'Empate',P:'Derrota'}[p.pts] || ''} de Argentinos: ${res}">${res}</span>`;
+}
+
+function renderAcordeon(grupos){
+  // con un solo grupo no hace falta el nivel de fase: van los partidos directo
+  if (grupos.length === 1) return `<div class="acc-lista" data-g="0">${renderPartidosAcc(grupos[0].partidos)}</div>`;
+  return grupos.map((g, i) => `
+    <details class="acc-grupo" data-g="${i}">
+      <summary>${g.nombre}<span class="acc-sub">${resumenGrupo(g)}</span></summary>
+      <div class="acc-lista"></div>
+    </details>`).join('');
+}
+
+function renderPartidosAcc(ps){
+  return ps.map((p, i) => `
+    <details class="acc-partido" data-p="${i}">
+      <summary>${etiquetaPartido(p)}</summary>
+      <div class="acc-ficha"></div>
+    </details>`).join('');
+}
+
+// Las fichas se arman al abrirlas: si no, serian 166 planillas en el DOM de una.
+function activarAcordeon(cont, grupos){
+  const armarFichas = (lista, ps) => {
+    lista.querySelectorAll('details.acc-partido').forEach(dp => {
+      dp.addEventListener('toggle', () => {
+        if (!dp.open || dp.dataset.listo) return;
+        dp.dataset.listo = '1';
+        dp.querySelector('.acc-ficha').innerHTML = renderPartido(ps[+dp.dataset.p]);
+      });
+    });
+  };
+  const suelta = cont.querySelector(':scope > .acc-lista[data-g]');
+  if (suelta) armarFichas(suelta, grupos[0].partidos);
+  cont.querySelectorAll('details.acc-grupo').forEach(dg => {
+    dg.addEventListener('toggle', () => {
+      if (!dg.open || dg.dataset.listo) return;
+      dg.dataset.listo = '1';
+      const ps = grupos[+dg.dataset.g].partidos;
+      const lista = dg.querySelector('.acc-lista');
+      lista.innerHTML = renderPartidosAcc(ps);
+      armarFichas(lista, ps);
+    });
+  });
+}
+
+function renderPartido(p){
+  const local = p.cond === 'Local';
+  const duelo = local ? `Argentinos Juniors vs ${p.rival}` : `${p.rival} vs Argentinos Juniors`;
+  const marcador = p.res && !local ? p.res.split('-').reverse().join('-') : (p.res || '');
+  const clase = p.pts === 'G' ? 'g' : (p.pts === 'P' ? 'p' : '');
+
+  let h = `<div class="vs-head" id="vs-head">
+      <div class="vs-torneo">${[p.torneo, p.ronda].filter(Boolean).join(' · ')}</div>
+      <div class="vs-duelo">${duelo}</div>
+      <div class="vs-res ${clase}">${marcador}</div>
+      <div class="vs-fecha">${[p.fecha, p.cond].filter(Boolean).join(' · ')}</div>
+    </div>`;
+
+  // datos del partido
+  const chips = [
+    p.arbitro && { k: 'Árbitro', v: p.arbitro },
+    p.cancha && { k: 'Cancha', v: p.cancha },
+    p.rol && { k: 'Diego', v: p.rol },
+    (p.dt && !p.rol) && { k: 'DT', v: p.dt },
+  ].filter(Boolean);
+  if (chips.length) {
+    h += `<div class="chips">${chips.map(c =>
+      `<div class="chip"><div class="k">${c.k}</div><div class="v">${c.v}</div></div>`).join('')}</div>`;
+  }
+
+  // goles: en los titulos viene el detalle; en Maradona, cuantos hizo el
+  if (Array.isArray(p.goles) && p.goles.length) {
+    h += `<div class="sec-title">Goles</div>`
+       + p.goles.map(g => `<div class="vs-gol${g.nuestro ? '' : ' rival'}">
+            <span class="min">${g.min ? g.min + (/seg/.test(g.min) ? '' : "'") : ''}</span>
+            <span class="aut">${g.autor}${g.ec ? ' (e/c)' : ''}</span>
+            <span class="det">${g.nuestro ? '' : '· del rival'}</span>
+          </div>`).join('');
+  } else if (+p.goles > 0) {
+    h += `<div class="sec-title">Goles de Diego</div>
+          <div class="card"><div class="big">${p.goles} ${+p.goles === 1 ? 'gol' : 'goles'}</div></div>`;
+  }
+
+  if ((p.once || []).length) {
+    h += `<div class="sec-title">El 11 de Argentinos</div><ul class="plantel">`
+       + p.once.map(j => `<li><b>${j.n}</b> ${j.nombre}</li>`).join('') + `</ul>`;
+  }
+
+  if ((p.cambios || []).length) {
+    h += `<div class="sec-title">Cambios</div>`
+       + p.cambios.map(c => `<div class="vs-gol">
+            <span class="min">${c.min ? c.min + "'" : ''}</span>
+            <span class="aut">${c.texto}</span></div>`).join('');
+  }
+
+  h += p.ficha
+     ? `<div class="sec-title">La planilla del partido</div>
+        <img class="vs-ficha" src="${p.ficha}" alt="Ficha del partido" loading="lazy"
+             onclick="verFicha('${p.ficha}')" onerror="this.remove()">`
+     : '';
+  return h;
+}
+
+// visor de la ficha original del partido
+function verFicha(src){
+  let lb = document.getElementById('ficha-lb');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'ficha-lb';
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.body.appendChild(lb);
+  }
+  lb.innerHTML = `<img src="${src}" alt="Ficha del partido">`;
+  lb.classList.add('open');
+}
+
+function renderMaradona(d){
+  const partidos = d.partidos || [];
+  const goles = partidos.reduce((a, p) => a + (+p.goles || 0), 0);
+
+  // chips: si hay partidos cargados, los totales se calculan solos
+  const chips = (d.chips || []).map(c => {
+    if (c.k === 'Partidos' && partidos.length) return { k: c.k, v: partidos.length };
+    if (c.k === 'Goles'    && partidos.length) return { k: c.k, v: goles };
+    return c;
+  });
+
+  let h = `<div id="md-hero">
+      ${d.hero ? `<img src="${d.hero}" alt="${d.nombre}" onerror="this.remove()">` : ''}
+      <div class="cap">
+        <div class="diez-big">10</div>
+        <div class="nom">${d.nombre}</div>
+        <div class="sub">${d.bajada || ''}</div>
+        ${d.borrador ? '<div class="borrador-badge">⚠ datos a confirmar</div>' : ''}
+      </div>
+    </div>`;
+
+  h += `<div class="chips">${chips.map(c =>
+      `<div class="chip"><div class="k">${c.k}</div><div class="v">${c.v}</div></div>`).join('')}</div>`;
+
+  if (d.intro) h += `<div class="sec-title">La historia</div><div class="card"><div class="txt">${d.intro}</div></div>`;
+
+  if ((d.temporadas || []).length) {
+    h += `<div class="sec-title">Temporada por temporada</div>
+      <div class="md-tabla-wrap"><table class="md-tabla">
+        <thead><tr><th>Año</th><th>PJ</th><th>Goles</th><th>Titular</th><th>Banco</th><th>Torneos</th></tr></thead>
+        <tbody>` + d.temporadas.map(t => `<tr>
+            <td>${t.anio}</td><td>${t.partidos}</td><td class="g">${t.goles}</td>
+            <td>${t.titular ?? ''}</td><td>${t.banco ?? ''}</td><td>${t.torneos || ''}</td>
+          </tr>`).join('') + `</tbody></table></div>`;
+  }
+
+  if ((d.hitos || []).length) {
+    h += `<div class="sec-title">Momentos</div><div class="md-timeline">`
+       + d.hitos.map(x => `<div class="md-hito"><div class="a">${x.a}</div><div class="t">${x.t}</div></div>`).join('')
+       + `</div>`;
+  }
+
+  h += `<div class="sec-title">Fotos</div>`;
+  h += (d.fotos || []).length
+     ? `<div class="md-galeria">` + d.fotos.map(f =>
+         `<figure><img src="${f.src}" alt="${f.cap || ''}" loading="lazy" onerror="this.closest('figure').remove()">
+          ${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`).join('') + `</div>`
+     : `<div class="placeholder">Poné las fotos en <b>assets/maradona/</b> y listalas en <b>fotos[]</b></div>`;
+
+  const golesTitulo = d.golesTotal || goles;
+  h += `<div class="sec-title">Todos los partidos · ${partidos.length} · ${golesTitulo} goles</div>`;
+  if (d.nota) h += `<div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:8px;">${d.nota}</div>`;
+  h += partidos.length
+     ? `<div id="md-acc">${renderAcordeon(agruparPorAnio(partidos))}</div>`
+     : `<div class="placeholder">Cargá los partidos en <b>data/maradona.json</b> → <b>partidos[]</b></div>`;
+
+  return h;
+}
+
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('ficha-lb');
+  if (e.key === 'Escape') {
+    if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+    cerrar('titulo'); cerrar('hub'); cerrar('maradona');
+  }
+});
+
+/* ==========================================================================
+   TEMPLATE DEL TÍTULO
+   ========================================================================== */
+function renderTitulo(t){
+  const r = t.resumen;
+  let h = `<div id="tit-head">
+      <div class="anio">${t.anio}</div>
+      <div class="nombre">${t.nombre}</div>
+      <div class="torneo">${t.torneo}</div>
+      ${t.borrador ? '<div class="borrador-badge">&#9888; datos a confirmar</div>' : ''}
+    </div>`;
+
+  // chips: si vino la data de las planillas, se arman solos
+  const chips = r
+    ? [{ k: 'Técnico', v: t.dt || '—' },
+       { k: 'Partidos', v: r.pj },
+       { k: 'G · E · P', v: `${r.g}-${r.e}-${r.p}` },
+       { k: 'Goles', v: `${r.gf}:${r.gc}` }]
+    : [{ k: 'Técnico', v: t.dt || '—' },
+       { k: 'Posición', v: t.posicion || '—' },
+       { k: 'El dato', v: t.dato || '—' }];
+  h += `<div class="chips">${chips.map(c =>
+      `<div class="chip"><div class="k">${c.k}</div><div class="v">${c.v}</div></div>`).join('')}</div>`;
+
+  // partido destacado
+  const d = t.destacado;
+  h += `<div class="sec-title">${d && d.que ? d.que : 'Partido destacado'}</div>`;
+  h += d && d.titulo
+     ? `<div class="card"><div class="big">${d.titulo}</div>
+          <div class="meta">${d.meta || ''}</div>
+          ${(d.lineas || []).map(l => `<div class="txt">${l}</div>`).join('')}
+          ${d.txt ? `<div class="txt">${d.txt}</div>` : ''}</div>`
+     : `<div class="placeholder">Todavía sin cargar</div>`;
+
+  // el 11 más repetido del torneo
+  if ((t.onceHabitual || []).length) {
+    h += `<div class="sec-title">El 11 más repetido</div><ul class="plantel">`
+       + t.onceHabitual.map(j =>
+           `<li><b>${j.nombre}</b> <span style="color:rgba(255,255,255,0.35)">· ${j.pj} PJ</span></li>`).join('')
+       + `</ul>`;
+  } else if ((t.formacion || []).length) {
+    h += `<div class="sec-title">Formación habitual</div><div class="mini-pitch">`
+       + t.formacion.map(p => `<div class="mp-player" style="left:${p.x}%;top:${p.y}%;">
+             <div class="mp-dot">${p.n || ''}</div><div class="mp-name">${p.nombre}</div></div>`).join('')
+       + `</div>`;
+  }
+
+  // goleadores
+  if ((t.goleadores || []).length) {
+    h += `<div class="sec-title">Goleadores</div><ul class="plantel">`
+       + t.goleadores.map(g =>
+           `<li><b>${g.nombre}</b> <span style="color:var(--rojo-claro)">· ${g.goles}</span></li>`).join('')
+       + (t.enContra ? `<li style="color:rgba(255,255,255,0.45)">En contra del rival <span style="color:var(--rojo-claro)">· ${t.enContra}</span></li>` : '')
+       + `</ul>`;
+  }
+
+  // fotos del título: la primera es la grande (admite hotspots), el resto galería
+  const fotos = t.fotos || (t.foto ? [t.foto] : []);
+  h += `<div class="sec-title">Fotos${fotos.length > 1 ? ` · ${fotos.length}` : ''}</div>`;
+  if (fotos.length) {
+    h += `<div class="foto-wrap"><img src="${fotos[0]}" alt="Campeón ${t.anio}"
+            onclick="verFicha('${fotos[0]}')" style="cursor:zoom-in"
+            onerror="this.closest('.foto-wrap').remove()">`
+      + (t.hotspots || []).map(hs =>
+          `<button class="hotspot" style="left:${hs.x}%;top:${hs.y}%;" onclick="event.stopPropagation();document.getElementById('hotspot-name').textContent='${hs.nombre}'" aria-label="${hs.nombre}"></button>`).join('')
+      + `</div>`
+      + ((t.hotspots || []).length ? `<div id="hotspot-name">Tocá un jugador para verlo</div>` : '');
+    if (fotos.length > 1) {
+      h += `<div class="md-galeria" style="margin-top:8px;">` + fotos.slice(1).map(f =>
+          `<figure><img src="${f}" alt="" loading="lazy" style="cursor:zoom-in"
+             onclick="verFicha('${f}')" onerror="this.closest('figure').remove()"></figure>`).join('') + `</div>`;
+    }
+  } else {
+    h += `<div class="placeholder">Sumá las fotos a <b>fotosTitulos/</b> y listalas en <b>TITULOS[].fotos</b></div>`;
+  }
+
+  // todos los partidos, agrupados por fase y desplegables uno por uno
+  const ps = t.partidos || [];
+  if (ps.length) {
+    h += `<div class="sec-title">Todos los partidos · ${ps.length}</div>`
+       + `<div id="tit-acc">${renderAcordeon(agruparPorFase(ps, t.torneo + ' ' + t.anio))}</div>`;
+  }
+
+  // plantel campeón
+  const pl = t.plantel || [];
+  if (pl.length) {
+    h += `<div class="sec-title">El plantel campeón · ${pl.length} jugadores</div><ul class="plantel">`
+       + pl.map(j => typeof j === 'string' ? `<li>${j}</li>`
+           : `<li>${j.nombre} <span style="color:rgba(255,255,255,0.3)">· ${j.pj} PJ${j.goles ? ` · ${j.goles} G` : ''}</span></li>`).join('')
+       + `</ul>`;
+  }
+  return h;
+}
+</script>
+<script src="data/editorial-historia.js?v=20261125-16"></script>
+<script src="assets/interiores.js?v=20261125-20"></script>
+<script src="assets/fichas-partidos.js?v=20261125-20"></script>
+</body>
+</html>

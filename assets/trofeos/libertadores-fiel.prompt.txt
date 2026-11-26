@@ -1,0 +1,7 @@
+Herramienta: image_gen integrada, edición con fondo transparente.
+Referencia: assets/Copa Libertadores.jpg
+Salida: C:/Users/feder/OneDrive/Escritorio/Formaaajcion/assets/trofeos/libertadores-fiel.png
+Uso: decoración interior, recreación asistida a partir de la referencia, no fotografía documental de 1985.
+
+Prompt:
+Edit target: supplied photo of the real Copa Libertadores trophy. Create a clean high resolution cutout of ONLY this exact trophy, isolated on genuinely transparent background. Preserve the real trophy's proportions, small naturalistic footballer statuette on top with the same pose/anatomy (do not enlarge into a generic stick figure), spherical cup with horizontal belt and small lateral handles, slim silver stem, stepped circular pedestal and dark cylindrical base with rows of metal plaques. Retain realistic silver metal relief and fine detail. Remove all stadium/background. Show whole trophy with a complete subtly curved bottom edge and small transparent margins; centered front view. No added lettering, no logo, no geometric simplification or cartoon. Intended for a subtle monochrome watermark on a football archive website, but deliver the silver/dark photographic cutout so the website can control tint/opacity.

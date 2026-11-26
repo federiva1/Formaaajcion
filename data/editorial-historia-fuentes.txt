@@ -1,0 +1,62 @@
+Revisión editorial del interior Libertadores — 25/11/2026
+
+La pestaña pública Fuentes se retiró de los títulos. La auditoría original se
+conserva en auditoria-historia.json/.js y revisiones-historia.json. Esto no crea
+un área privada ni restringe el acceso a archivos si se publica el proyecto.
+
+Final: 24/10/1985, Defensores del Chaco, Asunción; 1–1 tras el suplementario;
+5–4 en penales. Goles de Commisso y Gareca. No se incorporaron minutos nuevos.
+https://argentinosjuniors.com.ar/noticias/depto-de-historia/el-futbol-de-la-paternal-hecho-poesia/
+https://www.rsssf.org/sacups/copa85.html
+
+Fotografías originales, sin alterar, de El Gráfico vía Wikimedia Commons.
+Autor individual no identificado en las fichas. Fecha: 24/10/1985.
+Portada: equipo del desempate, reemplaza la copia de menor resolución de la
+misma foto. Los tres añadidos son gol de Commisso, atajada de Vidallé y festejo
+tras esa atajada (no se atribuye el festejo a un penal posterior).
+https://commons.wikimedia.org/wiki/File:Argentinos_jrs_equipo_v_america_de_cali_1985.jpg
+https://commons.wikimedia.org/wiki/File:Gol_de_commisso_al_america.jpg
+https://commons.wikimedia.org/wiki/File:Vidalle_ataja_penal_al_america.jpg
+https://commons.wikimedia.org/wiki/File:Festejo_argentinos_juniors_v_america.jpg
+Las fichas de Commons indican dominio público argentino. La de festejo señala
+posibles derechos vigentes en EE.UU.; no se infiere una licencia mundial.
+La foto libertadores-2.png ya pertenecía al archivo y conserva epígrafe general.
+
+Posiciones: clasificación editorial por función habitual, no formación táctica
+partido a partido. Borghi se agrupa como volante ofensivo. Lemme aparece como
+defensor en Transfermarkt y mediocampista central en la biografía española;
+se usa esta última función. Corsi: delantero según BDFutbol y Zerozero.
+https://es.wikipedia.org/wiki/Claudio_Borghi
+https://es.wikipedia.org/wiki/Miguel_%C3%81ngel_Lemme
+https://www.transfermarkt.com.ar/miguel-angel-lemme/profil/spieler/727024
+https://www.transfermarkt.com.ar/emilio-commisso/profil/spieler/726984
+https://www.bdfutbol.com/es/p/j42195.html
+https://www.zerozero.com.ar/jugador/renato-corsi/276424
+
+Las titularidades siguen siendo el recuento de los once iniciales de las
+planillas. No equivalen a todas las participaciones. La agrupación incluye
+los 18 nombres presentes en ese recuento; no certifica la nómina completa
+de inscritos ni cambia los datos deportivos regenerados desde Excel.
+
+Trofeo: ilustración vectorial decorativa propia; no es un logotipo oficial.
+Referencia de proporciones: assets/Copa Libertadores.jpg del proyecto.
+La portada del portal mantiene sus imágenes originales.
+
+Ajuste posterior: el SVG decorativo fue sustituido en los interiores por
+libertadores-fiel.png, recreación/recorte asistido con image_gen de la foto
+local del trofeo. Prompt y procedencia: assets/trofeos/libertadores-fiel.prompt.txt.
+No se presenta como imagen documental de la copa en 1985.
+
+Trofeos restantes (Metropolitano, Nacional, Interamericana y Clausura):
+assets/trofeos/{metro84,nacional85,interamericana,clausura2010}-fiel.png.
+Recreaciones decorativas con image_gen desde fotosTitulos/Trofeos.jpeg.
+Prompts y rutas: assets/trofeos/generacion-trofeos.json.
+Referencia contextual del conjunto de cinco copas del museo:
+https://www.elgrafico.com.ar/articulo/las-cronicas-de-el-grafico/50507/el-templo-del-futbol-mucho-mas-que-donde-todo-empezo-para-maradona
+No se certifica el detalle de sus inscripciones a partir de la referencia de baja resolución.
+Posiciones añadidas a los planteles nacionales e Interamericana (25/11/2026):
+- Etiquetas de posición habitual; no se deduce un esquema táctico de cada partido.
+- Olarán, defensor: https://www.puntal.com.ar/racing/olaran-el-hombre-alejandro-roca-que-quedo-la-historia-grande-racing-n106399
+- Raymonda, mediocampista (archivo del club Instituto): https://www.institutoacc.com.ar/wp-content/uploads/2020/06/Copia-de-Copia-de-Informe-1.pdf
+- Oberman se presenta como volante por su función en Argentinos en 2010: https://argentinospasion.com.ar/2010/10/26/qcachete-y-otro-desgarro-3-semanas-outq/
+- Escudos descargados y procedencia: assets/escudos-historia/fuentes.json. Se usan identificadores actuales, no versiones históricas certificadas de cada año.

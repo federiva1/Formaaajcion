@@ -1,0 +1,329 @@
+/* Fondo del archivo: rojo del club, diagonales blancas y el trofeo de cada título. */
+#titulo,#maradona,#hub { background:linear-gradient(45deg,#a90e25 0%,#c6152b 30%,#faf5f6 30.1%,#fff 69.9%,#c6152b 70%,#a90e25 100%); background-attachment:fixed; }
+#titulo::before { content:''; position:fixed; right:1.5vw; top:14vh; width:23vw; height:78vh; background:#bd1721; opacity:.10; mask:var(--archive-trophy) center/contain no-repeat; pointer-events:none; }
+.overlay .ov-inner { position:relative; max-width:1220px; }
+.archive-hero { border-radius:14px 14px 0 0; box-shadow:0 18px 50px #51051320; }
+.archive-intro { position:relative; isolation:isolate; background:linear-gradient(130deg,#d41a30,#9b0e23); }
+.archive-intro::before { content:''; position:absolute; inset:14px 0 12px 45%; mask:var(--archive-trophy) center/contain no-repeat; background:#fff; opacity:.12; z-index:-1; }
+.archive-metrics { border:0; border-radius:0 0 14px 14px; box-shadow:0 12px 35px #6410200b; }
+.archive-tabs { padding:0 20px; background:#fff; border:0; border-radius:10px; gap:28px; box-shadow:0 6px 24px #6410200b; }
+.archive-tabs button { padding:19px 0; }
+.archive-block { border:0; border-radius:12px; box-shadow:0 6px 24px #64102009; }
+.archive-filters { padding:20px; background:#fff; border-radius:12px; }
+.archive-count { display:inline-block; background:#fff; color:#6d4650; padding:9px 14px; border-radius:20px; }
+.archive-panel>.archive-note { background:#fff; padding:14px; border-radius:8px; }
+.overlay .acc-grupo { background:transparent; border:0; margin:20px 0; overflow:visible; }
+.overlay .acc-grupo>summary,.overlay .acc-grupo[open]>summary { background:linear-gradient(110deg,#b91429,#8c1021); color:#fff; border-radius:10px; padding:20px 24px; font-size:22px; }
+.overlay .acc-grupo>summary::before { color:white; }
+.overlay .acc-grupo .acc-sub { color:#ffe0e4; margin-left:auto; }
+.overlay .acc-lista { padding:12px 0 0; }
+.overlay .acc-partido { border:0; border-radius:12px; background:#fff; margin:0 0 12px; box-shadow:0 4px 22px #6314260c; overflow:hidden; }
+.overlay .acc-partido>summary { display:grid; grid-template-columns:16px 100px 1fr 70px 1fr 70px auto; gap:12px; align-items:center; padding:20px 24px; font-family:Arial,sans-serif; }
+.overlay .acc-partido>summary:hover { background:#fff5f6; }
+.overlay .acc-partido[open]>summary { background:#fff2f4; box-shadow:inset 4px 0 #c4162b; }
+.overlay .p-inst { min-width:0; font-size:12px; letter-spacing:.4px; font-weight:700; }
+.fixture-team { display:flex; align-items:center; gap:12px; font-size:15px; font-weight:700; }
+.club-crest { width:78px; height:88px; object-fit:contain; filter:drop-shadow(0 3px 3px #0002); }
+.club-crest.small { width:30px; height:34px; filter:none; }
+.club-initials { display:inline-flex; align-items:center; justify-content:center; min-width:32px; height:34px; font-weight:800; }
+.overlay .p-res { text-align:center; font-family:'Bebas Neue',sans-serif; font-size:28px; }
+.overlay .p-cond { font-family:Arial,sans-serif; font-size:12px; text-align:right; }
+.overlay .acc-ficha { padding:0; }
+.match-sheet { font-family:Arial,sans-serif; padding:28px; }
+.match-kicker { display:flex; justify-content:space-between; gap:16px; color:#7d4850; font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-bottom:18px; font-weight:700; }
+.match-scoreboard { display:grid; grid-template-columns:1fr 190px 1fr; border-radius:12px; overflow:hidden; background:#f9f4f4; }
+.score-team { position:relative; overflow:hidden; text-align:center; padding:26px 18px; background:linear-gradient(140deg,var(--club),var(--club-dark)); color:#fff; }
+.score-team::before,.team-sheet-head::before { content:''; position:absolute; width:130px; top:-60px; bottom:-90px; right:35px; transform:rotate(25deg); background:#ffffff0b; pointer-events:none; }
+.score-team.bicho { background:linear-gradient(45deg,#ad1026 0%,#c71830 40%,#fff 40.2%,#fff 59.8%,#c71830 60%,#ad1026 100%); color:#fff; }
+.score-team.bicho::before,.score-team.vasco::before { display:none; }
+.score-team.bicho h3,.score-team.vasco h3 { width:fit-content; max-width:100%; margin:12px auto 6px; padding:5px 10px; border-radius:5px; background:var(--club-dark); }
+.score-team.bicho>span,.score-team.vasco>span { position:relative; display:inline-block; padding:4px 8px; background:var(--club-dark); border-radius:4px; }
+.score-team.vasco { background:linear-gradient(135deg,#111316 0 40%,#fff 40.2% 59.8%,#111316 60%); }
+.score-team.vasco::before { background:#ffffff1a; }
+.score-team.flu { background:linear-gradient(115deg,#6e1530 0 52%,#f7eee7 52% 56%,#154b3c 56%); }
+.score-team h3 { position:relative; color:inherit; font:30px/1.05 'Bebas Neue',sans-serif; margin:12px 0 6px; }
+.score-team>span { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+.score-result { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px 5px; gap:12px; }
+.score-result>span { font-size:10px; letter-spacing:1px; color:#855c62; text-align:center; }
+.score-result strong { display:flex; gap:15px; font:76px/1 'Bebas Neue',sans-serif; color:#242028; }
+.score-result i { font-style:normal; color:#c8a9ae; }
+.match-goals { display:grid; grid-template-columns:1fr 60px 1fr; padding:20px 12px; border-bottom:1px solid #f0dfe2; gap:12px; }
+.match-goals>div { display:flex; flex-direction:column; gap:8px; text-align:center; font-size:13px; color:#56434a; }
+.match-goals b { color:#b81129; white-space:nowrap; }
+.goal-symbol { text-align:center; align-self:center; opacity:.6; }
+.match-meta { display:flex; flex-wrap:wrap; gap:28px; padding:24px 0; }
+.match-meta>div { display:flex; flex-direction:column; gap:8px; flex:1; min-width:140px; }
+.match-meta span,.team-coach>span { font-size:10px; letter-spacing:1.6px; color:#97616b; }
+.match-meta strong { font-size:15px; font-weight:600; color:#3b2930; }
+.lineup-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:16px 0; }
+.lineup-heading h3 { font:30px 'Bebas Neue',sans-serif; margin:0; }
+.lineup-heading>span { font-size:12px; color:#92767c; }
+.match-lineups { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+.team-sheet { border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 4px 24px #30101c0d; border:1px solid #ede5e7; }
+.team-sheet-head { display:flex; position:relative; overflow:hidden; align-items:center; gap:18px; padding:22px; color:#fff; background:linear-gradient(120deg,var(--club),var(--club-dark)); }
+.team-sheet-head .club-crest { width:50px; height:60px; flex-shrink:0; }
+.team-sheet-head h4 { font:28px/1.1 'Bebas Neue',sans-serif; margin:6px 0 0; }
+.team-sheet-head span { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; opacity:.85; }
+.team-sheet.bicho .team-sheet-head { border-left:8px solid #d71c34; background:#fff2f4; color:#a00e21; }
+.team-sheet.flu .team-sheet-head { border-right:8px solid #0b523d; }
+.team-roster { list-style:none; margin:0; padding:10px 20px 16px; }
+.team-roster li { display:flex; align-items:center; gap:14px; min-height:46px; border-bottom:1px solid #f1ebed; font-size:14px; line-height:1.3; padding:8px 0; }
+.team-roster li:last-child { border-bottom:0; }
+.shirt-number { flex:0 0 28px; color:var(--club); font-size:13px; font-weight:800; text-align:center; }
+.team-coach { border-top:1px solid #eee5e7; margin:0 20px; padding:18px 0; display:flex; flex-direction:column; gap:7px; }
+.team-coach strong { font-size:14px; }
+.team-subs { margin:0 20px; padding:0 0 16px; }
+.team-subs h5 { font-size:11px; color:var(--club); text-transform:uppercase; letter-spacing:1px; margin:12px 0; }
+.team-subs p { display:flex; gap:12px; font-size:12px; line-height:1.6; }
+.team-subs b { color:var(--club); min-width:30px; }
+.team-subs small { color:#8b7a7e; font-size:11px; }
+.match-provenance { color:#9d878c; font-size:11px; margin:22px 0 0; }
+.match-revision { margin-top:18px; color:#82565d; font-size:12px; line-height:1.6; }
+.match-revision summary { cursor:pointer; font-weight:600; }
+@media(max-width:700px) {
+ #titulo::before { width:45vw; opacity:.07; }
+ .archive-tabs { gap:22px; }
+ .overlay .acc-grupo>summary { font-size:18px; padding:17px; }
+ .overlay .acc-grupo .acc-sub { font-size:11px; }
+ .overlay .acc-partido>summary { grid-template-columns:12px 1fr 45px 1fr; gap:7px; padding:14px 10px; }
+ .overlay .p-inst { grid-column:2/-1; grid-row:1; }
+ .overlay .acc-partido>summary::before { grid-column:1; grid-row:2; }
+ .fixture-team { font-size:11px; gap:6px; }
+ .club-crest.small { width:22px; height:26px; }
+ .overlay .p-res { font-size:24px; }
+ .overlay .p-cond { grid-column:2/-1; font-size:10px; text-align:left; }
+ .match-sheet { padding:14px; }
+ .match-kicker { font-size:9px; letter-spacing:.4px; }
+ .match-scoreboard { grid-template-columns:1fr 76px 1fr; }
+ .score-team { padding:20px 8px; }
+ .score-team .club-crest { width:52px; height:60px; }
+ .score-team h3 { font-size:21px; }
+ .score-result { gap:10px; }
+ .score-result strong { font-size:43px; gap:5px; }
+ .score-result>span { font-size:8px; letter-spacing:0; }
+ .match-goals { padding:16px 0; gap:6px; grid-template-columns:1fr 20px 1fr; }
+ .match-goals>div { font-size:11px; }
+ .match-meta { gap:20px; }
+ .match-meta strong { font-size:13px; }
+ .lineup-heading { display:block; }
+ .lineup-heading>span { display:block; margin:4px 0 10px; }
+ .match-lineups { grid-template-columns:1fr; gap:18px; }
+ .team-roster li { font-size:14px; }
+}
+
+/* Una portada continua y separadores que siguen la grilla de sus cifras. */
+.archive-cover { border:1px solid #d7b5bc; border-radius:18px; overflow:hidden; margin-top:12px; box-shadow:0 16px 45px #64102013; background:#fff; }
+.archive-cover .archive-hero { margin:0; border-radius:0; box-shadow:none; }
+.archive-cover>.archive-metrics { border-top:1px solid #d7b5bc; border-radius:0; box-shadow:none; }
+.archive-cover .archive-metric { border-right:1px solid #d7b5bc; }
+.archive-cover .archive-metric:last-child { border-right:0; }
+.archive-cover .archive-photo { border-left:1px solid #ffffff30; background:#130f17; }
+.archive-cover .archive-photo figcaption { border-top:1px solid #ffffff18; background:#171520; color:#fff; font-size:12px; line-height:1.5; padding:15px 20px; }
+.archive-cover .archive-intro::before { inset:20px -15px 20px 48%; opacity:.14; }
+.campaign-numbers { background:#fff8f8; border:1px solid #ead6da; display:flex; flex-direction:column; }
+.campaign-numbers .archive-metrics { flex:1; grid-template-columns:repeat(3,minmax(0,1fr)); border:0; overflow:hidden; border-radius:10px; background:#fff; box-shadow:none; }
+.campaign-numbers .archive-metric { display:flex; flex-direction:column; justify-content:center; align-items:center; border:0; padding:28px 12px; text-align:center; min-width:0; }
+.campaign-numbers .archive-metric+.archive-metric { border-left:2px solid #fff; }
+.campaign-numbers .archive-metric strong { font-size:64px; color:#fff; }
+.campaign-numbers .archive-metric span { font-size:14px; color:#fff; font-weight:600; }
+.final-card { padding:0; border:1px solid #ead6da; overflow:hidden; }
+.final-heading { display:flex; justify-content:space-between; align-items:center; padding:22px 24px 8px; }
+.final-heading h3 { margin:0; }
+.final-heading>span { font-size:11px; letter-spacing:1px; font-weight:700; color:#87505a; }
+.final-score { display:grid; grid-template-columns:1fr 130px 1fr; align-items:center; padding:20px 18px 10px; gap:8px; }
+.final-score>div { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.final-score .club-crest { width:62px; height:72px; }
+.final-score strong { font-size:13px; line-height:1.4; }
+.final-result b { font:64px/1 'Bebas Neue',sans-serif; white-space:nowrap; }
+.final-result i { font-style:normal; color:#bd8f99; }
+.final-result span { font-size:12px; font-weight:700; color:#b91429; }
+.final-goals { display:flex; justify-content:space-between; gap:20px; padding:0 24px; font-size:11px; color:#6c5057; }
+.final-goals>span { width:40%; text-align:center; }
+.final-card .final-venue { text-align:center; font-size:13px; margin:18px 20px; line-height:1.6; font-weight:600; }
+.final-venue>span { color:#7b6268; font-weight:400; }
+.final-champion { background:#af1428; padding:18px; text-align:center; color:white; font:26px 'Bebas Neue',sans-serif; letter-spacing:.5px; }
+.final-champion>span { display:block; margin-top:6px; font:11px/1.5 Arial,sans-serif; letter-spacing:0; }
+
+/* Identidad de camiseta en toda la ficha, con superficies legibles. */
+.team-sheet { background:linear-gradient(145deg,var(--club),var(--club-dark)); color:#fff; border-color:var(--club-dark); }
+.team-sheet-head { padding:18px 22px; min-height:104px; background:transparent; border-bottom:1px solid #ffffff40; }
+.team-sheet-head::before { display:none; }
+.team-sheet-head h4 { font-size:26px; }
+.team-roster { padding:10px 14px; }
+.team-roster li { border-bottom:1px solid #ffffff26; padding:8px; gap:12px; }
+.team-roster li:nth-child(odd) { background:#ffffff0a; }
+.team-sheet .shirt-number { color:#fff; background:#ffffff18; padding:5px 0; border-radius:5px; }
+.team-sheet .team-coach { border-color:#ffffff40; }
+.team-sheet .team-coach>span,.team-sheet .team-subs h5,.team-sheet .team-subs b { color:#fff; }
+.team-sheet .team-subs small { color:#fff; opacity:.8; }
+/* Bandas con la orientación de cada camiseta; texto sobre placas de alto contraste. */
+.team-sheet.bicho { position:relative; background:#fff; border:1px solid #d7b0b8; color:#302027; padding-left:62px; }
+.team-sheet.bicho::before { content:''; position:absolute; top:0; bottom:0; left:0; width:62px; background:linear-gradient(45deg,#bd142b 0 43%,#fff 43.1% 56.9%,#bd142b 57%); border-right:1px solid #e1b6bf; }
+.team-sheet.bicho .team-sheet-head { border:0; border-bottom:1px solid #e7c8ce; background:linear-gradient(45deg,#ac1127 0 40%,#fff 40.2% 59.8%,#ac1127 60%); color:#fff; }
+.team-sheet.bicho .team-sheet-head>div { position:relative; width:fit-content; padding:7px 10px; border-radius:5px; background:#a40e25; }
+.team-sheet.bicho .team-roster { padding:10px 14px; }
+.team-sheet.bicho .team-roster li { background:#fff; border-color:#e9d9dd; }
+.team-sheet.bicho .team-roster li:nth-child(odd) { background:#fcf4f6; }
+.team-sheet.bicho .shirt-number { color:#a50f25; background:#f3dbe1; }
+.team-sheet.bicho .team-coach,.team-sheet.bicho .team-subs { background:#fff; margin:0 14px; padding:18px 12px; border-color:#e7c8ce; }
+.team-sheet.bicho .team-coach>span,.team-sheet.bicho .team-subs h5,.team-sheet.bicho .team-subs b { color:#a40d23; }
+.team-sheet.bicho .team-subs small { color:#65515a; }
+.team-sheet.vasco { background:linear-gradient(135deg,#111316 0 41%,#fff 41.1% 58.9%,#111316 59%); }
+.team-sheet.vasco .team-sheet-head { background:#111316e8; }
+.team-sheet.vasco .team-roster li { background:#111316e8; }
+.team-sheet.vasco .team-roster li:nth-child(odd) { background:#24272beb; }
+.team-sheet.vasco .team-coach,.team-sheet.vasco .team-subs { background:#111316e8; margin:0 14px; padding:18px 12px; }
+.team-sheet.flu { background:linear-gradient(140deg,#75203b 0 52%,#194a3a 52%); }
+.team-sheet.flu .team-sheet-head { border-right:0; }
+.match-meta { margin-top:24px; padding:22px; background:#f7f2f3; border:1px solid #eadde0; border-radius:10px; }
+.lineup-heading { padding:18px 0 12px; }
+.lineup-heading h3 { font-size:25px; }
+
+/* El fondo decorativo nunca atraviesa los nombres del plantel. */
+[data-plantel] { margin-bottom:26px; }
+[data-plantel]>.archive-table-wrap { background:#fff; border-radius:12px; }
+.squad-intro { background:#fff; border-radius:12px; padding:26px; margin-bottom:22px; border:1px solid #ead6da; }
+.squad-intro h3 { margin-bottom:8px; }
+.squad-toolbar { display:flex; gap:18px; padding-top:12px; }
+.squad-toolbar label { display:flex; flex:1; flex-direction:column; gap:8px; color:#68434d; font-size:12px; font-weight:600; }
+.squad-toolbar select { border:1px solid #d8bdc3; border-radius:8px; padding:12px; color:#30262a; background:white; min-height:44px; max-width:100%; }
+.squad-groups { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:22px; }
+.squad-group { background:#fff; border:1px solid #dec5cb; border-radius:12px; overflow:hidden; }
+.squad-group header { display:flex; align-items:center; gap:14px; padding:20px; background:#fff5f6; border-bottom:1px solid #dec5cb; }
+.squad-group header h3 { margin:0; font-size:27px; color:#a20f25; }
+.squad-index { font:27px 'Bebas Neue',sans-serif; color:#c69ba5; }
+.squad-group header>span:last-child { margin-left:auto; color:#815b65; font-size:11px; }
+.squad-group .archive-table { font-size:14px; color:#33232a; table-layout:fixed; }
+.squad-group .archive-table thead th { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:#7e5660; background:#fff; }
+.squad-group .archive-table tbody th { font-size:14px; color:#33232a; font-weight:500; background:#fff; }
+.squad-group .archive-table th:first-child { width:66%; }
+.squad-group .archive-table td,.squad-group .archive-table th:not(:first-child) { text-align:center; font-variant-numeric:tabular-nums; }
+.squad-group .archive-table tbody tr:nth-child(even)>* { background:#fcf8f9; }
+.squad-group .archive-table abbr { text-decoration:none; }
+.squad-group .archive-table tr:last-child>* { border-bottom:0; }
+.archive-gallery figure { border-color:#dec5cb; border-radius:12px; overflow:hidden; }
+.archive-gallery button { background:#21191e; }
+.archive-gallery figcaption { line-height:1.6; }
+.photo-credit { display:block; font-size:11px; margin-top:8px; }
+@media(max-width:700px) {
+ .archive-cover .archive-metric:nth-child(2) { border-right:0; }
+ .archive-cover .archive-metric:nth-child(-n+2) { border-bottom:1px solid #d7b5bc; }
+ .archive-cover .archive-photo { border-left:0; }
+ .archive-cover .archive-photo figcaption { font-size:11px; }
+ .final-score { grid-template-columns:1fr 95px 1fr; padding:18px 12px 10px; gap:4px; }
+ .final-score strong { font-size:11px; }
+ .final-result b { font-size:52px; }
+ .final-score .club-crest { width:50px; height:60px; }
+ .final-heading { padding:18px 18px 8px; }
+ .final-goals { padding:0 14px; font-size:10px; }
+ .final-champion { font-size:24px; }
+ .squad-groups { grid-template-columns:1fr; }
+ .squad-intro { padding:18px; }
+ .squad-toolbar { flex-wrap:wrap; gap:12px; }
+ .squad-toolbar label { min-width:125px; }
+ .squad-group .archive-table th:first-child { width:62%; }
+ .lineup-heading { display:flex; }
+ .lineup-heading>span { margin:0; font-size:10px; }
+ .match-meta { padding:18px; }
+}
+
+/* Fotografía recortada del trofeo: conserva el relieve de la estatuilla. */
+#titulo.real-trophy .archive-intro::before { mask:none; background:var(--archive-trophy) center/contain no-repeat; filter:grayscale(1); opacity:.32; inset:18px -12px 18px 44%; }
+.campaign-numbers .archive-metric:nth-child(1) { background:#1b7545; }
+.campaign-numbers .archive-metric:nth-child(2) { background:#987200; }
+.campaign-numbers .archive-metric:nth-child(3) { background:#be2038; }
+.football-icon { display:inline-block; width:20px; height:20px; flex-shrink:0; vertical-align:middle; }
+.p-gol .football-icon { width:14px; height:14px; }
+/* Goleadores debajo de su equipo, sin una segunda tarjeta de color. */
+.match-goals { grid-template-columns:1fr 190px 1fr; padding:16px 0; gap:0; border-bottom:1px solid #eee5e7; }
+.goal-team { min-width:0; text-align:center; }
+.goal-team ul { list-style:none; padding:0 8px; margin:0; }
+.goal-team li { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:6px; padding:4px 0; color:#34252b; }
+.goal-team strong { font-size:14px; line-height:1.5; font-weight:600; }
+.goal-team small { font-weight:400; font-size:11px; }
+.goal-minute { font-size:13px; color:#8d4e5b; white-space:nowrap; }
+.goal-symbol { opacity:1; align-self:start; padding-top:4px; }
+.goal-symbol .football-icon { width:28px; height:28px; filter:drop-shadow(0 2px 2px #0002); }
+.team-sheet-image { border:1px solid #d9bac1; border-radius:12px; overflow:hidden; background:#fff; }
+.team-sheet-image>img { display:block; width:100%; height:auto; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+/* Identidad compartida entre el marcador y las formaciones nacionales. */
+.score-team.rayas,.team-sheet.rayas { background:repeating-linear-gradient(90deg,var(--club) 0 16%,var(--club-accent) 16% 24%); }
+.score-team.mitades,.team-sheet.mitades { background:linear-gradient(90deg,var(--club) 50%,var(--club-accent) 50%); }
+.score-team.franja,.team-sheet.franja { background:linear-gradient(0deg,var(--club) 0 38%,var(--club-accent) 38% 62%,var(--club) 62%); }
+.score-team.banda,.team-sheet.banda { background:linear-gradient(45deg,var(--club) 0 40%,var(--club-accent) 40% 60%,var(--club) 60%); }
+.score-team.velez,.team-sheet.velez { background:linear-gradient(35deg,transparent 48%,var(--club-accent) 48% 57%,transparent 57%) top left/50% 210px no-repeat,linear-gradient(325deg,transparent 48%,var(--club-accent) 48% 57%,transparent 57%) top right/50% 210px no-repeat,var(--club); }
+.score-team:is(.rayas,.mitades,.franja,.banda,.velez)::before { display:none; }
+.score-team:is(.rayas,.mitades,.franja,.banda,.velez) h3 { background:var(--club-dark); width:fit-content; margin:12px auto 6px; padding:5px 10px; border-radius:5px; }
+.score-team:is(.rayas,.mitades,.franja,.banda,.velez)>span { display:inline-block; background:var(--club-dark); padding:4px 8px; border-radius:4px; }
+.team-sheet:is(.rayas,.mitades,.franja,.banda,.velez) .team-sheet-head,
+.team-sheet:is(.rayas,.mitades,.franja,.banda,.velez) .team-roster li { background:color-mix(in srgb,var(--club-dark) 93%,transparent); }
+.team-sheet:is(.rayas,.mitades,.franja,.banda,.velez) .team-roster li:nth-child(even) { background:color-mix(in srgb,var(--club-dark) 86%,transparent); }
+.team-sheet:is(.rayas,.mitades,.franja,.banda,.velez) .team-coach,
+.team-sheet:is(.rayas,.mitades,.franja,.banda,.velez) .team-subs { background:var(--club-dark); margin:0 14px; padding:18px 12px; }
+.score-team.clara,.team-sheet.clara { color:#202b3e; border-color:#d6dae1; }
+.team-sheet.clara .team-sheet-head { color:#202b3e; border-top:6px solid var(--club-accent); }
+.team-sheet.clara .team-roster li { border-color:#dce0e7; }
+.team-sheet.clara .shirt-number { color:var(--club-accent); background:#e9edf4; }
+.team-sheet.clara .team-coach>span,.team-sheet.clara .team-subs h5,.team-sheet.clara .team-subs b,.team-sheet.clara .team-subs small { color:var(--club-accent); }
+.team-sheet.clara .team-coach { border-color:#dce0e7; }
+.squad-list { border:1px solid #e3cbd1; }
+.squad-list .archive-table { table-layout:fixed; color:#30262a; width:100%; }
+.squad-list .archive-table th:first-child { width:70%; }
+.squad-list .archive-table tbody th { font-weight:500; }
+.squad-list .archive-table th,.squad-list .archive-table td { background:#fff; }
+.squad-list .archive-table tbody tr:nth-child(even)>* { background:#fcf8f9; }
+.squad-list .archive-table th:not(:first-child),.squad-list .archive-table td { text-align:center; font-variant-numeric:tabular-nums; }
+.squad-player { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.position-badge { display:inline-block; border-radius:4px; padding:5px 9px; min-width:78px; text-align:center; font:600 11px/1.2 Arial,sans-serif; }
+.position-badge.arquero { background:#f6d96a; color:#574313; }
+.position-badge.defensor { background:#d6e7ff; color:#215095; }
+.position-badge.volante { background:#d4efdf; color:#216a43; }
+.position-badge.delantero { background:#f9d9de; color:#a32136; }
+@media(max-width:700px) {
+ .match-goals { grid-template-columns:1fr 76px 1fr; padding:12px 0; }
+ .goal-team ul { padding:0 2px; }
+ .goal-team li { gap:2px 5px; }
+ .goal-team strong { font-size:11px; }
+ .goal-minute { font-size:10px; }
+ .goal-symbol .football-icon { width:24px; height:24px; }
+ .squad-list .archive-table th:first-child { width:58%; }
+ .squad-list .archive-table th,.squad-list .archive-table td { padding:12px 8px; font-size:12px; }
+ .squad-list .archive-table thead th { font-size:10px; overflow-wrap:anywhere; }
+ .squad-player { flex-direction:column; align-items:flex-start; gap:6px; }
+ .position-badge { font-size:10px; padding:4px 7px; min-width:0; }
+}
+@media(max-width:700px) {
+ .campaign-numbers .archive-metric { padding:24px 6px; }
+ .campaign-numbers .archive-metric strong { font-size:48px; }
+ .campaign-numbers .archive-metric span { font-size:12px; }
+ .team-sheet.bicho { padding-left:36px; }
+ .team-sheet.bicho::before { width:36px; }
+ .team-sheet.bicho .team-sheet-head { padding:14px 10px; }
+ .team-sheet.bicho .team-roster { padding:8px; }
+ .team-sheet.bicho .team-roster li { gap:8px; padding:8px 5px; }
+}
+@media(max-width:700px) {
+ .overlay .acc-partido>summary>.fixture-team { grid-row:2; grid-column:2; min-width:0; }
+ .overlay .acc-partido>summary>.fixture-team.rival { grid-column:4; }
+ .overlay .acc-partido>summary>.p-res { grid-row:2; grid-column:3; margin:0; }
+ .overlay .acc-partido>summary>.p-cond { grid-row:3; }
+ .overlay .acc-partido>summary>.p-gol { grid-row:3; grid-column:4; justify-self:end; }
+}
+
+.label-compact { display:none; text-decoration:none; }
+@media(max-width:700px) { .label-wide { display:none; } .label-compact { display:inline; } .squad-toolbar label { flex-basis:100%; } }
+
+/* Un solo color por equipo, de la cabecera al último jugador. */
+.score-team.solid-team,.team-sheet.solid-team { background:var(--sheet-bg); color:var(--sheet-text); }
+.team-sheet.solid-team { border:1px solid color-mix(in srgb,var(--sheet-text) 20%,var(--sheet-bg)); }
+.score-team.solid-team::before { display:none; }
+.team-sheet.solid-team .team-sheet-head { background:transparent; color:inherit; border-bottom:1px solid color-mix(in srgb,var(--sheet-text) 25%,transparent); }
+.team-sheet.solid-team .team-roster li,.team-sheet.solid-team .team-roster li:nth-child(odd) { background:transparent; border-color:color-mix(in srgb,var(--sheet-text) 18%,transparent); }
+.team-sheet.solid-team .shirt-number { background:color-mix(in srgb,var(--sheet-text) 10%,transparent); color:inherit; }
+.team-sheet.solid-team .team-coach { border-color:color-mix(in srgb,var(--sheet-text) 25%,transparent); }
+.team-sheet.solid-team .team-coach>span,.team-sheet.solid-team .team-subs h5,.team-sheet.solid-team .team-subs b,.team-sheet.solid-team .team-subs small { color:inherit; }
+.team-sheet.solid-team .diego-player { font-weight:700; }
+.diego-badge { display:inline-flex; align-items:center; justify-content:center; border:1px solid currentColor; border-radius:4px; min-width:24px; font-weight:700; }
+.squad-player { justify-content:flex-start; gap:10px; }
+@media(max-width:700px) { .squad-player { flex-direction:row; align-items:center; flex-wrap:wrap; gap:5px 8px; } }
