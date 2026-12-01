@@ -1,303 +1,526 @@
-# Planeta Bicho
+# Planeta Bicho — estado completo del proyecto
 
-Reconversión de **Formaaajción** (armador de formación + puntajes) en un portal de Argentinos Juniors. Este documento resume todo lo construido hasta ahora, cómo está armado y qué falta.
+Documento de traspaso para continuar Planeta Bicho con otra IA o desde otro entorno sin depender del historial de este chat.
 
-> Estado al 25/11/2026: la **entrada** (planeta + 5 estrellas + el 10) y las **secciones de los títulos y de Maradona** funcionan en `planeta.html`. La entrega para continuar en nube se guarda en `codex/planeta-bicho-cloud`, dentro de `federiva1/Formaaajcion`. Esto no cambia la entrada de producción ni implica que este chat local haya sido trasladado. Ver `README.md` y las últimas entradas de este documento.
-
----
-
-## 1. Cómo abrirlo
-
-- **Doble clic en `planeta.html`** funciona. Los datos se cargan como `<script>` (ver §6), así que no hace falta servidor.
-- La carpeta `data/` tiene que estar siempre al lado de `planeta.html`.
-- Si después de un cambio no se ve nada nuevo: **Ctrl+F5** (el navegador cachea el HTML).
-- Para probar con servidor: `python -m http.server 8899` y abrir `http://localhost:8899/planeta.html`.
+> **Última actualización: 01/12/2026.** Las decisiones de este documento reemplazan pruebas visuales y notas anteriores. Antes de cambiar código, leer también `AGENTS.md` y `README.md`.
 
 ---
 
-## 2. Archivos del proyecto
+## 1. Objetivo del proyecto
 
+Planeta Bicho es la evolución de **Formaaajción** hacia un portal integral de Argentinos Juniors. La primera etapa se concentra en:
+
+1. una entrada visual con el planeta, las cinco estrellas y la galaxia de Maradona;
+2. el archivo interactivo de las cinco campañas campeonas;
+3. el archivo de los 166 partidos de Diego Maradona en Argentinos;
+4. una base histórica verificada sobre la cual sumar después noticias, plantel actual, estadísticas y juegos.
+
+La idea de un planeta o recorrido en 3D sigue vigente, pero **no es prioridad ahora**. Primero hay que terminar de modelar y pulir títulos, Maradona y el portal interno.
+
+---
+
+## 2. Repositorio, rama y publicación
+
+- Repositorio: `federiva1/Formaaajcion`
+- Rama de trabajo: `codex/planeta-bicho-cloud`
+- Entrada de Planeta Bicho: `planeta.html`
+- Aplicación anterior de formaciones: `index.html`
+- No reemplazar `index.html`, no mezclar con `main` y no desplegar `main` salvo pedido explícito de Federico.
+- Último commit del carrusel: `d9dc116 Add Maradona original photo carousel`
+
+Vista pública actual de Planeta Bicho:
+
+- `https://formaaajcion-git-codex-planeta-bi-1fbe92-formaaajcions-projects.vercel.app/planeta.html`
+
+Carrusel vigente para elegir fotos de Diego:
+
+- `https://formaaajcion-git-codex-planeta-bi-1fbe92-formaaajcions-projects.vercel.app/maradona-carrusel-10.html`
+
+La URL de Vercel corresponde a la rama de trabajo. Un servidor en `127.0.0.1` sólo es visible en la computadora que lo ejecuta y no sirve como enlace para el celular.
+
+### Abrir localmente
+
+La página funciona por doble clic porque los datos tienen una versión `.js`, pero para probar todo conviene usar servidor:
+
+```powershell
+python -m http.server 8899 --bind 0.0.0.0
 ```
-planeta.html                 la página (entrada + hub + títulos + Maradona), ~1130 líneas
-titulos_a_json.py            Excel de los títulos  -> data/titulos.json + data/titulos.js
-maradona_a_json.py           Excel de Maradona     -> data/maradona.json + data/maradona.js
 
-assets/
-  planeta-bicho.png          el render del planeta (1254x1254), es la pantalla de entrada
-  trofeos/*.png              miniaturas oficiales de los 5 trofeos (ver §4.3)
-  Titulos/<titulo>/          un Excel por título + previews/Partido_XX.png (planillas)   22 MB
-  maradona/.../              Excel de los 166 partidos + previews/ (planillas)            32 MB
-  Copa Libertadores.jpg      foto de referencia (no se usa en la página)
+Después abrir:
 
-data/
-  titulos.json / .js         los 5 títulos con sus 84 partidos
-  maradona.json / .js        los 166 partidos de Diego
-  maradona.ejemplo.json      plantilla del formato
-
-fotosTitulos/
-  1984.png, 1984-2.png, 1985.png, 1986.png, 2010.png,
-  libertadores.png, libertadores-2.png        fotos de los planteles campeones
-  Trofeos.jpeg                                foto de los 5 trofeos en la cancha (referencia)
-  todos los titulos.jpg                       placa del club de donde salieron las miniaturas
+```text
+http://127.0.0.1:8899/planeta.html
 ```
 
-`index.html` (el armador de formación) **no se tocó**. El hub de Planeta Bicho enlaza a él.
+Si no aparecen cambios recientes, hacer una recarga completa con `Ctrl+F5`.
 
 ---
 
-## 3. Decisiones de arquitectura
+## 3. Regla principal de continuidad
 
-| Tema | Decisión | Por qué |
+La pantalla inicial está aprobada y **no debe rediseñarse**. También deben conservarse los trofeos aprobados.
+
+El trabajo siguiente debe concentrarse en:
+
+- terminar las secciones internas;
+- mantener coherencia entre las cinco campañas;
+- completar y seleccionar las fotos de Maradona;
+- mejorar información e interacción sin inventar datos;
+- comprobar escritorio y móvil después de cualquier cambio visual.
+
+---
+
+## 4. Arquitectura actual
+
+El proyecto es una web estática sin proceso de compilación.
+
+```text
+planeta.html                         entrada, hub, títulos y archivo de Maradona
+index.html                           armador de formaciones preexistente
+maradona-seleccion.html              primera selección remota de diez fotos
+maradona-restauradas-seleccion.html  prueba anterior con veinte restauraciones
+maradona-carrusel-10.html             selección vigente de diez originales
+
+titulos_a_json.py                    Excel de títulos -> JSON + JS
+maradona_a_json.py                   Excel de Maradona -> JSON + JS
+verificar_historia.py                controles de consistencia
+auditar_historia.py                  contraste externo, requiere Internet
+
+data/titulos.json + .js              cinco campañas y 84 partidos
+data/maradona.json + .js             166 partidos de Diego
+data/revisiones-historia.json         correcciones históricas justificadas
+data/editorial-historia.js            contenido visual/editorial no generado por Excel
+data/editorial-historia-fuentes.txt   fuentes del contenido editorial
+data/maradona-carrusel-10.json        las diez originales del carrusel vigente
+
+assets/trofeos/                       trofeos de portada y fichas
+assets/escudos-historia/              escudos y registro de fuentes
+assets/Titulos/                       planillas originales de títulos
+assets/maradona/                      planillas, previews y material fotográfico
+fotosTitulos/                         fotos de las campañas campeonas
+```
+
+Los `.json` son útiles para auditoría y herramientas. Los `.js` asignan los mismos datos a variables globales para que la web también funcione desde `file://`, donde el navegador suele bloquear `fetch()`.
+
+Cuando cambian datos o conversores, **JSON y JS deben quedar sincronizados**.
+
+---
+
+## 5. Pantalla inicial aprobada
+
+### Planeta
+
+- `assets/planeta-bicho.png` ocupa la pantalla; la imagen es la experiencia, no un fondo dentro de una tarjeta.
+- El planeta, las estrellas y el 10 están posicionados en porcentajes de un cuadrado responsivo.
+- Una máscara suaviza los bordes del render.
+- Tocar el planeta abre el hub.
+- Existe un planeta-vaquita en CSS como respaldo si falla la imagen.
+
+### Cinco estrellas y trofeos
+
+Las estrellas representan:
+
+1. Metropolitano 1984
+2. Nacional 1985
+3. Copa Libertadores 1985
+4. Copa Interamericana 1986
+5. Clausura 2010
+
+En escritorio, al pasar el mouse aparece el trofeo. En celular se mantienen sólo las estrellas, porque no hay hover. Los trofeos actuales fueron aprobados; no volver a las siluetas pixeladas ni a versiones improvisadas.
+
+Archivos relevantes:
+
+- miniaturas de la entrada: `assets/trofeos/*.png`
+- versiones grandes: `assets/trofeos/*-fiel.png`
+- registro de generación: `assets/trofeos/generacion-trofeos.json`
+- la Libertadores tiene además `libertadores-vector.svg`
+
+Las versiones grandes recreadas son **recursos decorativos**, no reproducciones documentales certificadas de todas las inscripciones del trofeo.
+
+### Galaxia del 10
+
+- El `10` aparece suavemente sobre la galaxia superior derecha.
+- Con hover queda visible.
+- Al tocarlo abre el archivo de Maradona.
+- No agregar una leyenda debajo: se decidió que el número se perciba a la distancia.
+
+---
+
+## 6. Hub del planeta
+
+El hub se abre tocando el planeta.
+
+- **Armá tu formación:** activo, enlaza a `index.html`.
+- **Historia:** activo, vuelve a las estrellas.
+- **El 10:** activo, abre el archivo Maradona.
+- **Noticias, Plantel, Estadísticas, Contenido, Juegos y El Predio:** siguen como próximas etapas.
+
+La visión para esas etapas es:
+
+- noticias del club;
+- plantel y estadísticas del equipo actual;
+- formación de cara al próximo partido o temporada;
+- trivias y juegos;
+- contenido táctico;
+- eventualmente un mapa, recorrido 360° o experiencia 3D.
+
+---
+
+## 7. Datos históricos validados
+
+### Cinco campañas campeonas
+
+| Título | PJ | G-E-P | GF-GC | DT |
+|---|---:|---:|---:|---|
+| Metropolitano 1984 | 36 | 20-11-5 | 69-36 | Roberto Saporiti |
+| Nacional 1985 | 14 | 8-5-1 | 29-11 | José Yudica |
+| Libertadores 1985 | 14 | 8-4-2 | 20-12 | José Yudica |
+| Interamericana 1986 | 1 | 1-0-0 | 1-0 | Roberto Saporiti |
+| Clausura 2010 | 19 | 12-5-2 | 35-23 | Claudio Borghi |
+
+Total: **84 partidos**.
+
+Notas importantes:
+
+- En el Metropolitano 1984 Argentinos quedó libre en las fechas 2 y 21.
+- El título de 2010 es el **Clausura**, disputado del 31/01 al 16/05/2010.
+- De 154 goles a favor se identificó autor en 153. Algunas diferencias entre GF y suma de goleadores corresponden a goles en contra del rival.
+- Las correcciones específicas de fechas, cancha y atribuciones están en `data/revisiones-historia.json`.
+
+### Diego Maradona en Argentinos
+
+- **166 partidos**.
+- **116 goles**, total reconocido por el club y adoptado por el proyecto.
+- Temporadas:
+
+| Temporada | Partidos | Goles |
+|---|---:|---:|
+| 1976 | 11 | 2 |
+| 1977 | 49 | 19 |
+| 1978 | 35 | 26 |
+| 1979 | 26 | 26 |
+| 1980 | 45 | 43 |
+
+- Se recuperaron incidencias, técnicos, cambios y goles de ambos equipos a partir de las planillas.
+- Los **495 goles detallados** de esos encuentros cuadran con los marcadores.
+- Diego se identifica visualmente con el **10** en todos los partidos, pero esto no debe convertir un ingreso desde el banco en titularidad: hay 161 titularidades y cinco ingresos.
+- La suma de goles explicitados hoja por hoja originalmente daba 113 porque 72 fichas no detallaban incidencias. El total histórico adoptado sigue siendo 116.
+- Se conserva la discusión sobre el tercer gol ante Chacarita: el proyecto sigue el criterio del Departamento de Historia del club y deja la atribución documentada.
+- Cuatro goles anotados en segundos que faltaban en las incidencias se recuperaron desde fuentes originales.
+
+### Regla de datos
+
+No inventar ni “completar de memoria”. Toda corrección debe:
+
+1. tener fuente;
+2. registrarse en `data/revisiones-historia.json`;
+3. aplicarse en el conversor correspondiente;
+4. regenerar `.json` y `.js`;
+5. pasar `python verificar_historia.py`.
+
+---
+
+## 8. Diseño aprobado para las campañas
+
+Las cinco campañas comparten una misma orientación visual roja y blanca, con personalidad del torneo y del club. La Libertadores fue la referencia de diseño y luego se llevó la plantilla al resto.
+
+### Portada de cada título
+
+- año, título y dirección técnica;
+- foto del equipo integrada a la portada;
+- trofeo grande aprobado como recurso visual;
+- borde exterior continuo;
+- métricas separadas: partidos, victorias, goles a favor y goles recibidos;
+- epígrafe de la foto integrado, no flotando sin relación con la imagen;
+- fondo general con la banda de Argentinos en la orientación correcta y rojo visible en ambos extremos.
+
+### Consagración o final
+
+- Las copas usan el título **La final**.
+- Las ligas usan **La consagración**.
+- Se muestran ambos escudos, nombres, marcador, sede y goleadores cuando están documentados.
+- Libertadores: Argentinos 1-1 América de Cali y campeón 5-4 por penales.
+- Nacional 1985: la definición contra Vélez incluye también el escudo de Vélez.
+
+### Campaña en números
+
+La tarjeta aprobada tiene sólo tres columnas:
+
+- victorias con fondo verde;
+- empates con fondo amarillo/mostaza;
+- derrotas con fondo rojo;
+- cifras blancas.
+
+Se retiraron de esa tarjeta los promedios, los goles recibidos repetidos y la diferencia de gol.
+
+### Plantel campeón
+
+- Una sola tabla con todos los jugadores.
+- Orden inicial: arqueros, defensores, volantes y delanteros.
+- La etiqueta de posición aparece pegada al nombre.
+- Colores de etiquetas: arquero amarillo, defensor azul, volante verde, delantero rojo.
+- Se conservan filtro de posición y órdenes alternativos por nombre, titularidades y goles.
+- Las posiciones representan la función habitual, no el esquema puntual de cada partido.
+
+---
+
+## 9. Fichas de partidos y formaciones
+
+Las tablas largas se reemplazaron por desplegables. Las fichas se construyen recién al abrirse para no cargar de golpe las 250 planillas.
+
+### Organización
+
+- Libertadores y Nacional 1985 se agrupan por fases.
+- Metropolitano 1984 y Clausura 2010 muestran directamente las fechas.
+- Maradona se agrupa por año.
+- Cada fila muestra instancia, rival, local/visitante y resultado.
+
+### Contenido de cada ficha
+
+- escudos y marcador en la parte superior;
+- autores y minutos de los goles de ambos equipos cuando están documentados;
+- formaciones cerca del marcador;
+- árbitro, estadio y DT en la zona inferior;
+- cambios y planilla original ampliable;
+- **no mostrar el dato de público** en ninguna sección.
+
+### Goles
+
+- Si un equipo no hizo goles, no se muestra una fila vacía ni un texto “sin goles”.
+- Un 0-0 omite por completo el bloque de goleadores.
+- Los goleadores se presentan debajo de cada equipo con nombre y minuto.
+- En el centro se usa un balón clásico blanco y negro en SVG.
+- No usar emojis de pelota.
+
+### Formaciones: decisión definitiva
+
+- Deben ser **texto accesible**, no imágenes.
+- Cada equipo usa un único color liso predominante.
+- Los dos equipos deben distinguirse incluso si comparten colores históricos.
+- Ejemplos: Argentinos rojo, Ferro verde, Newell’s negro, Independiente rojo; frente a otro rojiblanco se puede usar blanco para el rival.
+- Escudo, cabecera y lista deben mantener el mismo color de club.
+- Se puede conservar una franja decorativa en cabeceras si no perjudica el contraste, pero el cuerpo debe seguir siendo legible.
+
+La prueba de convertir el once de Argentinos en una imagen con banda blanca fue **rechazada** y se retiró. No repetir ese camino.
+
+### Escudos
+
+- Hay cobertura local para los rivales de los 250 partidos de títulos y Maradona.
+- Alias, fuentes y procedencia: `assets/escudos-historia/fuentes.json`.
+- Los escudos identifican al club; no se afirma que cada archivo corresponda exactamente a la versión usada en el año histórico.
+
+---
+
+## 10. Archivo Maradona en la web
+
+La sección del 10 incluye:
+
+1. cabecera con años en el club;
+2. debut, edad, partidos y goles;
+3. texto introductorio;
+4. tabla por temporada;
+5. archivo fotográfico;
+6. los 166 partidos agrupados por año;
+7. ficha completa de cada partido con goles, cambios, técnicos, formaciones y planilla.
+
+Las fichas de Maradona usan la misma lógica que las campañas: colores lisos por club, escudos, goles de ambos equipos y sin público.
+
+---
+
+## 11. Fotos de Maradona: decisión vigente
+
+Se hicieron varias búsquedas y pruebas. La decisión más reciente de Federico es **cerrar el alcance en diez fotos originales, sin restaurarlas todavía**.
+
+### Interfaz vigente
+
+- Página: `maradona-carrusel-10.html`
+- Datos: `data/maradona-carrusel-10.json`
+- Permite avanzar y retroceder, usar teclado, deslizar en móvil, marcar favoritas y copiar la selección.
+- Fue comprobada en escritorio y a 390 × 844 px.
+- La selección se guarda en `localStorage` del navegador.
+
+### Las diez originales actuales
+
+| ID | Foto / momento | Partido asociado |
 |---|---|---|
-| Estructura | Multipágina estática, sin build, en Vercel | `index.html` ya pesa ~197 KB; seguir apilando secciones lo volvía inmanejable y lento en mobile |
-| Entrada | `planeta.html`, separado del `index.html` actual | Se puede iterar sin tocar producción. Cuando esté aprobado: `planeta.html` → `index.html` y el actual → `formacion.html` (se cambia la constante `URL_FORMACION`) |
-| Datos históricos | Excel → JSON con scripts Python, nunca editados a mano | Los Excel son la fuente; los JSON se regeneran |
-| Noticias / videos (futuro) | Supabase + `admin.html` con Supabase Auth | Publicar desde el celular sin esperar un deploy |
-| Vínculo con TribunApp (futuro) | Doble escritura: cada formación/puntaje se guarda también en la base de TribunApp con `club: 'argentinosjuniors'` y `device_id` con prefijo `pb_` | Contabilizar en TribunApp a los usuarios que llegan por Planeta Bicho |
+| M03 | Primera aparición en el debut | 76-01 · Argentinos 0-1 Talleres · 20/10/1976 |
+| M19 | El caño a Cabrera en el debut | 76-01 · Argentinos 0-1 Talleres · 20/10/1976 |
+| M34 | Primer gol en Primera | 76-05 · San Lorenzo (MdP) 2-5 Argentinos · 14/11/1976 |
+| M48 | Primer gol como local | 77-09 · Argentinos vs. Atlanta · 22/05/1977 |
+| M57 | Partido ante Rosario Central | 78-07 · Rosario Central 0-0 Argentinos · 02/07/1978 |
+| M47 | Victoria ante Gimnasia | 79-09 · Argentinos 3-0 Gimnasia · 29/04/1979 |
+| M51 | Triunfo en cancha de River | 80-16 · River 0-2 Argentinos · 04/05/1980 |
+| M59 | Gol número 100 | 80-33 · vs. San Lorenzo (MdP) · 14/09/1980 |
+| M62 | Diego en el barro, mismo partido | 80-33 · vs. San Lorenzo (MdP) · 14/09/1980 |
+| M56 | Tiro libre en la tarde de Boca | 80-43 · Boca 3-5 Argentinos · 09/11/1980 |
 
-Sobre TribunApp: son **dos proyectos Supabase distintos** (Formaaajción `igfencxde…`, TribunApp `ieujdkth…`). El esquema de `formaciones` de TribunApp es un superconjunto del nuestro, así que un envío nuestro entra tal cual agregando `club`. Condiciones para que sume bien: el string `rival` tiene que ser idéntico al que usa TribunApp, y un mismo hincha que use las dos páginas cuenta dos veces (el `localStorage` no se comparte entre dominios). **Todavía no está implementado.**
+Las fuentes, créditos, aclaraciones y rutas exactas están en `data/maradona-carrusel-10.json`.
+
+### Material anterior que no define la selección final
+
+- `maradona-seleccion.html` y `data/maradona-seleccion-fotos.json`: primera curaduría remota de diez imágenes, incluida la visita de 2019.
+- `maradona-restauradas-seleccion.html`: prueba previa con veinte imágenes restauradas en Full HD.
+- `assets/maradona/restauracion-20/restauradas/`: esas veinte pruebas existen en Git, pero **no están aprobadas para integrar en la web**.
+
+La restauración masiva se descartó por costo y porque no hacía falta. **No generar ni integrar más restauraciones hasta que Federico elija fotos del carrusel vigente.**
+
+### Archivos locales no integrados
+
+Hay una búsqueda fotográfica más amplia y pruebas locales sin seguimiento de Git en `assets/maradona/archivo-fotografico/`, además de páginas y capturas de trabajo. No agregarlas en bloque ni publicarlas automáticamente. Sólo rescatar alguna si Federico lo pide explícitamente.
 
 ---
 
-## 4. La entrada
+## 12. Trabajo histórico y fuentes
 
-### 4.1 El planeta
+Archivos centrales:
 
-- La foto **es** la pantalla: `assets/planeta-bicho.png` a pantalla completa, sin recuadro.
-- Va dentro de un cuadrado `#hero` de `min(100vh, 130vw)`. Todas las estrellas y el 10 se posicionan **en porcentaje de ese cuadrado**, así quedan clavados al planeta en cualquier pantalla. En celular el cuadrado es más ancho que la pantalla y recorta espacio vacío a los costados, no el planeta.
-- Los bordes de la foto se difuminan con una máscara: el fondo del render no es negro puro y sin eso se veía la costura del rectángulo.
-- Tocar el planeta abre el hub (§5).
-- Si la imagen no carga, hay un planeta-vaquita dibujado en CSS de respaldo.
+- `data/revisiones-historia.json`: cambios puntuales y sus fuentes.
+- `data/auditoria-historia.json` y `.js`: contraste general.
+- `data/editorial-historia.js`: fotos, textos y metadatos visuales que no deben desaparecer al regenerar datos.
+- `data/editorial-historia-fuentes.txt`: fuentes editoriales.
+- `assets/escudos-historia/fuentes.json`: origen de los escudos.
 
-### 4.2 Las cinco estrellas
+Correcciones destacadas ya documentadas:
 
-Posiciones simétricas de a pares (para que los trofeos queden alineados al aparecer):
+- fechas del Nacional 1977 disputadas en enero de 1978;
+- Estudiantes de Buenos Aires y resultado 2-0 en el partido 78-15;
+- atribución discutida de tres goles de Diego ante Chacarita;
+- goles anotados en los primeros segundos y omitidos por el Excel;
+- fechas y cancha corregidas en campañas de 1984 y 1985;
+- autogol de Fantaguzzi en la Libertadores 1985.
 
-```js
-const POS_ESTRELLAS = [
-  { x: 24, y: 23.5 },  // 1984 Metropolitano
-  { x: 35, y: 14   },  // 1985 Nacional
-  { x: 50, y: 9.5  },  // 1985 Libertadores
-  { x: 65, y: 14   },  // 1986 Interamericana
-  { x: 76, y: 23.5 },  // 2010 Clausura
-];
+No presentar una imagen periodística como si su fecha exacta estuviera confirmada cuando la fuente no lo demuestra.
+
+---
+
+## 13. Conversores y verificación
+
+Instalar dependencias:
+
+```powershell
+python -m pip install -r requirements-historia.txt
 ```
 
-Comportamiento:
+Regenerar títulos:
 
-- **En reposo:** las cinco en blanco → rojo (paleta de la página), sin contorno, con el año abajo.
-- **Hover (desktop):** sólo la estrella tocada se achica (72%), pasa a **dorado con contorno oscuro**, el año se desvanece y aparece detrás **la miniatura de su trofeo**. El dorado existe para que la estrella no se funda con el trofeo, que es blanco.
-- **Celular:** sin trofeos y sin dorado, sólo las estrellas (decisión explícita: en touch no hay hover y el toque abre la ficha directo).
-- Cada estrella tiene su propio degradé SVG (`estrella0`…`estrella4`). Si compartieran `id`, el cambio de color de una se contagiaba a las cinco.
-
-### 4.3 Los trofeos
-
-Son las **miniaturas oficiales del club**, recortadas de la placa "Campeón 5 estrellas" (`fotosTitulos/todos los titulos.jpg`):
-
-| Archivo | Título | Apoyo de la estrella (`trofeoY`) |
-|---|---|---|
-| `assets/trofeos/metro84.png` | Metropolitano 1984 | -49% |
-| `assets/trofeos/nacional85.png` | Nacional 1985 | -45% |
-| `assets/trofeos/libertadores.png` | Libertadores 1985 | -16% |
-| `assets/trofeos/interamericana.png` | Interamericana 1986 | -45% |
-| `assets/trofeos/clausura2010.png` | Clausura 2010 | -49% |
-
-- Los cinco PNG comparten **lienzo de 200×380 con la base apoyada en y=370**. Por eso las bases quedan alineadas solas: las dos puntas a la misma altura, las dos del medio a la misma altura, y la Libertadores más arriba (es la estrella principal y el trofeo más alto).
-- `trofeoY` es el punto del alto del trofeo donde se apoya la estrella; se aplica como variable CSS `--tro-y`.
-- Los SVG dibujados a mano en sesiones anteriores quedaron como `TROFEOS_SVG`: si un PNG no carga, se dibuja la silueta.
-- **Cómo se extrajeron** (el script era temporal y ya no está): se tomaron sólo los píxeles blancos casi puros y sin tinte (descarta brillos de piel y camiseta), se agruparon por regiones conectadas, se descartaron los trozos chicos salvo en la Libertadores (para no perder la figurita de arriba), y se escalaron todos con la misma escala sobre el lienzo común. La fuente es de baja resolución (íconos de 60–110 px): a tamaño real en pantalla se ven bien, pero para usarlos grandes habría que pedirle los vectores al club.
-
-### 4.4 El 10 sobre la galaxia
-
-- Un "10" sobre la galaxia de arriba a la derecha del render (`MARADONA_POS = { x: 89, y: 9 }`).
-- Arranca **invisible** y hace un ciclo de 9 s: sólo la galaxia → aparece el 10 (hasta 55% de opacidad) → se va. Casi la mitad del ciclo está en cero.
-- Con el mouse encima, el ciclo se corta y queda fijo al 100%.
-- Tocarlo abre la sección de Maradona (§7).
-
----
-
-## 5. El hub
-
-Se abre tocando el planeta. Nueve tarjetas:
-
-| Sección | Estado |
-|---|---|
-| Armá tu formación | Activa, enlaza a `index.html` |
-| Historia | Activa, vuelve al planeta (las estrellas) |
-| El 10 | Activa, abre Maradona |
-| Noticias, Plantel, Estadísticas, Contenido, Juegos, El Predio | Sello "PRONTO" |
-
-Esta es la **segunda etapa** del proyecto: cuando las secciones de la entrada estén cerradas, el planeta va a llevar al portal propiamente dicho (noticias, formación, puntajes, contenido táctico, etc.).
-
----
-
-## 6. Datos: de los Excel a la página
-
-### 6.1 Títulos — `titulos_a_json.py`
-
-```bash
+```powershell
 python titulos_a_json.py
 ```
 
-Lee `assets/Titulos/<carpeta>/*.xlsx` (una hoja por partido) y genera `data/titulos.json` y `data/titulos.js`. De cada partido saca: fecha, instancia, rival, local/visitante, resultado, árbitro, cancha, público, DT, el 11 de Argentinos, los cambios y los goles con autor. Por título calcula: resumen (PJ/G/E/P/GF/GC), el 11 más repetido, goleadores, plantel con partidos y goles, y el partido destacado (la final, o el último partido si no hubo final).
+Regenerar Maradona:
 
-| Título | PJ | G-E-P | Goles | DT |
-|---|---|---|---|---|
-| Metropolitano 1984 | 36 | 20-11-5 | 69:36 | Roberto Saporiti |
-| Nacional 1985 | 14 | 8-5-1 | 29:11 | José Yudica |
-| Libertadores 1985 | 14 | 8-4-2 | 20:12 | José Yudica |
-| Interamericana 1986 | 1 | 1-0-0 | 1:0 | Roberto Saporiti |
-| Clausura 2010 | 19 | 12-5-2 | 35:23 | Claudio Borghi |
-
-Notas:
-- Las fechas 2 y 21 del 84 no están porque Argentinos quedó **libre**.
-- El 2010 es **Clausura** (confirmado: 31/01 al 16/05/2010).
-- De 154 goles a favor se identificó autor en 153; las diferencias entre goles a favor y suma de goleadores son goles en contra del rival (3 en 1984, 1 en la Libertadores, 4 en 2010).
-
-### 6.2 Maradona — `maradona_a_json.py`
-
-```bash
+```powershell
 python maradona_a_json.py
 ```
 
-Lee el Excel de 166 hojas + la hoja `Resumen` y genera `data/maradona.json` y `data/maradona.js`. Por partido: fecha, torneo, fecha del torneo, rival, condición, resultado, goles de Diego, si fue titular o entró, árbitro, cancha, público, el 11 y la planilla escaneada.
+Verificar consistencia:
 
-- **166 partidos, 116 goles.** Por temporada: 1976 (11 PJ, 2 G), 1977 (49, 19), 1978 (35, 26), 1979 (26, 26), 1980 (45, 43).
-- Sumando gol por gol las planillas dan **113**: 72 fichas de la época no registran incidencias. El total oficial sale del resumen por temporada, y la página muestra una aclaración debajo de los partidos.
+```powershell
+python verificar_historia.py
+```
 
-### 6.3 Trampas del parseo ya resueltas
+Auditoría externa, sólo si se necesita repetir el contraste y hay Internet:
 
-Si se reescriben los scripts, tener en cuenta:
+```powershell
+python auditar_historia.py
+```
 
-1. **Columnas variables:** en algunas planillas hay una columna separadora y el 11 del visitante está en la columna 4, no en la 3. Se detecta por el encabezado "Titulares · Local/Visitante", nunca por índice fijo.
-2. **Tanda de penales:** la línea "Definición por penales… 5-4" trae marcadores que no son goles del partido. Se saltea.
-3. **Goles en contra:** se detectan ("en propia", "en contra") y no suman al ranking de goleadores nuestros.
-4. **Atribución de goles:** se decide por cómo avanza el marcador (1-0, 1-1…), no por el nombre; el nombre sólo se usa si la viñeta no trae marcador.
-5. **Apellidos gritados:** las planillas escriben "Carlos Alberto MUNUTTI"; se normalizan.
-6. **Separador de instancia:** el Excel usa "·", no guiones.
+Trampas ya resueltas en los conversores:
 
-### 6.4 Por qué hay `.json` y `.js`
-
-Abriendo `planeta.html` con doble clic (`file://`), el navegador **bloquea `fetch()`** pero permite cargar un `<script>` local. Por eso cada script genera un gemelo `.js` (`window.TITULOS_DATA = …` / `window.MARADONA_DATA = …`) que la página carga con `<script>`. El `fetch` al `.json` queda como respaldo. Este fue el motivo de que en un momento "no se vieran los cambios": la página caía al contenido cargado a mano porque no podía leer los JSON.
-
----
-
-## 7. Las secciones
-
-### 7.1 Ficha de cada título (cada estrella)
-
-En orden:
-
-1. **Cabecera:** año, nombre del título, torneo.
-2. **Chips:** Técnico · Partidos · G-E-P · Goles.
-3. **La final** (o el último partido): rival, resultado, instancia, fecha, cancha, y los goles línea por línea. En la Libertadores incluye la secuencia completa de la tanda contra América de Cali.
-4. **El 11 más repetido** con partidos jugados.
-5. **Goleadores**, más "En contra del rival" cuando corresponde.
-6. **Fotos:** la primera grande, el resto en grilla; todas se amplían al tocarlas. Se cargan en `TITULOS[].fotos`.
-7. **Todos los partidos**, en desplegables (§7.3).
-8. **El plantel campeón** con partidos y goles de cada jugador.
-
-Los datos del JSON pisan a los cargados a mano en la constante `TITULOS` (que tienen `borrador: true` y muestran "⚠ datos a confirmar"). Cuando el JSON carga, el cartel desaparece.
-
-### 7.2 Sección de Maradona (el 10)
-
-1. Cabecera con el 10, nombre y años en el club.
-2. Chips: debut, edad, partidos, goles.
-3. La historia (texto introductorio).
-4. Temporada por temporada (tabla).
-5. Fotos (todavía vacía).
-6. Todos los partidos, en desplegables por año (§7.3).
-
-### 7.3 Los desplegables de partidos
-
-Reemplazaron a las tablas por pedido explícito: "si no, no se entiende".
-
-- **Títulos con fases** (Libertadores, Nacional 85): se agrupan por fase, que sale del propio dato (`"Fase de grupos | Grupo 1 | Fecha 3"` → fase = primer tramo). La Libertadores queda: Fase de grupos (6) · Desempate por el primer puesto del Grupo 1 (1) · Semifinales (4) · Final (3).
-- **Torneos de fecha corrida** (Metropolitano 84, Clausura 2010): van las fechas directo, sin nivel de fase. El código lo decide solo: si cada "fase" tendría un único partido, saltea ese nivel.
-- **Maradona:** por año (1976 · 11 partidos · 2 goles, etc.). Los partidos donde convirtió llevan una pelotita.
-- Cada línea muestra instancia, rival, (L)/(V) y el resultado en verde/rojo/gris.
-- Al abrir un partido se despliega su **ficha completa**: duelo y resultado, árbitro, cancha, público, DT (o titular/suplente en el caso de Diego), goles con minuto y autor (los del rival atenuados, los en contra marcados), el 11 con dorsales, los cambios con minuto y la **planilla original escaneada**, que se amplía al tocarla.
-- Las fichas se arman **recién al abrirlas**: son 250 planillas entre títulos y Maradona, y meterlas todas al cargar haría la página lentísima en el celular.
-
-En total son **250 partidos recorribles** (84 de los títulos + 166 de Diego).
+- columnas variables en las planillas;
+- tandas de penales que no cuentan como goles del partido;
+- goles en contra;
+- atribución según evolución del marcador;
+- nombres en mayúsculas o con variantes;
+- separador `·` en las instancias;
+- jugadores que ingresaron desde el banco;
+- incidencias superpuestas con otros campos del Excel.
 
 ---
 
-## 8. Lo que se intentó y se descartó
+## 14. Pruebas mínimas antes de entregar cambios
 
-Para no repetir caminos:
+### Si se tocaron datos o conversores
 
-- **Diseño "inspirado en" la foto del planeta** (planeta CSS, nebulosas propias): descartado, la foto tiene que *ser* la pantalla.
-- **Siluetas de trofeos dibujadas a mano en SVG:** varias rondas, sobre todo la Interamericana (cuatro hojas: dos laterales que suben en punta y dos centrales) y la del 2010 (cuerpo grueso con aletas horizontales). Quedaron de respaldo al aparecer las miniaturas oficiales.
-- **Estrellas doradas siempre:** se probó; quedaron blanco→rojo en reposo y dorado sólo en el hover.
-- **Leyenda "La historia del 10"** debajo del número: se sacó, el 10 tiene que verse "a lo lejos".
-- **Visor con flechas ‹ ›** para recorrer partidos: reemplazado por los desplegables.
-- **Copa tenue permanente en celular:** se sacó, en touch sólo estrellas.
+1. regenerar JSON y JS;
+2. ejecutar `python verificar_historia.py`;
+3. comprobar que los totales sigan siendo 84 partidos de títulos y 166/116 para Diego;
+4. revisar una ficha afectada en el navegador.
+
+### Si se tocó diseño
+
+1. revisar la sección exacta modificada en escritorio;
+2. revisar a aproximadamente 390 px de ancho;
+3. probar desplegables, filtros, galería y navegación;
+4. verificar que no haya desbordamiento horizontal ni errores de consola;
+5. no alterar la entrada ni los trofeos sin aprobación.
+
+### Si se publicó
+
+1. confirmar que el HTML público devuelve 200;
+2. abrir las imágenes y JSON nuevos desde la URL pública;
+3. hacer una recarga sin caché;
+4. comprobar desde el celular.
 
 ---
 
-## 9. Pendientes
+## 15. Git y archivos que no deben mezclarse
 
-### Para cerrar la primera etapa (entrada + secciones)
-- [ ] **Fotos de Diego** para la galería y la cabecera (`assets/maradona/hero.jpg`).
-- [ ] **Más fotos de cada título** → `fotosTitulos/` y sumarlas a `TITULOS[].fotos`.
-- [ ] **Nombres en orden de las fotos de plantel** (fila de arriba de izquierda a derecha, después la de abajo) para marcar a los jugadores con hotspots. El mecanismo ya existe (`TITULOS[].hotspots`).
-- [ ] Revisar textos cargados a mano (intro de Maradona, etc.).
+El directorio de trabajo contiene material del usuario y experimentos no relacionados. Antes de cada commit:
 
-### Segunda etapa
-- [ ] Planeta → portal: noticias, armá tu formación, puntajes, contenido de análisis.
-- [ ] Refactor a multipágina: `planeta.html` → `index.html`, `index.html` → `formacion.html`, `assets/base.css` y `assets/base.js` compartidos.
-- [ ] Noticias y videos con Supabase + `admin.html` protegido.
-- [ ] Doble escritura a la base de TribunApp (§3).
-- [ ] Juegos (trivia diaria, adiviná el jugador, Wordle de apellidos, 11 ideal histórico).
-- [ ] Recorrido del predio/estadio: mapa 2D con hotspots, o tour 360° con Pannellum si se consiguen fotos 360.
+```powershell
+git status --short
+git diff -- nombre-del-archivo
+```
 
-### Antes de publicar
-- [ ] Todo lo nuevo está **sin commitear**. Agregar explícitamente: `git add planeta.html data/ assets/ fotosTitulos/ titulos_a_json.py maradona_a_json.py` (las carpetas de fotos nuevas no entran solas, ver CLAUDE.md).
-- [ ] Decidir qué hacer con el peso: `assets/maradona` (32 MB) y `assets/Titulos` (22 MB) son mayormente planillas escaneadas. Funcionan en Vercel, pero conviene evaluar comprimirlas antes de subirlas.
-- [ ] `data/titulos.js` y `data/maradona.js` (~270 KB) se cargan siempre al abrir la página. Aceptable hoy (el PNG del planeta pesa 1,7 MB), pero en producción se podría volver a cargarlos sólo al abrir cada sección.
-- [ ] Verificar después del deploy: `curl -s URL | tail -c 100` para el cierre del HTML y que las imágenes nuevas den 200.
+Agregar sólo archivos concretos. No usar un `git add .` indiscriminado.
 
+No subir:
 
-## Ajuste visual de Libertadores — 25/11/2026
+- `__pycache__/`;
+- credenciales o claves;
+- planillas personales no relacionadas;
+- capturas de prueba salvo que sean una entrega deliberada;
+- la búsqueda fotográfica amplia o restauraciones locales sin aprobación;
+- cambios de Formaaajción que no pertenezcan a Planeta Bicho.
 
-- Portada con borde continuo y métricas divididas; trofeo vectorial propio en el interior.
-- Foto del once del desempate con epígrafe documentado y mayor resolución.
-- Final con escudos, 1–1, penales 5–4, goles y sede. Balance con +8 y cuatro cifras.
-- Fichas con escudos solo en el marcador, fondos de club en todo el once y estadio/árbitro al pie.
-- Libertadores: plantel agrupado por posiciones, filtro de posición y orden por nombre, titularidades o goles.
-- Galería de cinco fotos, con tres nuevas escenas de la final y créditos visibles.
-- La pestaña Fuentes se retiró de los títulos; la auditoría sigue en data/. No es un área privada.
-- El contenido editorial vive en data/editorial-historia.js y sus referencias en data/editorial-historia-fuentes.txt, separado de los JSON regenerados desde Excel.
-- Verificado en Chrome de escritorio y a 390 px: navegación, filtros combinados, orden, galería y contraste. No hubo errores de consola.
+Trabajar siempre en una rama `codex/`. El estado estable actual está en `codex/planeta-bicho-cloud`.
 
-Ajuste posterior: trofeo con detalle fotográfico generado desde la referencia local, epígrafe oscuro integrado, banda blanca descendente con rojo en ambos extremos, balance verde/amarillo/rojo, camisetas de Argentinos y Vasco con sus bandas y alto contraste. Se corrigió además la ubicación de los elementos del resumen de partido en móvil.
+---
 
+## 16. Intentos descartados que no deben repetirse
 
-## Balance y goleadores — ajuste final 25/11/2026
+- Rehacer la pantalla inicial con un planeta CSS o una interpretación distinta de la imagen.
+- Reemplazar los trofeos aprobados por siluetas pixeladas o falsas.
+- Dejar las estrellas doradas todo el tiempo.
+- Agregar una leyenda debajo del 10 de la galaxia.
+- Volver a un visor lineal con flechas para los 250 partidos; los desplegables son más claros.
+- Mostrar una copa permanente en celular.
+- Usar una imagen para el once de Argentinos; debe seguir siendo texto accesible.
+- Usar emojis de pelota.
+- Mostrar “sin goles” o bloques vacíos.
+- Mostrar público.
+- Restaurar decenas de fotos antes de que Federico elija.
+- Tratar como definitivas fotos cuya fecha o partido no estén confirmados.
 
-- Balance común de los cinco títulos: tres columnas (victorias, empates, derrotas), fondos verde/amarillo mostaza/rojo y cifras blancas. Se retiró la diferencia de gol de esta tarjeta.
-- Fichas compartidas: tarjetas de goleadores con nombre destacado, minuto separado e ícono de pelota SVG. Sin mensajes ni iconos para equipos sin goles; 0–0 no genera sección de goles.
-- Once de Argentinos: cabecera con banda blanca, lateral rojo/blanco y lista clara; mantiene identidad y contrasta frente a América de Cali, que conserva el rojo.
-- Trofeos de Metropolitano, Nacional, Interamericana y Clausura recreados desde la foto local Trofeos.jpeg con image_gen integrada. Son recursos decorativos, no imágenes documentales ni reproducción certificada de inscripciones. La Libertadores aprobada se conserva.
-- Archivos finales y prompts: assets/trofeos/generacion-trofeos.json. No se modificaron las imágenes de la pantalla inicial.
-- Verificación: cinco portadas en Chrome, un partido 1–0 con goles sólo de un equipo, 1–1 con ambas tarjetas, escritorio y 390 px sin desbordamiento. Sin cambios en los datos deportivos.
-## Plantilla común, planteles y prueba gráfica — 25/11/2026
+---
 
-- Las cinco campañas usan una misma tarjeta de consagración con ambos escudos, resultado, goleadores y estadio; las ligas se titulan «La consagración», las copas «La final». Nacional 1985 incluye Vélez.
-- Catálogo de clubes ampliado con diez escudos descargados y alias para nombres de las planillas; colores, franjas y fondos de las formaciones nacionales. Procedencia en assets/escudos-historia/fuentes.json. Los escudos identifican clubes y no pretenden reproducir cada versión histórica.
-- Una tabla por plantel, etiquetas de posición amarillo/azul/verde/rojo, filtro de posición y orden global por titularidades, goles o nombre. Las etiquetas indican posición habitual, no el esquema de cada encuentro.
-- Goleadores discretos bajo cada equipo: nombre y minuto, sin encabezado ni tarjeta; balón clásico SVG blanco/negro en el centro. Equipos sin goles no muestran texto; los 0–0 omiten el bloque.
-- Prueba solicitada exclusivamente en Libertadores, Argentinos 0–1 Ferro, 26/07/1985: lámina generada del once con fondo rojo y banda blanca, sin modificar las otras formaciones. Texto equivalente disponible para lectores de pantalla. Imagen y prompt en assets/formaciones/argentinos-ferro-1985-prueba.*.
-- Verificado: cobertura de escudos de los 84 partidos y posiciones de los 78 registros de plantel; sintaxis JS; final con Vélez, filtros combinados y orden; ficha de Ferro y tabla a 390 px sin desbordamiento. Sin errores de consola observados. No implica una nueva auditoría integral de datos deportivos.
-- Captura de la prueba móvil: planeta-ferro-prueba-movil.jpg. La pantalla inicial y los trofeos aprobados se conservaron.
+## 17. Próximos pasos acordados
 
+Orden recomendado:
 
-## Formaciones lisas y archivo de Diego — 25/11/2026
+1. **Federico elige algunas de las diez originales** en `maradona-carrusel-10.html`.
+2. Restaurar únicamente las elegidas, preservar el original y documentar fuente/fecha.
+3. Decidir cuáles se incorporan a la cabecera, galería general o ficha de un partido concreto.
+4. Hacer una última revisión coherente de títulos y archivo Maradona en escritorio y móvil.
+5. Empezar la parte interna del planeta: noticias, plantel actual y estadísticas.
+6. Mejorar el armador y sumar juegos cuando el archivo histórico esté cerrado.
+7. Evaluar 3D o recorrido del estadio/predio más adelante.
 
-- Retirada la prueba de imagen del once de Argentinos. Todas las fichas vuelven a texto con un único fondo por equipo; Argentinos rojo, Ferro verde, Newell’s negro y rivales rojiblancos en blanco para distinguirlos. Escudos y onces comparten color.
-- Los cinco planteles abren ordenados por arquero, defensor, volante y delantero; etiquetas junto al nombre. Se conservan filtros y órdenes por nombre, titularidades y goles.
-- Recuperadas las incidencias de las planillas de los 166 partidos de Diego. Se agregan goles de ambos equipos, técnicos y cambios. Cuatro tantos anotados en segundos se completaron desde los PDF originales (revisiones-historia.json); se conserva la atribución discutida ante Chacarita. No constituye una auditoría independiente de cada minuto o autor del archivo.
-- Los 495 goles detallados cuadran con los marcadores y los 116 de Diego. Su identificación visual es el 10: 161 onces y cinco ingresos desde el banco. La nota aclara que los demás números son orden de lista.
-- Completados los escudos de los rivales históricos: cobertura local de los 250 partidos entre títulos y Maradona. Fuentes en assets/escudos-historia/fuentes.json; identifican clubes, no todas sus versiones históricas.
-- Selección de diez fotografías reales en maradona-seleccion.html y data/maradona-seleccion-fotos.json, con ampliación, favoritos y procedencia. Fotos remotas en resolución encontrada; sin restauración ni ampliación 4K. Se señalan tomas de fecha exacta no confirmada. La visita de 2019 está incluida.
+No hace falta ampliar ahora la búsqueda fotográfica: Federico indicó que con el material actual es suficiente.
+
+---
+
+## 18. Resumen ejecutivo para otra IA
+
+Continuar desde `codex/planeta-bicho-cloud`. No tocar `main` ni sustituir `index.html`. La entrada y los trofeos están aprobados. Los archivos históricos contienen cinco títulos/84 partidos y Maradona 166 partidos/116 goles. Mantener las formaciones como texto accesible con un color liso por club, planteles ordenados inicialmente por posición, goles con autor y minuto, y nunca mostrar público. Toda corrección histórica va en `data/revisiones-historia.json` y debe pasar `verificar_historia.py`. La tarea inmediata no es buscar más fotos: hay que esperar la elección de Federico entre las diez originales de `maradona-carrusel-10.html` y recién entonces restaurar e integrar sólo las elegidas.
